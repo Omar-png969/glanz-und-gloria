@@ -884,3 +884,19 @@ section h2.h2,section h2.display-light{margin-bottom:var(--gap-h2)}
   img{content-visibility:auto}
   .hero, .hero-media{height:100svh}
 }
+
+/* Touch-Geräte: kein hängender Hover-Zustand, Buttons bleiben getrennt */
+@media (hover:none),(pointer:coarse){
+  .btn.btn:hover .btn-bg,.btn.btn:focus .btn-bg,.btn.btn:active .btn-bg{width:calc(100% - 54px)!important}
+  .btn:hover .btn-arrow,.btn:hover .btn-text{transform:none!important}
+}
+/* Handy: Abschluss ohne Sticky, Footer einfach darunter; Startseite aufgeräumt */
+@media (max-width:760px){
+  .finale .cta{position:relative!important;height:auto!important;min-height:0}
+  .finale .cta-inner{position:relative!important;height:auto!important;padding:120px var(--pad) 90px}
+  .finale .footer{margin-top:0!important;padding:0 12px 12px}
+  .footer .socials{display:flex;gap:10px}
+  .footer .socials a{width:40px;height:40px;flex:none}
+  .hero-tabs{display:none!important}
+  .hero-content{padding-bottom:max(48px,env(safe-area-inset-bottom))}
+}
