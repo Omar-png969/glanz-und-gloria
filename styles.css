@@ -921,3 +921,11 @@ section h2.h2,section h2.display-light{margin-bottom:var(--gap-h2)}
   .hero-content .btn .btn-bg{width:calc(100% - 54px)!important}
   .hero-content .btn .btn-text{flex:1;text-align:left}
 }
+
+/* Handy: Überschriften wieder linksbündig wie der Text */
+@media (max-width:760px){
+  main section:not(.hero):not(.clean3d) h2,
+  main section:not(.hero):not(.clean3d) h2 + p,
+  main section:not(.hero):not(.clean3d) [class*="kicker"],
+  main section:not(.hero):not(.clean3d) [class*="eyebrow"]{text-align:left!important;margin-left:0!important;margin-right:0!important}
+}
