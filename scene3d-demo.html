@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glanz &amp; Gloria – 3D-Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="scene3d.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<style>
+  html,body{margin:0;background:#e9eef3;color:#12263A;font-family:"Outfit",system-ui,sans-serif}
+  .spacer{min-height:90vh;display:grid;place-items:center;text-align:center;padding:40px 20px;box-sizing:border-box}
+  .spacer h1,.spacer h2{font-weight:500;letter-spacing:-.03em;margin:0;font-size:clamp(40px,6vw,88px);line-height:.95}
+  .spacer p{color:#5b6a78;margin:18px auto 0;max-width:520px;font-size:18px}
+  .cards-wrap{padding:120px 0 160px}
+  .cards-wrap h2{text-align:center;font-weight:500;font-size:clamp(32px,4vw,56px);letter-spacing:-.03em;margin:0 0 48px}
+  .dark{background:#0F1E2C;color:#F5F8FB}
+  .dark p{color:#8FA3B5}
+</style>
+</head>
+<body>
+  <section class="spacer dark">
+    <div>
+      <h1>Glanz &amp; Gloria</h1>
+      <p>Demo der 3D-Szenen. Nach unten scrollen.</p>
+    </div>
+  </section>
+  <section class="spacer">
+    <div>
+      <h2>Sauberkeit, die man<br>nachweisen kann.</h2>
+      <p>Die folgende Szene wird vollständig in Echtzeit gerendert.</p>
+    </div>
+  </section>
+
+  <section class="clean3d" id="clean3d">
+    <div class="clean3d-sticky">
+      <canvas class="clean3d-canvas"></canvas>
+      <div class="clean3d-ui"></div>
+    </div>
+  </section>
+
+  <section class="cards-wrap" id="leistungen">
+    <h2>Finde die Reinigung, die zu dir passt</h2>
+    <div class="cards3d">
+      <a class="card3d" href="#leistungen" data-scene="office"><canvas></canvas><h3>Büroreinigung</h3><span class="card3d-arrow">↗</span></a>
+      <a class="card3d" href="#leistungen" data-scene="window"><canvas></canvas><h3>Glas &amp; Fenster</h3><span class="card3d-arrow">↗</span></a>
+      <a class="card3d" href="#leistungen" data-scene="clinic"><canvas></canvas><h3>Praxis &amp; Hygiene</h3><span class="card3d-arrow">↗</span></a>
+    </div>
+  </section>
+
+  <section class="spacer dark"><div><h2>Ende der Demo</h2></div></section>
+
+  <script type="module">
+    import { initCleanScene, initServiceCards } from './scene3d.js';
+    window.__c3 = initCleanScene(document.querySelector('.clean3d'));
+    window.__cards = initServiceCards(document.querySelector('.cards3d'));
+  </script>
+</body>
+</html>

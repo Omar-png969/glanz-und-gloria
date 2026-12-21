@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glanz &amp; Gloria — Sauberkeit mit Herz</title>
+<meta name="description" content="Glanz &amp; Gloria, deine Reinigungsfirma für Büro-, Fenster-, Praxis- und Bauendreinigung. Sauberkeit mit Herz: gründlich, zuverlässig, nachhaltig.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Glanz & Gloria","description":"Reinigungsfirma in Fulda: Büro-, Fenster-, Praxis-, Fitnessstudio- und Wohnungsreinigung.","url":"https://www.mein-glanzgloria.de","telephone":"+49 163 4069415","email":"info@mein-glanzgloria.de","founder":"Natnael Ashmelash","address":{"@type":"PostalAddress","streetAddress":"Johannisstraße 6","postalCode":"36041","addressLocality":"Fulda","addressCountry":"DE"}}</script>
+<link rel="stylesheet" href="scene3d.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.1.13/dist/lenis.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ FIXED HEADER ============ -->
+<header class="site-header">
+  <a href="#top" class="logo" aria-label="Glanz &amp; Gloria Startseite">
+    <svg class="logo-lockup" viewBox="0 0 458 120" role="img" aria-label="Glanz &amp; Gloria Reinigungsservice">
+      <path fill="#FFFFFF" d="M108.78 83.16A54 54 0 1 1 54.92 6.24A49.5 49.5 0 1 0 108.78 83.16Z"/>
+      <path fill="#00A3E0" d="M74.02 21.47A41 41 0 0 1 67.11 100.38A43.95 43.95 0 0 0 74.02 21.47Z"/>
+      <path fill="#00A3E0" fill-rule="evenodd" d="M61.00 33.00C67.93 48.20 77.50 62.77 77.50 73.00A16.5 16.5 0 0 1 44.50 73.00C44.50 62.77 54.07 48.20 61.00 33.00ZM66.50 66.50Q67.54 71.96 73.00 73.00Q67.54 74.04 66.50 79.50Q65.46 74.04 60.00 73.00Q65.46 71.96 66.50 66.50Z"/>
+      <path fill="#FFFFFF" d="M35.00 48.00Q36.12 53.88 42.00 55.00Q36.12 56.12 35.00 62.00Q33.88 56.12 28.00 55.00Q33.88 53.88 35.00 48.00ZM42.00 35.70Q42.61 38.89 45.80 39.50Q42.61 40.11 42.00 43.30Q41.39 40.11 38.20 39.50Q41.39 38.89 42.00 35.70Z"/>
+      <text x="131" y="62" font-family="Outfit, sans-serif" font-weight="600" font-size="38" letter-spacing="1" fill="#00A3E0">GLANZ <tspan fill="#FFFFFF" font-weight="500">&amp;</tspan> GLORIA</text>
+      <text x="132.5" y="86" font-family="Outfit, sans-serif" font-weight="500" font-size="11.5" letter-spacing="6.2" fill="#C9D6E3">REINIGUNGSSERVICE</text>
+    </svg>
+  </a>
+
+  <div class="header-right">
+    <a href="#angebot" class="quote-btn">Angebot anfordern</a>
+    <button class="menu-btn" aria-label="Menü öffnen">
+      <span class="bg"></span>
+      <span class="label"><span>Menü</span><span>Schließen</span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ MENU OVERLAY ============ -->
+<div class="menu" aria-hidden="true">
+  <nav class="menu-panel" aria-label="Hauptmenü">
+    <div class="menu-cols">
+      <div class="menu-main">
+        <a href="#leistungen">Leistungen</a>
+        <a href="#fitness">Fitnessstudios</a>
+        <a href="#prozess">So arbeiten wir</a>
+        <a href="#geschichte">Über uns</a>
+        <a href="#angebot">Angebot anfragen</a>
+      </div>
+      <div class="menu-side">
+        <p>Leistungen</p>
+        <a href="#leistungen">Büro &amp; Unterhalt</a>
+        <a href="#leistungen">Glas &amp; Fenster</a>
+        <a href="#leistungen">Praxis &amp; Hygiene</a>
+        <a href="#fitness">Fitness &amp; Gyms</a>
+        <a href="#leistungen">Wohnung &amp; Grundreinigung</a>
+      </div>
+    </div>
+    <div class="menu-foot">
+      <button class="menu-check" data-quiz-open>Reinigungs-Check starten <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      <a href="tel:+491634069415" class="menu-tel">0163 4069415</a>
+    </div>
+  </nav>
+</div>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" data-theme="dark">
+  <div class="hero-media">
+    <div class="hero-slide is-active" style="--img:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=80')"></div>
+    <div class="hero-slide" style="--img:url('https://images.unsplash.com/photo-1758801305205-edbf3de97b1b?auto=format&fit=crop&w=2000&q=80')"></div>
+    <div class="hero-slide" style="--img:url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=2000&q=80')"></div>
+    <div class="hero-shade"></div>
+  </div>
+
+  <div class="hero-content">
+    <h1 class="display-light split-lines" data-hero-title>
+      <span class="hero-title is-active">Sauberkeit<br>mit Herz.</span>
+    </h1>
+    <a href="#geschichte" class="btn btn-light"><span class="btn-bg"></span><span class="btn-text">Über Glanz &amp; Gloria</span><span class="btn-arrow"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+  </div>
+
+  <aside class="hero-bento">
+    <a href="#leistungen" class="bento bento-link"><span>Leistungen</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    <a href="#leistungen" class="bento bento-product">
+      <img src="https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=500&q=75" alt="Sprühflasche">
+      <span>Fensterreinigung</span>
+    </a>
+    <a href="#geschaeftskunden" class="bento bento-feature">
+      <img src="https://images.unsplash.com/photo-1580256081112-e49377338b7f?auto=format&fit=crop&w=700&q=75" alt="Reinigungswagen">
+      <span class="bento-tag">Glanz &amp; Gloria<br>BUSINESS</span>
+      <span class="bento-caption">Unterhaltsreinigung für Büros &amp; Praxen</span>
+    </a>
+    <a href="#geschichte" class="bento bento-wide">
+      <img src="https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?auto=format&fit=crop&w=500&q=75" alt="Handschuhe">
+      <div>
+        <strong>Unsere Geschichte</strong>
+        <p>Über 15 Jahre Erfahrung, Hunderte zufriedene Kunden: entdecke, wie alles begann.</p>
+      </div>
+      <svg class="bento-arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+    </a>
+  </aside>
+
+  <nav class="hero-tabs">
+    <button class="hero-tab is-active" data-i="0"><i class="bar"><b></b></i><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=300&q=60" alt=""><span class="num">01</span><span class="t">Sauberkeit<br>mit Herz.</span></button>
+    <button class="hero-tab" data-i="1"><i class="bar"><b></b></i><img src="https://images.unsplash.com/photo-1758801305205-edbf3de97b1b?auto=format&fit=crop&w=300&q=60" alt=""><span class="num">02</span><span class="t">Räume, die<br>wieder atmen.</span></button>
+    <button class="hero-tab" data-i="2"><i class="bar"><b></b></i><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=300&q=60" alt=""><span class="num">03</span><span class="t">Gründlich bis<br>ins Detail.</span></button>
+    <span class="hero-tab-spacer"><i class="bar"></i></span>
+  </nav>
+</section>
+
+<!-- ============ 3D SCROLL-SZENE (Raum wird gereinigt) ============ -->
+<section class="clean3d-intro light-cool">
+  <img class="clean3d-intro-mark" src="assets/logo-mark.svg" alt="">
+  <h2 class="h2 reveal-lines">
+    <span class="l">Mit Glanz &amp; Gloria siehst du jeden gereinigten Meter.</span>
+    <span class="l"><em>Weil Sauberkeit nachweisbar sein muss.</em></span>
+  </h2>
+</section>
+<section class="clean3d" id="clean3d">
+  <div class="clean3d-sticky">
+    <canvas class="clean3d-canvas"></canvas>
+    <div class="clean3d-ui"></div>
+  </div>
+</section>
+
+<!-- ============ LÖSUNGEN: 3D-KARTEN ============ -->
+<section class="solutions light-cool" id="loesungen">
+  <h2 class="h2 reveal-lines">
+    <span class="l"><em>Finde die Reinigung,</em> die zu dir passt.</span>
+  </h2>
+  <div class="cards3d">
+    <a class="card3d" href="#leistungen" data-scene="office"><canvas></canvas><h3>Büroreinigung</h3><span class="card3d-arrow">↗</span></a>
+    <a class="card3d" href="#leistungen" data-scene="window"><canvas></canvas><h3>Glas &amp; Fenster</h3><span class="card3d-arrow">↗</span></a>
+    <a class="card3d" href="#leistungen" data-scene="clinic"><canvas></canvas><h3>Praxis &amp; Hygiene</h3><span class="card3d-arrow">↗</span></a>
+  </div>
+
+  <div class="trust">
+    <p class="trust-title">Geprüft, versichert und zertifiziert</p>
+    <div class="trust-row">
+      <span class="trust-badge"><b>Meister</b>betrieb</span>
+      <span class="trust-badge"><b>ISO</b> 9001</span>
+      <span class="trust-badge"><b>ISO</b> 14001</span>
+      <span class="trust-badge"><b>5 Mio. €</b> Haftpflicht</span>
+      <span class="trust-badge"><b>Öko</b>-zertifiziert</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INDUSTRY LEADER: horizontale Galerie + Zähler ============ -->
+<section class="leader light-cool">
+  <div class="leader-head">
+    <h2 class="h2 reveal-lines">
+      <span class="l">Dein Partner für <em>professionelle Reinigung.</em></span>
+    </h2>
+    <p class="fade-up">Glanz &amp; Gloria hält Büros, Praxen, Treppenhäuser, Glasfassaden und Wohnungen sauber: zuverlässig, dokumentiert und mit festen Teams, die deine Räume kennen.</p>
+    <a href="#leistungen" class="btn btn-blue btn-center"><span class="btn-bg"></span><span class="btn-text">Unsere Leistungen</span><span class="btn-arrow"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+  </div>
+  <div class="hgallery">
+    <div class="hgallery-track">
+      <div class="hcol"><figure class="h-tall"><img src="https://images.unsplash.com/photo-1758272422155-d898efd14f81?auto=format&fit=crop&w=700&h=1000&q=75" alt=""><figcaption class="h-tag">Fitnessstudios &amp; Gyms</figcaption></figure></div>
+      <div class="hcol wide">
+        <figure class="h-big"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1100&h=700&q=75" alt=""><figcaption class="h-tag">Hausverwaltungen &amp; Treppenhäuser</figcaption></figure>
+        <div class="hrow">
+          <figure><img src="https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=600&h=500&q=70" alt=""></figure>
+          <figure><img src="https://images.unsplash.com/photo-1669101602108-fa5ba89507ee?auto=format&fit=crop&w=600&h=500&q=70" alt=""></figure>
+        </div>
+      </div>
+      <div class="hcol"><figure class="h-tall stat-fig"><img src="https://images.unsplash.com/photo-1512479373983-bd28a541041b?auto=format&fit=crop&w=700&h=1000&q=75" alt="">
+        <figcaption class="stat"><svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="6" y="6" width="28" height="28" rx="4"/><path d="M6 20h28M20 6v28"/></svg><strong><span class="count" data-to="1250">0</span><i>+</i></strong><span>Betreute Objekte</span></figcaption></figure></div>
+      <div class="hcol wide">
+        <div class="hrow">
+          <figure><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=600&h=500&q=70" alt=""><figcaption class="h-tag">Büros &amp; Verwaltung</figcaption></figure>
+          <figure><img src="https://images.unsplash.com/photo-1758801305205-edbf3de97b1b?auto=format&fit=crop&w=600&h=500&q=70" alt=""><figcaption class="h-tag">Einzelhandel &amp; Showrooms</figcaption></figure>
+        </div>
+        <figure class="h-big"><img src="https://images.unsplash.com/photo-1686178827149-6d55c72d81df?auto=format&fit=crop&w=1100&h=700&q=75" alt=""><figcaption class="h-tag">Privathaushalte</figcaption></figure>
+      </div>
+      <div class="hcol"><figure class="h-tall stat-fig"><img src="https://images.unsplash.com/photo-1758273705438-2bb9e0eb21b7?auto=format&fit=crop&w=700&h=1000&q=75" alt="">
+        <figcaption class="stat"><svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="14" cy="20" r="9"/><circle cx="26" cy="20" r="9"/><circle cx="20" cy="11" r="9"/></svg><strong><span class="count" data-to="98">0</span><i>%</i></strong><span>Weiterempfehlung</span></figcaption></figure></div>
+      <div class="hcol wide">
+        <figure class="h-big"><img src="https://images.unsplash.com/photo-1642505172378-a6f5e5b15580?auto=format&fit=crop&w=1100&h=700&q=75" alt=""><figcaption class="h-tag">Gastronomie &amp; Hotels</figcaption></figure>
+        <div class="hrow">
+          <figure><img src="https://images.unsplash.com/photo-1713110824336-f78c320dcf8e?auto=format&fit=crop&w=600&h=500&q=70" alt=""><figcaption class="h-tag">Arztpraxen &amp; Kliniken</figcaption></figure>
+          <figure><img src="https://images.unsplash.com/photo-1627905646269-7f034dcc5738?auto=format&fit=crop&w=600&h=500&q=70" alt=""></figure>
+        </div>
+      </div>
+      <div class="hcol"><figure class="h-tall stat-fig"><img src="https://images.unsplash.com/photo-1740657254989-42fe9c3b8cce?auto=format&fit=crop&w=700&h=1000&q=75" alt="">
+        <figcaption class="stat"><svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20 4 34 12v16L20 36 6 28V12z"/><path d="m13 20 5 5 9-10"/></svg><strong><span class="count" data-to="60">0</span><i>+</i></strong><span>Geschulte Mitarbeitende</span></figcaption></figure></div>
+      <div class="hcol"><figure class="h-tall"><img src="https://images.unsplash.com/photo-1482449609509-eae2a7ea42b7?auto=format&fit=crop&w=700&h=1000&q=75" alt=""><figcaption class="h-tag">Baustellen &amp; Bauendreinigung</figcaption></figure></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GESCHICHTE: Text links, Bilder rechts (nie übereinander) ============ -->
+<section class="history dark" id="geschichte">
+  <div class="history-inner">
+    <div class="history-text">
+      <p class="section-kicker">Unsere Geschichte</p>
+      <h2 class="h2 history-title">Seit 2010.<br>Sauberkeit, die begeistert.</h2>
+      <p class="history-copy">Was als Ein-Frau-Betrieb mit einem Eimer und viel Ehrgeiz begann, ist heute eine Reinigungsfirma mit über 60 Profis. Und wir putzen noch genauso wie am ersten Tag: als wäre es unser eigenes Zuhause.</p>
+      <ol class="history-timeline">
+        <li><b>2010</b><span>Gründung als Ein-Frau-Betrieb</span></li>
+        <li><b>2016</b><span>Erster Großkunde</span></li>
+        <li><b>2021</b><span>100 % Öko-Reinigungsmittel</span></li>
+      </ol>
+      <a href="#team" class="btn btn-light"><span class="btn-bg"></span><span class="btn-text">Lerne das Team kennen</span><span class="btn-arrow"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+    </div>
+    <div class="history-photos" aria-hidden="true">
+      <figure class="hp-a"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&h=1000&q=75" alt="" loading="lazy"></figure>
+      <figure class="hp-b"><img src="https://images.unsplash.com/photo-1646980241033-cd7abda2ee88?auto=format&fit=crop&w=700&h=520&q=70" alt="" loading="lazy"></figure>
+      <figure class="hp-c"><img src="https://images.unsplash.com/photo-1669101602108-fa5ba89507ee?auto=format&fit=crop&w=700&h=520&q=70" alt="" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS / ARCHES ============ -->
+<section class="process" id="prozess" data-theme="dark">
+  <div class="process-bg" style="--img:url('https://images.unsplash.com/photo-1421940943431-d392fcc1079f?auto=format&fit=crop&w=2000&q=80')"></div>
+  <svg class="process-circle" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="290"/></svg>
+  <div class="process-inner">
+    <h2 class="h2 reveal-lines"><span class="l">Der Weg zum Glanz.</span></h2>
+    <div class="arches">
+      <a href="#angebot" class="arch" style="--d:0">
+        <svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="21" cy="21" r="12"/><path d="m30 30 10 10M16 21h10M21 16v10"/></svg>
+        <span>Besichtigung</span>
+      </a>
+      <a href="#angebot" class="arch up" style="--d:1">
+        <svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="11" y="6" width="26" height="36" rx="3"/><path d="M17 16h14M17 23h14M17 30h8"/></svg>
+        <span>Angebot</span>
+      </a>
+      <a href="#angebot" class="arch" style="--d:2">
+        <svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M18 14h12v6l5 4v18H13V24l5-4z"/><path d="M22 14V8h8l4 3"/><circle cx="38" cy="10" r="1"/><circle cx="41" cy="14" r="1"/><circle cx="41" cy="7" r="1"/></svg>
+        <span>Reinigung</span>
+      </a>
+      <a href="#angebot" class="arch up" style="--d:3">
+        <svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="24" cy="24" r="16"/><path d="m16 24 6 6 11-12"/></svg>
+        <span>Qualitäts-Check</span>
+      </a>
+    </div>
+    <p class="process-copy fade-up">Jeder Auftrag beginnt mit einem Blick vor Ort, wird zum fairen Festpreis, findet seine Sorgfalt in der Reinigung und seinen Abschluss im Qualitäts-Check. Ein Ablauf, den wir seit über 15 Jahren perfektionieren.</p>
+    <a href="#kontakt" class="btn btn-light btn-center"><span class="btn-bg"></span><span class="btn-text">Termin anfragen</span><span class="btn-arrow"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+  </div>
+</section>
+
+<!-- ============ TEAM MARQUEE ============ -->
+<section class="team dark" id="team">
+  <div class="marquee" data-dir="-1">
+    <div class="marquee-track">
+      <img src="https://images.unsplash.com/photo-1758272422155-d898efd14f81?auto=format&fit=crop&w=500&h=600&q=70" alt="">
+      <img src="https://images.unsplash.com/photo-1686178827149-6d55c72d81df?auto=format&fit=crop&w=500&h=600&q=70" alt="">
+      <img src="https://images.unsplash.com/photo-1758273705438-2bb9e0eb21b7?auto=format&fit=crop&w=500&h=600&q=70" alt="">
+      <img src="https://images.unsplash.com/photo-1740657254989-42fe9c3b8cce?auto=format&fit=crop&w=500&h=600&q=70" alt="">
+      <img src="https://images.unsplash.com/photo-1669101602108-fa5ba89507ee?auto=format&fit=crop&w=500&h=600&q=70" alt="">
+      <img src="https://images.unsplash.com/photo-1742483359033-13315b247c74?auto=format&fit=crop&w=500&h=600&q=70" alt="">
+      <img src="https://images.unsplash.com/photo-1646980241033-cd7abda2ee88?auto=format&fit=crop&w=500&h=600&q=70" alt="">
+    </div>
+  </div>
+  <div class="team-copy">
+    <h2 class="h2 reveal-lines"><span class="l">Ein Team mit Herz.</span></h2>
+    <p class="fade-up">Hinter jedem sauberen Raum stehen Menschen. Lerne die Profis kennen, die mit Leidenschaft, Erfahrung und einem Auge fürs Detail für dich im Einsatz sind.</p>
+    <a href="#kontakt" class="btn btn-light btn-center"><span class="btn-bg"></span><span class="btn-text">Jobs bei Glanz &amp; Gloria</span><span class="btn-arrow diag"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+  </div>
+  <div class="marquee" data-dir="1">
+    <div class="marquee-track">
+      <img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=500&h=600&q=70" alt="">
+      <img src="https://images.unsplash.com/photo-1512479373983-bd28a541041b?auto=format&fit=crop&w=500&h=600&q=70" alt="">
+      <img src="https://images.unsplash.com/photo-1692133219782-070d4ac2aefb?auto=format&fit=crop&w=500&h=600&q=70" alt="">
+      <img src="https://images.unsplash.com/photo-1482449609509-eae2a7ea42b7?auto=format&fit=crop&w=500&h=600&q=70" alt="">
+      <img src="https://images.unsplash.com/photo-1585128792020-803d29415281?auto=format&fit=crop&w=500&h=600&q=70" alt="">
+      <img src="https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?auto=format&fit=crop&w=500&h=600&q=70" alt="">
+      <img src="https://images.unsplash.com/photo-1649083048337-4aeb6dda80bb?auto=format&fit=crop&w=500&h=600&q=70" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES (light, sticky) ============ -->
+<section class="services light" id="leistungen">
+  <div class="services-sticky">
+    <h2 class="h2">Die Kunst<br>der Sauberkeit.</h2>
+    <p>Reinigung ist mehr als Putzen: Es ist Handwerk, Verantwortung und ein Gefühl von Ankommen. Entdecke, was wir für dich tun können.</p>
+  </div>
+  <div class="services-list">
+    <article class="service" id="geschaeftskunden">
+      <div class="service-text">
+        <h3>Büro- &amp; Unterhalts&shy;reinigung</h3>
+        <a href="#angebot" class="btn btn-cream"><span class="btn-bg"></span><span class="btn-text">Entdecken</span><span class="btn-arrow"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+      </div>
+      <div class="service-media">
+        <div class="img-zoom"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=75" alt=""></div>
+        <p>Täglich, wöchentlich oder nach Bedarf: Wir halten Arbeitsplätze, Meetingräume und Küchen so sauber, dass sich dein Team wohlfühlt und Kunden beeindruckt sind.</p>
+      </div>
+    </article>
+    <article class="service">
+      <div class="service-text">
+        <h3>Glas- &amp; Fenster&shy;reinigung</h3>
+        <a href="#angebot" class="btn btn-cream"><span class="btn-bg"></span><span class="btn-text">Entdecken</span><span class="btn-arrow"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+      </div>
+      <div class="service-media">
+        <div class="img-zoom"><img src="https://images.unsplash.com/photo-1512479373983-bd28a541041b?auto=format&fit=crop&w=900&q=75" alt=""></div>
+        <p>Streifenfrei bis in den 12. Stock: Fenster, Rahmen, Wintergärten und Glasfassaden, mit Osmose-Technik und geschultem Personal.</p>
+      </div>
+    </article>
+    <article class="service">
+      <div class="service-text">
+        <h3>Praxis- &amp; Hygiene&shy;reinigung</h3>
+        <a href="#angebot" class="btn btn-cream"><span class="btn-bg"></span><span class="btn-text">Entdecken</span><span class="btn-arrow"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+      </div>
+      <div class="service-media">
+        <div class="img-zoom"><img src="https://images.unsplash.com/photo-1713110824336-f78c320dcf8e?auto=format&fit=crop&w=900&q=75" alt=""></div>
+        <p>Arztpraxen, Kanzleien, Studios: Reinigung nach Hygieneplan, dokumentiert und mit zertifizierten Desinfektionsmitteln.</p>
+      </div>
+    </article>
+    <article class="service">
+      <div class="service-text">
+        <h3>Wohnungs- &amp; Grund&shy;reinigung</h3>
+        <a href="#angebot" class="btn btn-cream"><span class="btn-bg"></span><span class="btn-text">Entdecken</span><span class="btn-arrow"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+      </div>
+      <div class="service-media">
+        <div class="img-zoom"><img src="https://images.unsplash.com/photo-1758273238415-01ec03d9ef27?auto=format&fit=crop&w=900&q=75" alt=""></div>
+        <p>Nach dem Umzug, vor der Übergabe oder einfach, weil es Zeit ist: Wir machen dein Zuhause wieder wie neu.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+
+<!-- ============ FITNESSSTUDIOS ============ -->
+<section class="gym" id="fitness" data-theme="dark">
+  <div class="gym-media" data-speed="0.12"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=75" alt="Trainingsfläche eines Fitnessstudios mit Hanteln"></div>
+  <div class="gym-copy">
+    <p class="gym-kicker">Fitnessstudios &amp; Gyms</p>
+    <h2 class="h2">Sauber trainieren.<br>Rund um die Uhr.</h2>
+    <p class="gym-lead">Wir reinigen Fitnessstudios in Fulda und Umgebung, vom kleinen Studio bis zur großen Fitnesskette. Nachts, wenn die Flächen frei sind, oder im laufenden Betrieb, ohne zu stören.</p>
+    <ul class="gym-list">
+      <li><b>Geräte &amp; Hanteln</b><span>Griffe, Polster und Ablagen täglich desinfiziert</span></li>
+      <li><b>Umkleiden &amp; Duschen</b><span>Kalk, Haare und Gerüche: hygienisch nach Plan</span></li>
+      <li><b>Böden &amp; Spiegel</b><span>Gummiböden maschinell gereinigt, Spiegel streifenfrei</span></li>
+      <li><b>24/7-Studios</b><span>Feste Nachtfenster, jede Reinigung mit Protokoll</span></li>
+    </ul>
+    <a href="#angebot" class="btn btn-blue"><span class="btn-bg"></span><span class="btn-text">Angebot für dein Studio</span><span class="btn-arrow"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+  </div>
+</section>
+
+<!-- ============ JOURNAL ============ -->
+<section class="journal light" id="ratgeber">
+  <div class="journal-head">
+    <h2 class="h2">Der Glanz-<br>Ratgeber.</h2>
+    <p>Tipps, Geschichten und Einblicke aus dem Alltag unserer Profis.</p>
+    <a href="#ratgeber" class="btn btn-cream"><span class="btn-bg"></span><span class="btn-text">Alle Artikel</span><span class="btn-arrow"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+  </div>
+  <div class="journal-cards">
+    <a class="card" href="#ratgeber" data-speed="0">
+      <div class="img-zoom"><img src="https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?auto=format&fit=crop&w=700&h=800&q=75" alt=""></div>
+      <h3>7 Profi-Tricks für streifenfreie Fenster</h3>
+      <div class="meta"><span class="tag">Tipps</span> — 2026-11-28</div>
+    </a>
+    <a class="card" href="#ratgeber" data-speed="0.12">
+      <div class="img-zoom"><img src="https://images.unsplash.com/photo-1758273705438-2bb9e0eb21b7?auto=format&fit=crop&w=700&h=800&q=75" alt=""></div>
+      <h3>Ein Tag mit unserem Frühschicht-Team: zwischen 5 Uhr und Feierabend</h3>
+      <div class="meta"><span class="tag">Geschichten</span> — 2026-10-14</div>
+    </a>
+    <a class="card" href="#ratgeber" data-speed="-0.06">
+      <div class="img-zoom"><img src="https://images.unsplash.com/photo-1618038483079-bfe64dcb17f1?auto=format&fit=crop&w=700&h=800&q=75" alt=""></div>
+      <h3>Glanz &amp; Gloria stellt komplett auf zertifizierte Öko-Reinigungsmittel um</h3>
+      <div class="meta"><span class="tag">Presse</span> — 2026-09-02</div>
+    </a>
+  </div>
+</section>
+
+<!-- ============ SUSTAINABILITY ============ -->
+<section class="green" id="nachhaltigkeit" data-theme="dark">
+  <div class="green-inner">
+  <div class="green-copy">
+    <p class="section-kicker">Nachhaltigkeit</p>
+    <h2 class="h2 green-title">Sauber für Mensch<br>und Umwelt.</h2>
+    <p class="green-lead">Sauberkeit darf nicht auf Kosten anderer gehen. Deshalb reinigen wir mit zertifizierten Öko-Mitteln, fahren im Stadtgebiet elektrisch und beschäftigen unser Team fair und unbefristet.</p>
+    <ul class="green-facts"><li>Biologisch abbaubare Mittel</li><li>Mikrofaser statt Einweg</li><li>Faire, feste Verträge</li></ul>
+    <a href="#angebot" class="btn btn-mint"><span class="btn-bg"></span><span class="btn-text">Angebot anfragen</span><span class="btn-arrow"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+  </div>
+  <svg class="ornament" viewBox="0 0 700 360" fill="none" aria-hidden="true">
+    <!-- Linienzeichnung: Sprühflasche, Eimer mit Wischmopp, Schwamm, Abzieher, Funkeln -->
+    <g class="draw">
+      <path d="M60 330 h580"/>
+      <path d="M140 330 v-118 q0 -24 22 -34 h36 q22 10 22 34 v118 z"/>
+      <path d="M168 178 v-24 h24 v24"/>
+      <path d="M160 154 h52 l22 12 h-26"/>
+      <path d="M204 154 q-2 16 -10 26"/>
+      <path d="M150 240 h60 M150 262 h60"/>
+      <path d="M246 156 l26 -12 M248 166 h30 M246 176 l26 12"/>
+      <path d="M286 214 h128 l-16 116 h-96 z"/>
+      <path d="M286 214 q64 -64 128 0"/>
+      <path d="M300 238 h100"/>
+      <path d="M392 206 l78 -156"/>
+      <path d="M464 52 l22 10"/>
+      <path d="M512 330 v-34 q0 -8 8 -8 h104 q8 0 8 8 v34"/>
+      <path d="M512 306 h120"/>
+      <circle cx="540" cy="318" r="4"/><circle cx="572" cy="314" r="3"/><circle cx="604" cy="319" r="4"/>
+      <path d="M540 236 h100 M590 236 v-96 M582 140 h16"/>
+      <circle cx="452" cy="132" r="10"/><circle cx="480" cy="104" r="6"/><circle cx="432" cy="96" r="4"/>
+      <path d="M100 70 q4 18 22 22 q-18 4 -22 22 q-4 -18 -22 -22 q18 -4 22 -22z"/>
+      <path d="M604 54 q3 12 15 15 q-12 3 -15 15 q-3 -12 -15 -15 q12 -3 15 -15z"/>
+      <path d="M262 92 c0 -14 14 -28 14 -28 s14 14 14 28 a14 14 0 0 1 -28 0z"/>
+    </g>
+  </svg>
+  </div>
+</section>
+
+<!-- ============ ANGEBOTS-FORMULAR ============ -->
+<section class="offer light-cool" id="angebot">
+  <div class="offer-wrap">
+  <div class="offer-side">
+    <p class="section-kicker">Kostenlos &amp; unverbindlich</p>
+    <h2 class="h2 offer-title">Dein Angebot<br>in 24 Stunden.</h2>
+    <p class="offer-lead">Erzähl uns kurz, was gereinigt werden soll. Wir melden uns innerhalb von 24 Stunden mit einem fairen Festpreis, auf Wunsch nach einer kostenlosen Besichtigung vor Ort.</p>
+    <div class="offer-check"><p>Unsicher, was du brauchst? In 30 Sekunden zur passenden Reinigung.</p><button class="btn btn-white" data-quiz-open><span class="btn-bg"></span><span class="btn-text">Reinigungs-Check starten</span><span class="btn-arrow accent"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button></div>
+  </div>
+  <form class="offer-card" novalidate>
+    <div class="offer-grid">
+      <label class="field"><input name="vorname" required placeholder=" "><span>Vorname *</span></label>
+      <label class="field"><input name="nachname" required placeholder=" "><span>Nachname *</span></label>
+      <label class="field"><input name="firma" placeholder=" "><span>Firma / Objekt</span></label>
+      <label class="field"><input name="flaeche" inputmode="numeric" placeholder=" "><span>Fläche in m²</span></label>
+      <label class="field"><input name="email" type="email" required placeholder=" "><span>E-Mail *</span></label>
+      <label class="field"><input name="telefon" type="tel" placeholder=" "><span>Telefon</span></label>
+      <label class="field full"><select name="leistung"><option>Büro- &amp; Unterhaltsreinigung</option><option>Glas- &amp; Fensterreinigung</option><option>Praxis- &amp; Hygienereinigung</option><option>Wohnungs- &amp; Grundreinigung</option><option>Bauendreinigung</option><option>Sonstiges</option></select><span class="up">Gewünschte Leistung</span></label>
+      <label class="field full"><textarea name="nachricht" rows="2" placeholder=" "></textarea><span>Nachricht</span></label>
+    </div>
+    <label class="consent"><input type="checkbox" required> Ich stimme zu, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden.</label>
+    <button type="submit" class="btn btn-blue"><span class="btn-bg"></span><span class="btn-text">Anfrage senden</span><span class="btn-arrow"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button>
+    <p class="offer-note" aria-live="polite"></p>
+  </form>
+  </div>
+</section>
+
+<!-- ============ ABSCHLUSS: CTA + Footer-Box ============ -->
+<div class="finale">
+<section class="cta" data-theme="dark">
+  <div class="cta-bg" style="--img:url('https://images.unsplash.com/photo-1783125127079-7cbd3bc4c468?auto=format&fit=crop&w=2000&q=80')"></div>
+  <div class="cta-inner">
+    <p class="eyebrow serif">SAUBERKEIT MIT HERZ</p>
+    <h2 class="h2 h2-xl reveal-lines">
+      <span class="l">Der erste Eindruck</span>
+      <span class="l">zählt. Immer.</span>
+    </h2>
+    <a href="#angebot" class="btn btn-light btn-center"><span class="btn-bg"></span><span class="btn-text">Kostenloses Angebot</span><span class="btn-arrow"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" id="kontakt">
+  <div class="footer-glass">
+    <div class="footer-logo">
+      <!-- Negativ-Logo inline (Lockup mit <text> in Outfit; entspricht assets/logo-negativ.svg) -->
+      <svg class="footer-lockup" viewBox="0 0 458 120" role="img" aria-label="Glanz &amp; Gloria – Reinigungsservice">
+        <path fill="#FFFFFF" d="M108.78 83.16A54 54 0 1 1 54.92 6.24A49.5 49.5 0 1 0 108.78 83.16Z"/>
+        <path fill="#00A3E0" d="M74.02 21.47A41 41 0 0 1 67.11 100.38A43.95 43.95 0 0 0 74.02 21.47Z"/>
+        <path fill="#00A3E0" fill-rule="evenodd" d="M61.00 33.00C67.93 48.20 77.50 62.77 77.50 73.00A16.5 16.5 0 0 1 44.50 73.00C44.50 62.77 54.07 48.20 61.00 33.00ZM66.50 66.50Q67.54 71.96 73.00 73.00Q67.54 74.04 66.50 79.50Q65.46 74.04 60.00 73.00Q65.46 71.96 66.50 66.50Z"/>
+        <path fill="#FFFFFF" d="M35.00 48.00Q36.12 53.88 42.00 55.00Q36.12 56.12 35.00 62.00Q33.88 56.12 28.00 55.00Q33.88 53.88 35.00 48.00ZM42.00 35.70Q42.61 38.89 45.80 39.50Q42.61 40.11 42.00 43.30Q41.39 40.11 38.20 39.50Q41.39 38.89 42.00 35.70Z"/>
+        <text x="131" y="62" font-family="Outfit, sans-serif" font-weight="600" font-size="38" letter-spacing="1" fill="#00A3E0">GLANZ <tspan fill="#FFFFFF" font-weight="500">&amp;</tspan> GLORIA</text>
+        <text x="132.5" y="86" font-family="Outfit, sans-serif" font-weight="500" font-size="11.5" letter-spacing="6.2" fill="#FFFFFF" fill-opacity=".78">REINIGUNGSSERVICE</text>
+      </svg>
+      <p class="footer-claim">Sauberkeit mit Herz.<br>Deine Reinigungsfirma in Fulda.</p>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M16.6 3c.4 2.3 1.9 3.9 4.1 4.1v3.2c-1.5 0-2.9-.4-4.1-1.2v6.1c0 3.4-2.6 5.8-5.8 5.8S5 18.6 5 15.3s2.7-5.9 6.1-5.8v3.3c-1.5-.2-2.8.9-2.8 2.5 0 1.4 1.1 2.5 2.5 2.5 1.5 0 2.6-1.1 2.6-2.8V3h3.2z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-cols">
+      <div>
+        <h4>Unternehmen</h4>
+        <a href="#geschichte">Unsere Geschichte</a>
+        <a href="#team">Team &amp; Jobs</a>
+        <a href="#nachhaltigkeit">Nachhaltigkeit</a>
+        <a href="#ratgeber">Ratgeber</a>
+      </div>
+      <div>
+        <h4>Leistungen</h4>
+        <a href="#leistungen">Büroreinigung</a>
+        <a href="#leistungen">Fensterreinigung</a>
+        <a href="#leistungen">Praxisreinigung</a>
+        <a href="#fitness">Fitnessstudios</a>
+      </div>
+      <div>
+        <h4>Service</h4>
+        <a href="#prozess">So arbeiten wir</a>
+        <a href="#angebot" data-quiz-open>Reinigungs-Check</a>
+        <a href="#angebot">Angebot anfragen</a>
+      </div>
+      <div class="contact">
+        <h4>Kontakt</h4>
+        <p><span>Telefon</span><a href="tel:+491634069415">0163 4069415</a></p>
+        <p><span>E-Mail</span><a href="mailto:info@mein-glanzgloria.de">info@mein-glanzgloria.de</a></p>
+        <p><span>Adresse</span>Johannisstraße 6, 36041 Fulda</p>
+        <p><span>Inhaber</span>Natnael Ashmelash</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-legal">
+    <span>© 2026 Glanz &amp; Gloria</span>
+    <nav><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">AGB</a></nav>
+    <span>www.mein-glanzgloria.de</span>
+  </div>
+</footer>
+</div>
+</main>
+
+<!-- ============ QUIZ MODAL ============ -->
+<div class="quiz-modal" aria-hidden="true">
+  <div class="quiz-box">
+    <button class="quiz-close" aria-label="Schließen">✕</button>
+    <div class="quiz-progress"><i></i></div>
+    <div class="quiz-stage"></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="main.js"></script>
+<script type="module">
+  // 3D-Szenen laden (scene3d.js), ohne dass die restliche Seite davon abhängt
+  import('./scene3d.js').then(m => {
+    const sec = document.querySelector('.clean3d');
+    if (sec && m.initCleanScene) m.initCleanScene(sec);
+    const cards = document.querySelector('.cards3d');
+    if (cards && m.initServiceCards) m.initServiceCards(cards);
+    window.ScrollTrigger && ScrollTrigger.refresh();
+  }).catch(err => console.warn('3D-Szene nicht geladen:', err));
+</script>
+</body>
+</html>

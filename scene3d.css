@@ -1,0 +1,207 @@
+/* =========================================================
+   Glanz & Gloria – 3D-Szenen (scene3d.js)
+   ========================================================= */
+
+/* ---------- Scroll-Szene ---------- */
+.clean3d{
+  position:relative;
+  height:500vh;
+  background:#e9eef3;
+  color:#12263A;
+  font-family:"Outfit",system-ui,sans-serif;
+}
+.clean3d-sticky{
+  position:sticky;
+  top:0;
+  height:100vh;
+  height:100svh;
+  width:100%;
+  overflow:hidden;
+  background:#e9eef3;
+}
+.clean3d-canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  transform-origin:50% 50%;
+  will-change:transform;
+}
+.clean3d-ui{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:2;
+}
+
+/* Kapitel-Texte (Phase 1–3) */
+.c3-cap{
+  position:absolute;
+  left:clamp(20px,4vw,64px);
+  bottom:clamp(28px,6vh,72px);
+  max-width:min(560px,80vw);
+  opacity:0;
+  transform:translateY(18px);
+  will-change:opacity,transform;
+}
+.c3-cap-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  color:#3E4A56;
+}
+.c3-cap-eyebrow::before{
+  content:"";width:8px;height:8px;border-radius:50%;
+  background:#7FAEE0;box-shadow:0 0 0 4px rgba(127,174,224,.22);
+}
+.c3-cap-title{
+  margin:12px 0 0;
+  font-size:clamp(30px,3.6vw,54px);
+  font-weight:500;line-height:1.02;letter-spacing:-.025em;
+  color:#12263A;
+}
+.c3-cap-text{
+  margin:12px 0 0;max-width:420px;
+  font-size:16px;line-height:1.45;color:#4a5866;
+}
+
+/* Fortschrittsleiste rechts */
+.c3-progress{
+  position:absolute;right:clamp(18px,3vw,44px);top:50%;
+  width:2px;height:120px;margin-top:-60px;border-radius:2px;
+  background:rgba(62,74,86,.14);overflow:hidden;
+}
+.c3-progress i{position:absolute;left:0;top:0;width:100%;height:100%;background:#3E4A56;transform-origin:0 0;transform:scaleY(0)}
+
+/* Dashboard (Phase 4) – Box wird per JS exakt auf die Karte gelegt */
+.c3-dash{position:absolute;left:0;top:0;width:0;height:0}
+.c3-dash > *{opacity:0}
+.c3-panel{
+  position:absolute;
+  background:rgba(255,255,255,.82);
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);
+  backdrop-filter:blur(14px) saturate(1.2);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 10px 30px -12px rgba(18,38,58,.22),0 1px 2px rgba(18,38,58,.06);
+  border-radius:18px;
+  color:#12263A;
+}
+.c3-head{
+  left:18px;top:18px;padding:10px 14px 10px 12px;
+  display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;border-radius:14px;
+}
+.c3-head .dot{width:8px;height:8px;border-radius:50%;background:#7FAEE0;box-shadow:0 0 0 0 rgba(127,174,224,.6);animation:c3pulse 2s infinite}
+.c3-head small{color:#7b8896;font-weight:400;margin-left:4px}
+@keyframes c3pulse{0%{box-shadow:0 0 0 0 rgba(127,174,224,.55)}70%{box-shadow:0 0 0 9px rgba(127,174,224,0)}100%{box-shadow:0 0 0 0 rgba(127,174,224,0)}}
+
+.c3-gauge{left:18px;top:72px;width:176px;padding:16px 16px 14px;text-align:center}
+.c3-gauge svg{display:block;width:120px;height:120px;margin:0 auto}
+.c3-gauge .trk{stroke:rgba(62,74,86,.1)}
+.c3-gauge .val{stroke:#7FAEE0;transition:none}
+.c3-gauge-num{position:absolute;left:0;right:0;top:56px;font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.c3-gauge-num small{display:block;font-size:12px;font-weight:500;color:#7b8896;margin-top:4px;letter-spacing:0}
+.c3-gauge-label{margin-top:8px;font-size:13px;font-weight:500;color:#3E4A56}
+
+.c3-badge{
+  right:18px;top:18px;padding:10px 14px 10px 10px;border-radius:14px;
+  display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;
+}
+.c3-badge .ck{
+  width:28px;height:28px;border-radius:9px;display:grid;place-items:center;
+  background:#12263A;color:#fff;font-size:15px;
+}
+.c3-badge small{display:block;font-size:11.5px;font-weight:400;color:#7b8896;line-height:1.1}
+
+.c3-stats{right:18px;top:76px;padding:12px 14px;width:190px;font-size:13px}
+.c3-stats div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(62,74,86,.08)}
+.c3-stats div:last-child{border-bottom:0}
+.c3-stats span{color:#7b8896}
+.c3-stats b{font-weight:600}
+
+.c3-chips{position:absolute;left:18px;bottom:18px;display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100% - 36px)}
+.c3-chip{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 14px 9px 10px;border-radius:999px;
+  background:rgba(255,255,255,.86);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:0 8px 24px -12px rgba(18,38,58,.25);
+  font-size:13.5px;font-weight:500;color:#12263A;white-space:nowrap;
+  opacity:0;transform:translateY(10px);
+}
+.c3-chip i{width:18px;height:18px;border-radius:50%;background:#7FAEE0;position:relative;flex:none}
+.c3-chip i::after{content:"";position:absolute;left:6px;top:4px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+
+/* projizierte Wegpunkte */
+.c3-wp{
+  position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;
+  border-radius:50%;background:#12263A;color:#fff;
+  display:grid;place-items:center;font-size:13px;font-weight:600;
+  box-shadow:0 0 0 5px rgba(127,174,224,.35),0 6px 16px -4px rgba(18,38,58,.4);
+  opacity:0;
+}
+.c3-wp.is-end{background:#7FAEE0;color:#12263A}
+.c3-wp.is-end::after{
+  content:"";position:absolute;inset:-6px;border-radius:50%;
+  border:2px solid rgba(127,174,224,.7);animation:c3ring 1.8s infinite;
+}
+@keyframes c3ring{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.8);opacity:0}}
+
+@media (max-width:760px){
+  .c3-gauge{width:132px;top:64px;padding:12px}
+  .c3-gauge svg{width:92px;height:92px}
+  .c3-gauge-num{top:44px;font-size:20px}
+  .c3-stats{display:none}
+  .c3-head small{display:none}
+  .c3-badge{top:auto;bottom:118px;right:12px}
+  .c3-chip{font-size:12px;padding:7px 11px 7px 8px}
+  .c3-progress{display:none}
+}
+
+/* ---------- Service-Karten ---------- */
+.cards3d{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 var(--pad,20px);
+  box-sizing:content-box;
+}
+.card3d{
+  position:relative;
+  display:block;
+  aspect-ratio:4/5;
+  border-radius:22px;
+  background:#e9eef3;
+  overflow:hidden;
+  text-decoration:none;
+  color:#12263A;
+  isolation:isolate;
+  transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s cubic-bezier(.16,1,.3,1);
+  box-shadow:0 0 0 1px rgba(18,38,58,.04);
+}
+.card3d:hover{transform:translateY(-4px);box-shadow:0 24px 48px -28px rgba(18,38,58,.35),0 0 0 1px rgba(18,38,58,.05)}
+.card3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.card3d h3{
+  position:relative;z-index:1;margin:0;
+  padding:26px 28px 0;
+  font-family:"Outfit",system-ui,sans-serif;font-weight:500;font-size:30px;line-height:1.05;letter-spacing:-.02em;
+  color:#12263A;
+}
+.card3d-arrow{
+  position:absolute;z-index:1;left:22px;bottom:22px;
+  width:56px;height:56px;border-radius:16px;
+  display:grid;place-items:center;
+  background:rgba(255,255,255,.62);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.8);
+  font-size:22px;color:#12263A;
+  transition:background .4s,color .4s,transform .5s cubic-bezier(.16,1,.3,1);
+}
+.card3d:hover .card3d-arrow{background:#12263A;color:#fff;transform:scale(1.06)}
+.card3d:focus-visible{outline:2px solid #7FAEE0;outline-offset:3px}
+
+@media (max-width:900px){
+  .cards3d{grid-template-columns:1fr;max-width:460px}
+  .card3d{aspect-ratio:5/4}
+}

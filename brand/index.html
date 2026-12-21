@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glanz & Gloria Markenhandbuch</title>
+<meta name="claude:search" content="Markenhandbuch (Brand Guideline) einer Reinigungsfirma: Markenstrategie, Zielgruppen, Claims, Tonalität, Logo mit Konstruktionszeichnung und Schutzzone, Farben mit Kontrastwerten, Schriften, Bildsprache, Logo-Mockups auf Fotos und Marketingplan. Weißes, ruhiges Layout mit Cyan- und Nachtblau-Flächen, wie ein Corporate-Design-Manual einer Agentur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="logo/logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="brand.css">
+<style>
+/* ---------- Titel ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(88vh,820px)}
+.hero-l{padding:clamp(40px,6vw,96px) max(5vw,16px);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.hero-l .logo{width:min(340px,80%)}
+.hero-l h1{margin:0 0 22px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:14px;color:var(--muted)}
+.hero-meta b{display:block;color:var(--night);font-weight:600;font-size:15px}
+.hero-r{position:relative;background:var(--night);overflow:hidden;display:grid;place-items:center}
+.hero-r .big{position:absolute;width:118%;right:-34%;top:50%;transform:translateY(-50%);opacity:.95}
+.hero-r .claim{position:absolute;left:max(5vw,24px);bottom:clamp(28px,5vw,56px);font-family:var(--f-head);font-weight:500;font-size:clamp(24px,2.6vw,34px);color:#fff;letter-spacing:-.01em}
+.hero-r .claim span{color:var(--cyan)}
+
+/* ---------- Überblick ---------- */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.facts div{background:#fff;padding:24px}
+.facts small{display:block;color:var(--muted);font-size:13.5px;margin-bottom:6px}
+.facts strong{font-family:var(--f-head);font-weight:600;font-size:21px;color:var(--night);line-height:1.2;display:block}
+.facts .sw{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+
+/* ---------- Logo ---------- */
+.variants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.var{border-radius:var(--r);padding:clamp(28px,4vw,56px);min-height:220px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;border:1px solid var(--line)}
+.var [data-logo]{width:min(360px,100%)}
+.var p{margin:0;font-size:14px}
+.var b{font-family:var(--f-head);font-weight:600}
+.v-color{background:#fff}
+.v-neg{background:var(--night);color:#C9D6E3;border-color:transparent}.v-neg b{color:#fff}
+.v-white{background:var(--cyan);color:#fff;border-color:transparent}
+.v-black{background:#fff}
+.anatomy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:clamp(48px,6vw,88px)}
+.anatomy-fig{position:relative;background:var(--mist);border-radius:var(--r);padding:clamp(24px,4vw,48px)}
+.anatomy-fig svg{width:100%;height:auto}
+.anatomy ol{margin:0;padding:0;list-style:none;counter-reset:a}
+.anatomy li{counter-increment:a;display:grid;grid-template-columns:34px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.anatomy li::before{content:counter(a);width:28px;height:28px;border-radius:50%;background:var(--night);color:#fff;font:600 14px/28px var(--f-head);text-align:center}
+.anatomy li b{font-family:var(--f-head);font-weight:600;color:var(--night);display:block;font-size:17px}
+
+/* ---------- Konstruktion ---------- */
+.blueprint{background:#0B1824;border-radius:var(--r);padding:clamp(16px,3vw,40px);overflow-x:auto}
+.blueprint svg{min-width:640px;width:100%;height:auto}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.rules .card h3{display:flex;align-items:baseline;gap:10px}
+.rules .card h3 span{font-family:var(--f-text);font-weight:500;font-size:14px;color:#9FB2C3}
+.minsize{display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-top:12px}
+.minsize div{text-align:center;font-size:13.5px;color:#9FB2C3}
+.minsize [data-logo]{margin:0 auto 8px}
+.donts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.dont-tile{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.dont-tile .stage{height:150px;display:grid;place-items:center;padding:20px;position:relative;overflow:hidden;background:#fff}
+.dont-tile .stage [data-logo]{width:78%}
+.dont-tile .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),#C2413A calc(50% - 1px),#C2413A calc(50% + 1px),transparent calc(50% + 1px));opacity:.55}
+.dont-tile p{margin:0;padding:14px 18px;font-size:14.5px;border-top:1px solid var(--line)}
+
+/* ---------- Farben ---------- */
+.swatches{display:grid;grid-template-columns:2fr 1.4fr 1fr 1fr;gap:16px}
+.sw{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
+.sw .chip{min-height:200px;padding:22px;display:flex;align-items:flex-end;font-family:var(--f-head);font-weight:600;font-size:22px}
+.sw dl{margin:0;padding:16px 20px 20px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
+.sw dt{color:var(--muted)}
+.sw dd{margin:0;font-variant-numeric:tabular-nums;color:var(--night);font-weight:500}
+.sw .use{padding:0 20px 20px;font-size:14px;color:var(--slate);margin:0}
+.ratio{display:flex;height:64px;border-radius:14px;overflow:hidden;margin:28px 0 8px}
+.ratio div{display:flex;align-items:flex-end;padding:10px 12px;font-size:13.5px;font-weight:500}
+.contrast{width:100%;border-collapse:collapse;font-size:15px}
+.contrast th{text-align:left;font-weight:500;color:var(--muted);font-size:13.5px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.contrast td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.contrast .smp{display:inline-block;padding:6px 12px;border-radius:8px;font-weight:600;font-family:var(--f-head);white-space:nowrap}
+.ok{color:#1F7A55;font-weight:600}.no{color:#B23A33;font-weight:600}
+
+/* ---------- Typografie ---------- */
+.fonts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.font{border-radius:var(--r);padding:clamp(24px,3vw,40px);border:1px solid var(--line);background:#fff}
+.font .aa{font-size:clamp(96px,12vw,160px);line-height:.9;color:var(--night);margin:4px 0 18px;letter-spacing:-.04em}
+.font .chars{font-size:18px;letter-spacing:.02em;color:var(--slate);word-break:break-all;margin-bottom:16px}
+.font .weights{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:17px;color:var(--night)}
+.scale{margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--line)}
+.scale-row{display:grid;grid-template-columns:150px minmax(0,1fr) 170px;gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.scale-row small{font-size:13.5px;color:var(--muted);line-height:1.4}
+.scale-row .spec{font-size:13.5px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.scale-row .smp{color:var(--night);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hier{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(40px,5vw,72px)}
+.hier-fig{background:var(--mist);border-radius:var(--r);padding:clamp(20px,3vw,36px);overflow-x:auto}
+.hier-fig svg{min-width:420px;width:100%;height:auto}
+
+/* ---------- Bildsprache ---------- */
+.look{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:8px}
+.look div{border-radius:14px;padding:18px;background:#16293A;border:1px solid var(--line-dark)}
+.look b{display:block;font-family:var(--f-head);font-weight:600;color:#fff;font-size:18px;margin-bottom:6px}
+.look span{font-size:14.5px;color:#B9C8D6}
+.grade{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:16px 0 6px}
+.grade i{flex:1}
+
+/* ---------- Downloads ---------- */
+.files{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.file{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.file .pv{height:120px;display:grid;place-items:center;padding:18px}
+.file .pv [data-logo]{width:80%}
+.file .pv [data-logo="mark"]{width:64px}
+.file p{margin:0;padding:12px 14px;font-size:14px;border-top:1px solid var(--line)}
+.file code{font-size:13.5px;color:var(--night)}
+footer.end{background:var(--night);color:#9FB2C3;padding:48px max(5vw,16px);font-size:14px}
+footer.end .in{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer.end [data-logo]{width:200px}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-r{min-height:360px}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .anatomy,.hier{grid-template-columns:1fr}
+  .rules,.donts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .swatches{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .look,.files{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .scale-row{grid-template-columns:110px minmax(0,1fr)}
+  .scale-row .spec{grid-column:1/-1;text-align:left}
+}
+@media (max-width:600px){
+  .variants,.fonts,.rules,.donts,.swatches,.facts{grid-template-columns:1fr}
+  .look,.files{grid-template-columns:1fr}
+  .scale-row{grid-template-columns:1fr}
+  .contrast thead{display:none}
+  .contrast tr{display:grid;grid-template-columns:1fr auto;padding:10px 0;border-bottom:1px solid var(--line)}
+  .contrast td{border:0;padding:4px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="in">
+    <a class="brand" href="#start" aria-label="Zum Anfang"><span data-logo="lockup" data-tagline="no"></span></a>
+    <nav class="scroll" aria-label="Kapitel">
+      <a href="#strategie">Strategie</a>
+      <a href="#zielgruppen">Zielgruppen</a>
+      <a href="#claims">Claims</a>
+      <a href="#sprache">Sprache</a>
+      <a href="#logo">Logo</a>
+      <a href="#konstruktion">Konstruktion</a>
+      <a href="#farben">Farben</a>
+      <a href="#typografie">Schriften</a>
+      <a href="#bildsprache">Bildsprache</a>
+      <a href="#anwendungen">Anwendungen</a>
+      <a href="#platzierung">Platzierung</a>
+      <a href="#marketing">Marketing</a>
+      <a href="#dateien">Dateien</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ================= TITEL ================= -->
+<section class="hero" id="start">
+  <div class="hero-l">
+    <span class="logo" data-logo="lockup"></span>
+    <div>
+      <h1>Eine Reinigungsfirma, die man an jedem Detail erkennt</h1>
+      <p class="lead">Dieses Handbuch legt fest, wofür Glanz &amp; Gloria steht, wie die Marke aussieht und spricht, und wie wir damit Kunden gewinnen. Es gilt für alles, was unseren Namen trägt: vom Schild über die Arbeitskleidung bis zum Instagram-Post.</p>
+    </div>
+    <div class="hero-meta">
+      <div><b>Version 1.0</b>Dezember 2026</div>
+      <div><b>Gilt für</b>Team, Druckereien, Agenturen</div>
+      <div><b>Ansprechpartner</b>Geschäftsführung</div>
+    </div>
+  </div>
+  <div class="hero-r" aria-hidden="true">
+    <span class="big" data-logo="mark" data-variant="negativ"></span>
+    <p class="claim">Sauberkeit mit Herz<span>.</span></p>
+  </div>
+</section>
+
+<!-- ================= AUF EINEN BLICK ================= -->
+<section class="band mist" id="ueberblick">
+  <div class="wrap">
+    <div class="head">
+      <h2>Die Marke auf einen Blick</h2>
+      <p class="lead">Fünf Festlegungen, die alles Weitere bestimmen. Wer nur diese Seite kennt, macht schon fast alles richtig.</p>
+    </div>
+    <div class="facts">
+      <div><small>Wir sind</small><strong>Eine Reinigungsfirma für Firmen und Zuhause</strong></div>
+      <div><small>Claim</small><strong>Sauberkeit mit Herz.</strong></div>
+      <div><small>Farben</small><strong><span class="sw" style="background:#00A3E0"></span>Glanz-Cyan<br><span class="sw" style="background:#24313F"></span>Gloria-Schiefer</strong></div>
+      <div><small>Schriften</small><strong>Outfit für Überschriften<br>Inter für Text</strong></div>
+    </div>
+  </div>
+</section>
+
+<!--@STRATEGIE-->
+
+<!-- ================= LOGO ================= -->
+<section class="band" id="logo">
+  <div class="wrap">
+    <div class="head">
+      <h2>Ein Logo, vier Fassungen, keine Ausnahmen</h2>
+      <p class="lead">Die farbige Fassung ist der Standard. Die anderen drei gibt es, damit das Logo auf jedem Untergrund und in jeder Technik sauber funktioniert, nicht, um Abwechslung zu schaffen.</p>
+    </div>
+    <div class="variants">
+      <div class="var v-color"><span data-logo="lockup" data-variant="color"></span><p><b>Farbig</b> · Standard auf Weiß und hellen Flächen. Website, Briefbogen, Angebote, Schilder.</p></div>
+      <div class="var v-neg"><span data-logo="lockup" data-variant="negativ"></span><p><b>Negativ</b> · auf Nachtblau und dunklen Fotos. Mond und „&amp;“ werden weiß, Cyan bleibt.</p></div>
+      <div class="var v-white"><span data-logo="lockup" data-variant="white"></span><p><b>Ganz Weiß</b> · auf Cyan, auf Fahrzeugfolie, als Stick auf dunkler Kleidung, auf Milchglas.</p></div>
+      <div class="var v-black"><span data-logo="lockup" data-variant="black"></span><p><b>Ganz Schwarz</b> · Fax, Stempel, Schwarzweiß-Druck, Lasergravur, Formulare von Kunden.</p></div>
+    </div>
+
+    <div class="anatomy">
+      <div class="anatomy-fig"><svg id="anat" viewBox="-10 -6 140 128" aria-label="Aufbau der Bildmarke"></svg></div>
+      <div>
+        <h3>Jedes Element hat eine Aufgabe</h3>
+        <ol>
+          <li><div><b>Der Mond</b>Wir sind da, wenn andere schlafen: früh am Morgen, abends, am Wochenende. Er steht für Verlässlichkeit rund um die Uhr und rahmt alles ein.</div></li>
+          <li><div><b>Der Tropfen</b>Wasser ist unser Werkzeug und steht für Reinheit. Er ist das Zentrum der Marke und immer in Cyan.</div></li>
+          <li><div><b>Das Funkeln</b>Das sichtbare Ergebnis. Es ist aus dem Tropfen ausgestanzt, nicht aufgemalt: Der Glanz entsteht aus der Arbeit selbst.</div></li>
+          <li><div><b>Der Bogen</b>Eine wischende Bewegung, die dem Mond folgt. Sie verbindet Nacht und Wasser zu einem Kreis: abgeschlossene, gründliche Arbeit.</div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KONSTRUKTION ================= -->
+<section class="band dark" id="konstruktion">
+  <div class="wrap">
+    <div class="head">
+      <h2>Alle Maße leiten sich von einer Einheit ab</h2>
+      <p class="lead">Die Einheit x ist die Höhe der Großbuchstaben im Schriftzug. Schutzzone, Abstände und Mindestgrößen sind Vielfache davon, damit das Logo in jeder Größe gleich gebaut ist.</p>
+    </div>
+    <div class="blueprint"><svg id="bp" viewBox="-96 -64 700 270" role="img" aria-label="Konstruktionszeichnung des Logos mit Maßlinien"></svg></div>
+
+    <div class="rules">
+      <div class="card">
+        <h3>Schutzzone <span>1 x rundum</span></h3>
+        <p>In diesem Rahmen steht nichts: kein Text, keine Bildkante, kein anderes Logo. Auf Fotos zählt die Zone auch zur Bildruhe, also keine unruhigen Stellen direkt am Logo.</p>
+      </div>
+      <div class="card">
+        <h3>Proportionen <span>fest verbunden</span></h3>
+        <p>Bildmarke ≈ 3,8 x hoch. Abstand Marke zu Schrift ≈ 0,8 x. Der Schriftzug sitzt optisch mittig zur Marke. Marke und Schrift werden nie getrennt skaliert oder verschoben.</p>
+      </div>
+      <div class="card">
+        <h3>Mindestgrößen</h3>
+        <div class="minsize">
+          <div><span data-logo="lockup" data-variant="negativ" style="width:120px"></span>Logo 120 px · 30 mm</div>
+          <div><span data-logo="lockup" data-variant="negativ" data-tagline="no" style="width:90px"></span>ohne Zeile 90 px · 22 mm</div>
+          <div><span data-logo="mark" data-variant="negativ" style="width:24px"></span>Marke 24 px · 8 mm</div>
+        </div>
+        <p class="note" style="margin-top:14px">Unter 200 px bzw. 45 mm Breite entfällt die Zeile „Reinigungsservice“, sie wäre nicht mehr lesbar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band mist" id="logo-fehler">
+  <div class="wrap">
+    <div class="head">
+      <h2>Sechs Dinge, die das Logo nie erlebt</h2>
+      <p class="lead">Fast jeder Fehler in der Praxis ist einer dieser sechs. Druckereien und Agenturen bekommen diese Seite mit.</p>
+    </div>
+    <div class="donts">
+      <div class="dont-tile"><div class="stage"><span data-logo="lockup" style="transform:scaleX(1.35)"></span></div><p>Nicht verzerren, stauchen oder strecken.</p></div>
+      <div class="dont-tile"><div class="stage"><span data-logo="lockup" style="filter:hue-rotate(140deg) saturate(1.6)"></span></div><p>Keine anderen Farben, auch nicht „passend zur Saison“.</p></div>
+      <div class="dont-tile"><div class="stage"><span data-logo="lockup" style="filter:drop-shadow(4px 6px 4px rgba(0,0,0,.45))"></span></div><p>Keine Schatten, Glanzeffekte oder Konturen.</p></div>
+      <div class="dont-tile"><div class="stage"><span data-logo="lockup" style="transform:rotate(-12deg)"></span></div><p>Nicht drehen oder schräg stellen.</p></div>
+      <div class="dont-tile"><div class="stage" style="background:linear-gradient(135deg,#7FB3E8,#F2C14E 50%,#E26D5A)"><span data-logo="lockup"></span></div><p>Nicht auf unruhige oder bunte Untergründe.</p></div>
+      <div class="dont-tile"><div class="stage"><span data-logo="lockup" style="filter:grayscale(1) contrast(.5) brightness(1.5)"></span></div><p>Nicht blass oder mit zu wenig Kontrast.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FARBEN ================= -->
+<section class="band" id="farben">
+  <div class="wrap">
+    <div class="head">
+      <h2>Cyan zieht den Blick an, Schiefer gibt Halt</h2>
+      <p class="lead">Cyan steht für Wasser, Frische und Klarheit und hebt uns von den üblichen Blau- und Grüntönen der Branche ab. Schiefer und Nachtblau machen die Marke ruhig und seriös. Weiß ist die eigentliche Hauptfarbe: Es zeigt, worum es geht.</p>
+    </div>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#00A3E0;color:#0F1E2C">Glanz-Cyan</div>
+        <dl><dt>HEX</dt><dd>#00A3E0</dd><dt>RGB</dt><dd>0 163 224</dd><dt>CMYK</dt><dd>86 8 0 0</dd><dt>Pantone</dt><dd>299 C</dd></dl>
+        <p class="use">Logo, Buttons, Icons, Flächen. Text darauf immer in Nachtblau.</p></div>
+      <div class="sw"><div class="chip" style="background:#24313F;color:#fff">Gloria-Schiefer</div>
+        <dl><dt>HEX</dt><dd>#24313F</dd><dt>RGB</dt><dd>36 49 63</dd><dt>CMYK</dt><dd>80 62 42 48</dd><dt>Pantone</dt><dd>≈ 7546 C</dd></dl>
+        <p class="use">Mond im Logo, Fließtext, Linien.</p></div>
+      <div class="sw"><div class="chip" style="background:#0F1E2C;color:#fff">Nachtblau</div>
+        <dl><dt>HEX</dt><dd>#0F1E2C</dd><dt>RGB</dt><dd>15 30 44</dd><dt>CMYK</dt><dd>88 68 48 72</dd><dt>Pantone</dt><dd>≈ 5395 C</dd></dl>
+        <p class="use">Dunkle Flächen, Überschriften.</p></div>
+      <div class="sw"><div class="chip" style="background:#EEF3F7;color:#0F1E2C">Nebel</div>
+        <dl><dt>HEX</dt><dd>#EEF3F7</dd><dt>RGB</dt><dd>238 243 247</dd><dt>CMYK</dt><dd>5 1 0 2</dd><dt>Pantone</dt><dd>≈ 656 C</dd></dl>
+        <p class="use">Helle Hintergründe, Karten.</p></div>
+    </div>
+    <p class="note" style="margin-top:12px">Ergänzend für Text auf Weiß: <b style="color:#0077B3">Cyan-Text #0077B3</b> (Links, Hervorhebungen). CMYK- und Pantone-Werte sind Richtwerte, vor großen Druckaufträgen immer einen Proof anfordern.</p>
+
+    <h3 style="margin-top:44px">So viel von jeder Farbe</h3>
+    <div class="ratio" role="img" aria-label="Farbverteilung: Weiß 60 Prozent, Nachtblau 20, Cyan 12, Schiefer 5, Nebel 3">
+      <div style="flex:60;background:#fff;border:1px solid var(--line);border-radius:14px 0 0 14px;color:var(--muted)">Weiß 60 %</div>
+      <div style="flex:20;background:#0F1E2C;color:#fff">Nachtblau 20 %</div>
+      <div style="flex:12;background:#00A3E0;color:#0F1E2C">Cyan 12 %</div>
+      <div style="flex:5;background:#24313F;color:#fff">5 %</div>
+      <div style="flex:3;background:#EEF3F7;color:#0F1E2C"></div>
+    </div>
+    <p class="note">Cyan wirkt, weil es selten ist. Wird eine Seite zur Hälfte cyan, verliert es seine Signalwirkung.</p>
+
+    <h3 style="margin-top:44px">Lesbarkeit geprüft</h3>
+    <div class="scroll">
+    <table class="contrast">
+      <thead><tr><th>Kombination</th><th>Kontrast</th><th>Für Text</th><th>Einsatz</th></tr></thead>
+      <tbody>
+        <tr><td><span class="smp" style="background:#fff;color:#24313F;border:1px solid var(--line)">Schiefer auf Weiß</span></td><td>13,2 : 1</td><td class="ok">Ja</td><td>Fließtext</td></tr>
+        <tr><td><span class="smp" style="background:#0F1E2C;color:#fff">Weiß auf Nachtblau</span></td><td>16,9 : 1</td><td class="ok">Ja</td><td>Dunkle Bänder</td></tr>
+        <tr><td><span class="smp" style="background:#00A3E0;color:#0F1E2C">Nachtblau auf Cyan</span></td><td>5,9 : 1</td><td class="ok">Ja</td><td>Buttons, Störer</td></tr>
+        <tr><td><span class="smp" style="background:#0F1E2C;color:#00A3E0">Cyan auf Nachtblau</span></td><td>5,9 : 1</td><td class="ok">Ja</td><td>Akzente im Dunkeln</td></tr>
+        <tr><td><span class="smp" style="background:#fff;color:#0077B3;border:1px solid var(--line)">Cyan-Text auf Weiß</span></td><td>4,9 : 1</td><td class="ok">Ja</td><td>Links, Hervorhebungen</td></tr>
+        <tr><td><span class="smp" style="background:#fff;color:#00A3E0;border:1px solid var(--line)">Cyan auf Weiß</span></td><td>2,9 : 1</td><td class="no">Nein</td><td>Nur Logo und Grafik, nie Text</td></tr>
+        <tr><td><span class="smp" style="background:#00A3E0;color:#fff">Weiß auf Cyan</span></td><td>2,9 : 1</td><td class="no">Nein</td><td>Nur Logo und große Grafik</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Werte nach WCAG 2.2, Grenze für normalen Text 4,5 : 1. Das Logo selbst ist von der Regel ausgenommen.</p>
+  </div>
+</section>
+
+<!-- ================= TYPOGRAFIE ================= -->
+<section class="band mist" id="typografie">
+  <div class="wrap">
+    <div class="head">
+      <h2>Zwei Schriften: eine spricht, eine erklärt</h2>
+      <p class="lead">Outfit ist die Schrift des Logos und gibt Überschriften denselben runden, freundlichen Charakter. Inter ist für langes Lesen auf Bildschirm und Papier gebaut. Beide sind kostenlos (Google Fonts, Open-Font-Lizenz) und überall nutzbar.</p>
+    </div>
+    <div class="fonts">
+      <div class="font">
+        <span class="pill">Überschriften</span>
+        <div class="aa" style="font-family:Outfit;font-weight:600">Aa</div>
+        <h3 style="font-size:32px">Outfit</h3>
+        <div class="chars" style="font-family:Outfit">ABCDEFGHIJKLMNOPQRSTUVWXYZ ÄÖÜ<br>abcdefghijklmnopqrstuvwxyz äöüß 0123456789 &amp; € @</div>
+        <div class="weights" style="font-family:Outfit"><span style="font-weight:300">Light</span><span style="font-weight:400">Regular</span><span style="font-weight:500">Medium</span><span style="font-weight:600">SemiBold</span></div>
+      </div>
+      <div class="font">
+        <span class="pill">Text</span>
+        <div class="aa" style="font-family:Inter;font-weight:500">Aa</div>
+        <h3 style="font-size:32px;font-family:Inter;letter-spacing:-.02em">Inter</h3>
+        <div class="chars" style="font-family:Inter">ABCDEFGHIJKLMNOPQRSTUVWXYZ ÄÖÜ<br>abcdefghijklmnopqrstuvwxyz äöüß 0123456789 &amp; € @</div>
+        <div class="weights" style="font-family:Inter"><span style="font-weight:400">Regular</span><span style="font-weight:500">Medium</span><span style="font-weight:600">SemiBold</span></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:12px">Ersatz in Word, Outlook und PowerPoint, falls die Schriften nicht installiert sind: Arial für beide. Bitte die Schriften installieren, sie sind kostenlos.</p>
+
+    <div class="scale">
+      <div class="scale-row"><small>Display<br>Plakat, Hero</small><div class="smp" style="font:600 clamp(40px,5.4vw,76px)/1 Outfit;letter-spacing:-.03em">Sauber. Immer.</div><div class="spec">Outfit 600 · 76 / 76 · −3 %</div></div>
+      <div class="scale-row"><small>H1<br>Seitentitel</small><div class="smp" style="font:600 clamp(34px,4vw,52px)/1.05 Outfit;letter-spacing:-.02em">Büroreinigung mit Plan</div><div class="spec">Outfit 600 · 52 / 55 · −2 %</div></div>
+      <div class="scale-row"><small>H2<br>Abschnitt</small><div class="smp" style="font:600 39px/1.1 Outfit;letter-spacing:-.02em">So arbeiten wir</div><div class="spec">Outfit 600 · 39 / 43 · −2 %</div></div>
+      <div class="scale-row"><small>H3<br>Karte, Absatz</small><div class="smp" style="font:500 25px/1.2 Outfit">Fenster ohne Streifen</div><div class="spec">Outfit 500 · 25 / 30</div></div>
+      <div class="scale-row"><small>Einleitung</small><div class="smp" style="font:400 20px/1.5 Inter">Wir reinigen, damit du dich um dein Geschäft kümmern kannst.</div><div class="spec">Inter 400 · 20 / 30</div></div>
+      <div class="scale-row"><small>Fließtext</small><div class="smp" style="font:400 16px/1.6 Inter">Unsere Teams kommen zu festen Zeiten, arbeiten nach Plan und dokumentieren jeden Einsatz.</div><div class="spec">Inter 400 · 16 / 26</div></div>
+      <div class="scale-row"><small>Klein, Labels</small><div class="smp" style="font:500 13.5px/1.4 Inter">Festpreis · Abnahme mit Protokoll</div><div class="spec">Inter 500 · 13,5 / 19</div></div>
+    </div>
+    <p class="note" style="margin-top:10px">Skala im Verhältnis 1 : 1,25 ab 16 px. Im Druck: Fließtext 10 pt, H3 12,5 pt, H2 20 pt, H1 26 pt.</p>
+
+    <div class="hier">
+      <div class="hier-fig"><svg id="hier" viewBox="0 0 520 300" role="img" aria-label="Größenverhältnis von Überschrift, Logo-Schriftzug und Fließtext"></svg></div>
+      <div>
+        <h3>Das Logo ist Absender, nicht Überschrift</h3>
+        <p>Auf jeder Seite gilt dieselbe Rangfolge: Die Überschrift ist am größten, der Logo-Schriftzug liegt dazwischen, der Fließtext ist am kleinsten. So konkurriert das Logo nie mit der Botschaft und wirkt trotzdem eindeutig.</p>
+        <ul class="clean">
+          <li><b>Überschrift</b> · Großbuchstaben mindestens 1,5-mal so hoch wie im Logo-Schriftzug</li>
+          <li><b>Logo-Schriftzug</b> · Referenzhöhe x</li>
+          <li><b>Fließtext</b> · Großbuchstaben höchstens 0,8-mal so hoch wie im Logo</li>
+          <li><b>Briefbogen A4</b> · Logo 45 mm breit, oben links mit 20 mm Rand: Überschrift 16 pt, Text 10 pt</li>
+          <li><b>Website</b> · Logo-Marke 56 px im Header: H1 52 px, Text 16 px</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BILDSPRACHE ================= -->
+<section class="band dark" id="bildsprache">
+  <div class="wrap">
+    <div class="head">
+      <h2>Echte Menschen, echtes Licht, echte Ergebnisse</h2>
+      <p class="lead">Unsere Fotos sollen zeigen, was Kunden bekommen: helle, ruhige Räume und ein Team, dem man den Schlüssel gibt. Keine gestellten Daumen-hoch-Bilder, keine gelben Gummihandschuhe vor weißem Hintergrund.</p>
+    </div>
+    <div class="look">
+      <div><b>Licht</b><span>Natürliches Tageslicht, eher kühl. Keine harten Blitze, keine Filter.</span></div>
+      <div><b>Menschen</b><span>Unser echtes Team in Arbeitskleidung mit Logo, konzentriert bei der Arbeit, nicht in die Kamera grinsend.</span></div>
+      <div><b>Räume</b><span>Aufgeräumte Büros, Praxen und Wohnungen mit viel Weißraum. Glasflächen und Böden, die glänzen.</span></div>
+      <div><b>Vorher / Nachher</b><span>Immer gleicher Ausschnitt, gleiche Perspektive, gleiches Licht. Sonst glaubt es niemand.</span></div>
+    </div>
+    <div class="grade" aria-hidden="true"><i style="background:#0F1E2C"></i><i style="background:#2E4457"></i><i style="background:#7E93A6"></i><i style="background:#C9D6E3"></i><i style="background:#EEF3F7"></i><i style="background:#FFFFFF"></i><i style="background:#00A3E0"></i></div>
+    <p class="note">Farbstimmung der Bilder: kühle Neutraltöne mit hellen Lichtern. Cyan kommt im Bild nur über Kleidung, Fahrzeug oder Logo vor, nicht über Farbfilter.</p>
+    <div class="grid g2" style="margin-top:28px">
+      <div class="card"><h3>So ja</h3><ul class="clean"><li class="do">Team bei der Arbeit, von der Seite oder über die Schulter</li><li class="do">Detail: Wassertropfen auf Glas, frisch gewischter Boden im Gegenlicht</li><li class="do">Fahrzeug vor dem Kundenobjekt, Logo gut sichtbar</li></ul></div>
+      <div class="card"><h3>So nicht</h3><ul class="clean"><li class="dont">Stockfotos mit Models, die erkennbar nicht putzen</li><li class="dont">Schmutzbilder in Großaufnahme ohne Lösung</li><li class="dont">Warme Orange-Filter, Vignetten, Effekte</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!--@MOCKUPS-->
+
+<!--@MARKETING-->
+
+<!-- ================= DATEIEN ================= -->
+<section class="band mist" id="dateien">
+  <div class="wrap">
+    <div class="head">
+      <h2>Alle Logo-Dateien im Überblick</h2>
+      <p class="lead">Vektor-Dateien (SVG), beliebig skalierbar. Für Druckereien bei Bedarf als PDF oder EPS exportieren lassen, für Office als PNG.</p>
+    </div>
+    <div class="files">
+      <div class="file"><div class="pv" style="background:#fff"><span data-logo="lockup"></span></div><p><code>logo.svg</code><br>Farbig, Standard</p></div>
+      <div class="file"><div class="pv" style="background:#0F1E2C"><span data-logo="lockup" data-variant="negativ"></span></div><p><code>logo-negativ.svg</code><br>Für dunkle Flächen</p></div>
+      <div class="file"><div class="pv" style="background:#00A3E0"><span data-logo="lockup" data-variant="white"></span></div><p><code>logo-white.svg</code><br>Ganz Weiß</p></div>
+      <div class="file"><div class="pv" style="background:#fff"><span data-logo="lockup" data-variant="black"></span></div><p><code>logo-black.svg</code><br>Ganz Schwarz</p></div>
+      <div class="file"><div class="pv" style="background:#fff"><span data-logo="mark"></span></div><p><code>logo-mark.svg</code><br>Bildmarke farbig</p></div>
+      <div class="file"><div class="pv" style="background:#0F1E2C"><span data-logo="mark" data-variant="negativ"></span></div><p><code>logo-mark-negativ.svg</code><br>Bildmarke dunkel</p></div>
+      <div class="file"><div class="pv" style="background:#00A3E0"><span data-logo="mark" data-variant="white"></span></div><p><code>logo-mark-white.svg</code><br>Bildmarke weiß</p></div>
+      <div class="file"><div class="pv" style="background:#fff"><span data-logo="mark" data-variant="black"></span></div><p><code>logo-mark-black.svg</code><br>Bildmarke schwarz</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="end">
+  <div class="in">
+    <span data-logo="lockup" data-variant="negativ"></span>
+    <span>Markenhandbuch Version 1.0 · Dezember 2026 · Fragen zur Marke an die Geschäftsführung</span>
+  </div>
+</footer>
+
+<script src="brand.js"></script>
+<script>
+{
+  const P = GG.paths;
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent && parent.appendChild(n); return n; };
+  const shapes = (g, c, b) => {
+    el('path', { d: P.crescent, fill: c }, g); el('path', { d: P.swoosh, fill: b }, g);
+    el('path', { d: P.drop, fill: b, 'fill-rule': 'evenodd' }, g); el('path', { d: P.sparks, fill: c }, g);
+  };
+
+  /* ---------- Anatomie der Bildmarke ---------- */
+  const an = document.getElementById('anat');
+  const ga = el('g', {}, an); shapes(ga, '#24313F', '#00A3E0');
+  [[18, 22, 1], [61, 52, 2], [69, 73, 3], [100, 40, 4]].forEach(([x, y, n]) => {
+    const tx = n === 1 ? -2 : n === 4 ? 122 : n === 2 ? 61 : 96, ty = n === 1 ? 14 : n === 2 ? 6 : n === 3 ? 108 : 40;
+    el('line', { x1: x, y1: y, x2: tx, y2: ty, stroke: '#0F1E2C', 'stroke-width': .5 }, an);
+    el('circle', { cx: tx, cy: ty, r: 6, fill: '#0F1E2C' }, an);
+    const t = el('text', { x: tx, y: ty + 2.6, 'text-anchor': 'middle', 'font-family': 'Outfit', 'font-weight': 600, 'font-size': 7.5, fill: '#fff' }, an); t.textContent = n;
+  });
+
+  /* ---------- Konstruktionszeichnung ---------- */
+  const bp = document.getElementById('bp');
+  function drawBlueprint() {
+    bp.innerHTML = '';
+    const line = '#3E5A73', acc = '#00A3E0', lab = '#9FB2C3';
+    const g = el('g', {}, bp); shapes(g, '#FFFFFF', '#00A3E0');
+    const name = el('text', { x: 131, y: 62, 'font-family': 'Outfit', 'font-weight': 600, 'font-size': 38, 'letter-spacing': 1, fill: '#00A3E0' }, bp);
+    name.innerHTML = 'GLANZ <tspan fill="#FFFFFF" font-weight="500">&amp;</tspan> GLORIA';
+    const tag = el('text', { x: 132.5, y: 86, 'font-family': 'Outfit', 'font-weight': 500, 'font-size': 11.5, 'letter-spacing': 6.2, fill: '#C9D6E3' }, bp);
+    tag.textContent = 'REINIGUNGSSERVICE';
+    const nb = name.getBBox(), tb = tag.getBBox();
+    const X = 26.6;                                 // Versalhöhe = Einheit x
+    const capTop = 62 - X, right = Math.max(nb.x + nb.width, tb.x + tb.width - 6.2);
+    const L = 2, T = 6, B = 108;                    // Bildmarke
+    const dash = { stroke: line, 'stroke-width': .8, 'stroke-dasharray': '3 3', fill: 'none' };
+    const solid = { stroke: acc, 'stroke-width': .9, fill: 'none' };
+    const txt = (x, y, s, a = 'middle', c = lab, size = 9) => { const t = el('text', { x, y, 'text-anchor': a, 'font-family': 'Inter', 'font-size': size, fill: c }, bp); t.textContent = s; return t; };
+    const dim = (x1, y1, x2, y2, label, off = 10, vertical = false) => {
+      el('line', { x1, y1, x2, y2, ...solid }, bp);
+      const cap = vertical ? [[x1 - 3, y1, x1 + 3, y1], [x2 - 3, y2, x2 + 3, y2]] : [[x1, y1 - 3, x1, y1 + 3], [x2, y2 - 3, x2, y2 + 3]];
+      cap.forEach(([a, b, c, d]) => el('line', { x1: a, y1: b, x2: c, y2: d, ...solid }, bp));
+      if (vertical) txt(x1 - off, (y1 + y2) / 2 + 3, label, off < 0 ? 'start' : 'end', acc, 9.5);
+      else txt((x1 + x2) / 2, y1 - off + 6, label, 'middle', acc, 9.5);
+    };
+    // Hilfslinien: Versallinie, Grundlinien
+    [[capTop, 'Versalhöhe'], [62, 'Grundlinie'], [86, 'Grundlinie Zeile']].forEach(([y, s]) => {
+      el('line', { x1: -40, y1: y, x2: right + 50, y2: y, ...dash }, bp); txt(right + 54, y + 3, s, 'start');
+    });
+    // Mitte der Marke
+    
+    // Schutzzone 1x
+    const zx = L - X, zy = T - X, zw = right - L + 2 * X, zh = B - T + 2 * X;
+    el('rect', { x: L, y: T, width: right - L, height: B - T, stroke: '#5E7C96', 'stroke-width': .8, fill: 'none' }, bp);
+    el('rect', { x: zx, y: zy, width: zw, height: zh, stroke: acc, 'stroke-width': 1, 'stroke-dasharray': '6 4', fill: 'none' }, bp);
+    [[zx, zy], [zx + zw - X, zy], [zx, zy + zh - X], [zx + zw - X, zy + zh - X]].forEach(([x, y]) => {
+      el('rect', { x, y, width: X, height: X, fill: 'rgba(0,163,224,.12)', stroke: acc, 'stroke-width': .6 }, bp);
+      txt(x + X / 2, y + X / 2 + 3.5, 'x', 'middle', acc, 11);
+    });
+    // Maße
+    dim(-52, T, -52, B, '≈ 3,8 x', 6, true);
+    dim(right + 36, capTop, right + 36, 62, 'x', -6, true);
+    dim(109, 128, 131, 128, '0,8 x', -6);
+    dim(L, B + X + 18, right, B + X + 18, `Logo-Breite ≈ ${((right - L) / X).toFixed(1).replace('.', ',')} x`, -8);
+    txt(zx + zw / 2, zy - 10, 'Schutzzone 1 x', 'middle', acc, 10);
+  }
+  const draw = () => { drawBlueprint(); drawHier(); };
+
+  /* ---------- Größenverhältnis ---------- */
+  const hi = document.getElementById('hier');
+  function drawHier() {
+    hi.innerHTML = '';
+    const rows = [
+      { y: 70, label: 'Überschrift', h: 48, font: 'Outfit', w: 600, s: 'Büroreinigung', c: '#0F1E2C', r: '≥ 1,5 x' },
+      { y: 160, label: 'Logo', h: 32, logo: true, r: 'x' },
+      { y: 250, label: 'Fließtext', h: 22, font: 'Inter', w: 400, s: 'Wir kommen zu festen Zeiten.', c: '#24313F', r: '≤ 0,8 x' }
+    ];
+    rows.forEach(o => {
+      if (o.logo) {
+        const g = el('g', { transform: `translate(96 ${o.y - 62 * .54}) scale(.54)` }, hi);
+        const gm = el('g', {}, g); shapes(gm, '#24313F', '#00A3E0');
+        const t = el('text', { x: 131, y: 62, 'font-family': 'Outfit', 'font-weight': 600, 'font-size': 38, 'letter-spacing': 1, fill: '#00A3E0' }, g);
+        t.innerHTML = 'GLANZ <tspan fill="#24313F" font-weight="500">&amp;</tspan> GLORIA';
+      } else {
+        const t = el('text', { x: 96, y: o.y, 'font-family': o.font, 'font-weight': o.w, 'font-size': o.h, fill: o.c, 'letter-spacing': o.font === 'Outfit' ? -1 : 0 }, hi); t.textContent = o.s;
+      }
+      const cap = o.logo ? 26.6 * .54 : o.h * .72;
+      el('line', { x1: 76, y1: o.y, x2: 76, y2: o.y - cap, stroke: '#00A3E0', 'stroke-width': 2 }, hi);
+      [o.y, o.y - cap].forEach(y => el('line', { x1: 70, y1: y, x2: 82, y2: y, stroke: '#00A3E0', 'stroke-width': 2 }, hi));
+      const l = el('text', { x: 62, y: o.y - cap / 2 + 4, 'text-anchor': 'end', 'font-family': 'Inter', 'font-weight': 600, 'font-size': 12, fill: '#0077B3' }, hi); l.textContent = o.r;
+      const n = el('text', { x: 96, y: o.y + (o.logo ? 36 : 22), 'font-family': 'Inter', 'font-size': 12, fill: '#5B6B7A' }, hi); n.textContent = o.label;
+    });
+  }
+
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(draw);
+  draw();
+}
+</script>
+</body>
+</html>

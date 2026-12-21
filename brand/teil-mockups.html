@@ -1,0 +1,486 @@
+<style>
+/* ===== Anwendungen / Mockups & Logo-Platzierung (Präfix .mk-) ===== */
+.mk-defs{position:absolute;width:0;height:0;overflow:hidden}
+.mk-gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,56px) 24px}
+.mk-wide{grid-column:1/-1}
+.mk-fig{margin:0}
+.mk-frame{position:relative;overflow:hidden;border-radius:14px;background:#D9E0E6;container-type:inline-size;aspect-ratio:var(--ar)}
+.mk-frame>img{position:absolute;max-width:none;height:auto;width:var(--w);left:var(--l);top:var(--t)}
+.mk-cap{padding-top:18px}
+.mk-cap .pill{margin-bottom:12px}
+.mk-cap h3{margin-bottom:8px}
+.mk-cap p{margin:0}
+.mk-wide .mk-cap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 40px;align-items:start}
+.mk-wide .mk-cap .pill{grid-column:1/-1;justify-self:start;margin-bottom:4px}
+
+/* Leuchtkasten (Außenschild) */
+.mk-lb{position:absolute;left:15.29%;top:27.29%;width:69.29%;height:45.43%;display:grid;place-items:center;mix-blend-mode:multiply}
+.mk-lb [data-logo]{width:74%}
+
+/* Dunkle Wand, Halo-Buchstaben */
+.mk-dw{position:absolute;left:30%;top:58%;width:40%;filter:drop-shadow(.12cqw .3cqw .2cqw rgba(0,0,0,.75)) drop-shadow(0 0 .5cqw rgba(255,244,230,.28)) drop-shadow(0 0 2.6cqw rgba(255,236,214,.16))}
+.mk-dw [data-logo]{width:100%}
+
+/* Smartphone mit Startseite */
+.mk-ph{position:absolute;left:29.36%;top:13.72%;width:41.55%;height:71.1%;transform:perspective(187.7cqw) rotateX(-6.3deg);clip-path:inset(0 round 11.6% / 5.4%);overflow:hidden;background:linear-gradient(90deg,#0C1316,#161C18 45%,#171D18);box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
+.mk-ph>img{position:absolute;left:0;top:5.4%;width:100%;max-width:none;height:auto}
+.mk-ph-sb{position:absolute;left:0;right:0;top:0;height:5.6%;display:flex;align-items:center;justify-content:space-between;padding:0 7% 0 9%;font:600 1.55cqw/1 var(--f-text);color:#fff}
+.mk-ph-sb svg{width:6.6cqw;height:auto}
+.mk-ph-notch{position:absolute;left:23.5%;width:53%;top:0;height:3.9%;background:#000;clip-path:inset(0 round 0 0 3cqw 3cqw)}
+.mk-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(122deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 38%),linear-gradient(0deg,rgba(0,0,0,.08),rgba(0,0,0,0) 30%);pointer-events:none}
+
+/* Visitenkarten auf Holz */
+.mk-card{position:absolute;left:23.99%;width:52.14%;height:22.94%}
+.mk-card-f{top:20.15%;display:grid;place-items:center;mix-blend-mode:multiply}
+.mk-card-f [data-logo]{width:58%}
+.mk-card-b{top:56.91%;padding:3.4cqw 3.6cqw 3cqw;display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto;column-gap:2cqw;color:#D9E4EE}
+.mk-card-b::before{content:"";position:absolute;inset:-1px;background:#13263A;mix-blend-mode:multiply}
+.mk-card-b>*{position:relative}
+.mk-card-b [data-logo]{width:5.2cqw;grid-column:1;grid-row:1;align-self:start}
+.mk-card-who{grid-column:1;grid-row:2;align-self:end}
+.mk-card-name{font:600 1.8cqw/1.15 var(--f-head);color:#fff;letter-spacing:.01em;white-space:nowrap}
+.mk-card-role{font:400 1.2cqw/1.3 var(--f-text);color:#8EC9E6;margin-top:.5cqw}
+.mk-card-ct{grid-column:2;grid-row:2;align-self:end;justify-self:end;text-align:right;font:400 1.12cqw/1.65 var(--f-text);color:#C9D6E3;white-space:nowrap}
+
+/* T-Shirt */
+.mk-shirt{position:absolute;left:61.4%;top:48.5%;width:13.3%;mix-blend-mode:multiply;opacity:.93;transform:rotate(-.6deg)}
+
+/* Transporter */
+.mk-van{position:absolute;inset:0;perspective:93cqw;perspective-origin:46.4% 25.2%}
+.mk-van-logo{position:absolute;left:58.57%;top:39.37%;width:32.14%;transform-origin:0 50%;transform:rotateY(52deg);mix-blend-mode:multiply}
+
+/* Glasbüro */
+.mk-band{position:absolute;top:31.4%;height:13.3%;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(7px) saturate(.85);backdrop-filter:blur(7px) saturate(.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center}
+.mk-band-l{left:.4%;width:43.4%}
+.mk-band-r{left:46.2%;width:49.4%}
+.mk-band [data-logo]{width:56%;opacity:.95}
+
+/* App-Icons (gezeichnet) */
+.mk-icons{border-radius:14px;background:#E6ECF1;padding:clamp(24px,4vw,48px) 20px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:32px 72px}
+.mk-irow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:18px 26px}
+.mk-ico{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13.5px;color:#5B6B7A}
+.mk-tile{display:grid;place-items:center;border-radius:22.37%;box-shadow:0 1px 2px rgba(15,30,44,.12),0 10px 24px -8px rgba(15,30,44,.3)}
+.mk-tile [data-logo]{width:62%}
+.mk-tile-n{background:#0F1E2C}
+.mk-tile-w{background:#fff}
+.mk-t180{width:180px;height:180px}
+.mk-t120{width:120px;height:120px}
+.mk-t60{width:60px;height:60px}
+.mk-icwrap{container-type:inline-size}
+
+/* Platzierungs-Skizzen */
+.mk-pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:24px}
+.mk-pc{display:flex;flex-direction:column}
+.mk-pc h3{margin-top:20px}
+.mk-pc p{margin:0}
+.mk-dbox{background:#F6F8FA;border-radius:12px;padding:10px 6px}
+.mk-d{display:block;width:100%;max-width:400px;height:auto;margin:0 auto;overflow:visible;font-family:var(--f-text)}
+.mk-d .mk-o{fill:#fff;stroke:#24313F;stroke-width:1.2;stroke-linejoin:round}
+.mk-d .mk-o2{fill:none;stroke:#24313F;stroke-width:.9;opacity:.45}
+.mk-d .mk-c{fill:none;stroke:#24313F;stroke-width:.8;opacity:.4;stroke-dasharray:4 3}
+.mk-d .mk-dim{fill:none;stroke:#0077B3;stroke-width:1}
+.mk-d .mk-ext{fill:none;stroke:#0077B3;stroke-width:.75;stroke-dasharray:2 2}
+.mk-d .mk-zone{fill:rgba(0,163,224,.12);stroke:#00A3E0;stroke-width:.8;stroke-dasharray:3 2}
+.mk-d .mk-g{fill:#24313F;opacity:.16}
+.mk-d .mk-t{font-size:14px;font-weight:500;fill:#0077B3;paint-order:stroke;stroke:#F6F8FA;stroke-width:4px;stroke-linejoin:round}
+.mk-d .mk-t2{font-size:14px;fill:#5B6B7A;paint-order:stroke;stroke:#F6F8FA;stroke-width:4px;stroke-linejoin:round}
+.mk-plnote{margin-top:28px}
+
+@media (max-width:700px){
+  .mk-gal{grid-template-columns:minmax(0,1fr)}
+  .mk-wide .mk-cap{display:block}
+  .mk-wide .mk-cap .pill{margin-bottom:12px}
+}
+</style>
+
+<svg class="mk-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="mk-ar" viewBox="0 0 8 8" refX="7.6" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M.6 1.2 7.6 4 .6 6.8" fill="none" stroke="#0077B3" stroke-width="1.2"/></marker>
+    <symbol id="mk-s-mark" viewBox="-2.5 0 120 120">
+      <path style="fill:var(--mk-c,#24313F)" d="M108.78 83.16A54 54 0 1 1 54.92 6.24A49.5 49.5 0 1 0 108.78 83.16Z"/>
+      <path style="fill:var(--mk-b,#00A3E0)" d="M74.02 21.47A41 41 0 0 1 67.11 100.38A43.95 43.95 0 0 0 74.02 21.47Z"/>
+      <path style="fill:var(--mk-b,#00A3E0)" fill-rule="evenodd" d="M61.00 33.00C67.93 48.20 77.50 62.77 77.50 73.00A16.5 16.5 0 0 1 44.50 73.00C44.50 62.77 54.07 48.20 61.00 33.00ZM66.50 66.50Q67.54 71.96 73.00 73.00Q67.54 74.04 66.50 79.50Q65.46 74.04 60.00 73.00Q65.46 71.96 66.50 66.50Z"/>
+      <path style="fill:var(--mk-c,#24313F)" d="M35.00 48.00Q36.12 53.88 42.00 55.00Q36.12 56.12 35.00 62.00Q33.88 56.12 28.00 55.00Q33.88 53.88 35.00 48.00ZM42.00 35.70Q42.61 38.89 45.80 39.50Q42.61 40.11 42.00 43.30Q41.39 40.11 38.20 39.50Q41.39 38.89 42.00 35.70Z"/>
+    </symbol>
+    <symbol id="mk-s-lock" viewBox="0 0 458 120">
+      <use href="#mk-s-mark" x="-2.5" y="0" width="120" height="120"/>
+      <text x="131" y="62" font-family="Outfit, 'Avenir Next', 'Segoe UI', sans-serif" font-weight="600" font-size="38" letter-spacing="1" style="fill:var(--mk-b,#00A3E0)">GLANZ <tspan style="fill:var(--mk-c,#24313F)" font-weight="500">&amp;</tspan> GLORIA</text>
+      <text x="132.5" y="86" font-family="Outfit, 'Avenir Next', 'Segoe UI', sans-serif" font-weight="500" font-size="11.5" letter-spacing="6.2" style="fill:var(--mk-g,#4A5866)">REINIGUNGSSERVICE</text>
+    </symbol>
+    <symbol id="mk-s-lockn" viewBox="0 0 458 120">
+      <use href="#mk-s-mark" x="-2.5" y="0" width="120" height="120"/>
+      <text x="131" y="73" font-family="Outfit, 'Avenir Next', 'Segoe UI', sans-serif" font-weight="600" font-size="38" letter-spacing="1" style="fill:var(--mk-b,#00A3E0)">GLANZ <tspan style="fill:var(--mk-c,#24313F)" font-weight="500">&amp;</tspan> GLORIA</text>
+    </symbol>
+  </defs>
+</svg>
+
+<section class="band" id="anwendungen">
+  <div class="wrap">
+    <div class="head">
+      <h2>Auf jedem Träger wirkt das Logo gleich ruhig</h2>
+      <p class="lead">So sieht Glanz &amp; Gloria dort aus, wo Kundinnen und Kunden der Firma begegnen: am Eingang, auf der Arbeitskleidung, am Wagen, an der Glasfläche, auf dem Handy und in der Hand. Jede Anwendung nutzt die Logo-Version, die auf ihrem Untergrund am besten trägt.</p>
+    </div>
+
+    <div class="mk-gal">
+
+      <figure class="mk-fig mk-wide">
+        <div class="mk-frame" style="--ar:1400/700;--w:100%;--l:0%;--t:-2.43%" role="img" aria-label="Beleuchtetes Wandschild an einer grauen Fassade mit dem farbigen Logo">
+          <img src="https://images.unsplash.com/photo-1690964099559-ac041f77d7b1?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="" decoding="async">
+          <div class="mk-lb" aria-hidden="true"><span data-logo="lockup" data-variant="color"></span></div>
+        </div>
+        <figcaption class="mk-cap">
+          <span class="pill">Farbversion · Leuchtkasten, Digitaldruck auf Acrylglas</span>
+          <h3>Am Eingang leuchtet das Logo auch nach Feierabend</h3>
+          <p>Der hinterleuchtete Kasten zeigt die Farbversion auf hellem Grund, so bleiben Cyan und Schiefer am Tag wie bei Dunkelheit kräftig. Das Logo füllt rund drei Viertel der Breite und hält rundum mehr als die Schutzzone frei.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="mk-fig mk-wide">
+        <div class="mk-frame" style="--ar:1400/700;--w:100%;--l:0%;--t:-25.714%" role="img" aria-label="Dunkle Wand im Empfang mit dem Logo als hinterleuchtete 3D-Buchstaben unter einer Wandleuchte">
+          <img src="https://images.unsplash.com/photo-1600867062551-60fca7e0b9c6?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="" decoding="async">
+          <div class="mk-dw" aria-hidden="true"><span data-logo="lockup" data-variant="negativ"></span></div>
+        </div>
+        <figcaption class="mk-cap">
+          <span class="pill">Negativversion · 3D-Buchstaben mit Halo-Licht</span>
+          <h3>Auf dunkler Wand trägt die Negativversion mit einem leisen Lichtsaum</h3>
+          <p>Weiße Acrylbuchstaben stehen einige Zentimeter vor der Wand und werden von hinten beleuchtet. Das Licht legt einen weichen Saum auf den dunklen Putz, Cyan bleibt nur im Tropfen und im Namen. So wirkt das Logo im Empfang hochwertig, ohne zu blenden.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="mk-fig">
+        <div class="mk-frame" style="--ar:746/933;--w:187.668%;--l:-45.174%;--t:0%" role="img" aria-label="Hand hält ein Smartphone, auf dem die mobile Startseite von Glanz und Gloria geöffnet ist">
+          <img src="https://images.unsplash.com/photo-1663524789649-c7abbb378561?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="" decoding="async">
+          <div class="mk-ph" aria-hidden="true">
+            <img src="fotos/startseite-mobil.png" alt="" decoding="async">
+            <div class="mk-ph-sb"><span>9:41</span><svg viewBox="0 0 66 12"><g fill="#fff"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="4.5" y="6" width="3" height="6" rx=".8"/><rect x="9" y="3.5" width="3" height="8.5" rx=".8"/><rect x="13.5" y="1" width="3" height="11" rx=".8"/><path d="M29 3.2a9.6 9.6 0 0 1 12.6 0l-1.5 1.6a7.4 7.4 0 0 0-9.6 0zM31.3 5.8a6.1 6.1 0 0 1 8 0l-1.6 1.6a3.8 3.8 0 0 0-4.8 0zM33.6 8.4a2.5 2.5 0 0 1 3.4 0l-1.7 1.8z"/><rect x="46" y="1" width="17.5" height="10" rx="2.6" fill="none" stroke="#fff" stroke-opacity=".5"/><rect x="47.6" y="2.6" width="13" height="6.8" rx="1.4"/><rect x="64.3" y="4.2" width="1.4" height="3.6" rx=".6" fill-opacity=".5"/></g></svg></div>
+            <i class="mk-ph-notch"></i>
+          </div>
+        </div>
+        <figcaption class="mk-cap">
+          <span class="pill">Farbversion auf Nachtblau · Website mobil</span>
+          <h3>Auf dem Handy steht das Logo oben links, der Claim groß</h3>
+          <p>Die mobile Startseite zeigt das ausgeschriebene Logo im Kopf und darunter den Claim „Sauberkeit mit Herz.“ als größte Zeile. Auf dem dunklen Bild trägt die Negativversion, Cyan bleibt der einzige Farbakzent.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="mk-fig">
+        <div class="mk-frame" style="--ar:746/933;--w:187.668%;--l:-43.834%;--t:0%" role="img" aria-label="Zwei Visitenkarten auf dunklem Holz: Vorderseite weiß mit Logo, Rückseite nachtblau mit Name und Kontakt">
+          <img src="https://images.unsplash.com/photo-1624567881801-a5a85867d990?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="" decoding="async">
+          <div class="mk-card mk-card-f" aria-hidden="true"><span data-logo="lockup" data-variant="color"></span></div>
+          <div class="mk-card mk-card-b" aria-hidden="true">
+            <span data-logo="mark" data-variant="negativ"></span>
+            <div class="mk-card-who"><div class="mk-card-name">Natnael Ashmelash</div><div class="mk-card-role">Inhaber</div></div>
+            <div class="mk-card-ct">0163 4069415<br>natnael.ashmelash@mein-glanzgloria.de<br>Johannisstraße 6 · 36041 Fulda<br>www.mein-glanzgloria.de</div>
+          </div>
+        </div>
+        <figcaption class="mk-cap">
+          <span class="pill">Vorderseite Farbe · Rückseite Nachtblau</span>
+          <h3>Die Visitenkarte zeigt vorne nur das Logo</h3>
+          <p>Mattes, kräftiges Papier. Vorn steht das Logo mit Zeile allein auf Weiß; die nachtblaue Rückseite trägt Bildmarke, Name, Funktion und Kontakt in einem ruhigen Raster.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="mk-fig mk-wide">
+        <div class="mk-frame" style="--ar:1120/630;--w:125%;--l:-16.071%;--t:-15.873%" role="img" aria-label="Weißer Transporter mit dem farbigen Logo auf der Seitenfläche">
+          <img src="fotos/transporter.jpg" alt="" decoding="async">
+          <div class="mk-van" aria-hidden="true">
+            <div class="mk-van-logo"><span data-logo="lockup" data-variant="color"></span></div>
+          </div>
+        </div>
+        <figcaption class="mk-cap">
+          <span class="pill">Farbversion · Folienplott auf Weiß</span>
+          <h3>Der Firmenwagen macht das Logo in der ganzen Stadt bekannt</h3>
+          <p>Das Logo sitzt unter der Fensterlinie, wo es im Verkehr und auf dem Parkplatz in Blickhöhe liegt. Der weiße Lack ist die beste Fläche für die Farbversion; die Bildmarke steht vollständig auf der Fahrertür, damit keine Türfuge durch sie hindurchläuft.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="mk-fig">
+        <div class="mk-frame" style="--ar:720/540;--w:194.444%;--l:-47.222%;--t:-24.074%" role="img" aria-label="Weißes T-Shirt mit kleinem farbigem Logo auf der linken Brust">
+          <img src="fotos/tshirt.jpg" alt="" decoding="async">
+          <div class="mk-shirt" aria-hidden="true"><span data-logo="lockup" data-variant="color" data-tagline="no"></span></div>
+        </div>
+        <figcaption class="mk-cap">
+          <span class="pill">Farbversion ohne Zeile · Stick oder Druck</span>
+          <h3>Auf der Kleidung sitzt das Logo links auf der Brust</h3>
+          <p>Rund 9&nbsp;cm breit und ohne die Zeile „Reinigungsservice“, die im Stick zu fein würde. Auf weißen Shirts die Farbversion, auf dunklen Shirts und Jacken die Negativversion.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="mk-fig">
+        <div class="mk-frame" style="--ar:1400/1050;--w:100%;--l:0%;--t:-25.714%" role="img" aria-label="Glaswand eines Büros mit satiniertem Folienband und weißem Logo">
+          <img src="fotos/glasbuero.jpg" alt="" decoding="async">
+          <div class="mk-band mk-band-l" aria-hidden="true"></div>
+          <div class="mk-band mk-band-r" aria-hidden="true"><span data-logo="lockup" data-variant="white"></span></div>
+        </div>
+        <figcaption class="mk-cap">
+          <span class="pill">Weiße Version · satinierte Glasfolie</span>
+          <h3>An Glas wird das Logo zur Sicherheitsmarkierung</h3>
+          <p>Ein Milchglasband auf Augenhöhe macht die Scheibe als Hindernis sichtbar und trägt das Logo genau dort, wo der Blick ohnehin hinfällt. Die weiße Version wirkt darauf wie geätzt und bleibt diskret.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="mk-fig mk-wide">
+        <div class="mk-icwrap">
+          <div class="mk-icons" role="img" aria-label="App-Icons in 180, 120 und 60 Pixel, nachtblau mit Negativ-Bildmarke und weiß mit farbiger Bildmarke">
+            <div class="mk-irow" aria-hidden="true">
+              <div class="mk-ico"><div class="mk-tile mk-tile-n mk-t180"><span data-logo="mark" data-variant="negativ"></span></div>180 px</div>
+              <div class="mk-ico"><div class="mk-tile mk-tile-n mk-t120"><span data-logo="mark" data-variant="negativ"></span></div>120 px</div>
+              <div class="mk-ico"><div class="mk-tile mk-tile-n mk-t60"><span data-logo="mark" data-variant="negativ"></span></div>60 px</div>
+            </div>
+            <div class="mk-irow" aria-hidden="true">
+              <div class="mk-ico"><div class="mk-tile mk-tile-w mk-t180"><span data-logo="mark" data-variant="color"></span></div>180 px</div>
+              <div class="mk-ico"><div class="mk-tile mk-tile-w mk-t120"><span data-logo="mark" data-variant="color"></span></div>120 px</div>
+              <div class="mk-ico"><div class="mk-tile mk-tile-w mk-t60"><span data-logo="mark" data-variant="color"></span></div>60 px</div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="mk-cap">
+          <span class="pill">Bildmarke allein · Raster 1024 px</span>
+          <h3>Als App-Icon reicht die Bildmarke allein</h3>
+          <p>Im Icon wäre der Schriftzug nicht lesbar. Die Bildmarke steht mittig auf 62&nbsp;% der Kantenlänge. Standard ist Nachtblau mit Negativ-Marke, die weiße Fassung für helle Umgebungen.</p>
+        </figcaption>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+<section class="band mist" id="platzierung">
+  <div class="wrap">
+    <div class="head">
+      <h2>Jedes Medium hat einen festen Platz für das Logo</h2>
+      <p class="lead">Die Skizzen zeigen Position und Größe je Träger, mit Maßen aus der Praxis. x ist die Versalhöhe des Schriftzugs; die Schutzzone von 1 x rundum gilt überall.</p>
+    </div>
+
+    <div class="mk-pl">
+
+      <!-- Schild -->
+      <article class="card mk-pc">
+        <div class="mk-dbox">
+          <svg class="mk-d" viewBox="0 0 280 214" role="img" aria-label="Skizze: quadratisches Nasenschild 60 mal 60 Zentimeter, Logo auf 80 Prozent der Breite">
+            <path class="mk-o2" d="M34 18V200"/>
+            <path class="mk-o" d="M34 56H70M34 146H70"/>
+            <rect class="mk-o" x="70" y="34" width="140" height="140" rx="2"/>
+            <rect class="mk-zone" x="78" y="85" width="124" height="38"/>
+            <use href="#mk-s-lock" x="84" y="89" width="112" height="29.3"/>
+            <path class="mk-dim" d="M71 20H209" marker-start="url(#mk-ar)" marker-end="url(#mk-ar)"/>
+            <text class="mk-t" x="140" y="14" text-anchor="middle">60 cm</text>
+            <path class="mk-dim" d="M226 35V173" marker-start="url(#mk-ar)" marker-end="url(#mk-ar)"/>
+            <text class="mk-t" x="240" y="109" text-anchor="middle" transform="rotate(90 240 104)">60 cm</text>
+            <path class="mk-ext" d="M84 120V190M196 120V190"/>
+            <path class="mk-dim" d="M85 186H195" marker-start="url(#mk-ar)" marker-end="url(#mk-ar)"/>
+            <text class="mk-t" x="140" y="208" text-anchor="middle">80 % der Breite</text>
+            <text class="mk-t2" x="30" y="16" text-anchor="end">Wand</text>
+          </svg>
+        </div>
+        <h3>Schild: Logo auf 80&nbsp;% der Breite</h3>
+        <p>Ein Nasenschild wird im Vorbeigehen von der Seite gelesen. Auf 60&nbsp;cm Breite wird der Schriftzug knapp 3&nbsp;cm hoch und ist auf 8–10&nbsp;m gut lesbar, die Bildmarke erkennt man schon weiter weg. Beidseitig, als Folie oder Digitaldruck auf Aluminium.</p>
+      </article>
+
+      <!-- T-Shirt Brust -->
+      <article class="card mk-pc">
+        <div class="mk-dbox">
+          <svg class="mk-d" viewBox="0 0 280 214" role="img" aria-label="Skizze: T-Shirt vorn, Logo auf der linken Brust 8 bis 10 Zentimeter breit">
+            <path class="mk-o" d="M50 214V104L42 112 18 78 68 32 112 22 140 68 168 22 212 32 262 78 238 112 230 104V214"/>
+            <path class="mk-o2" d="M112 22Q140 36 168 22"/>
+            <path class="mk-c" d="M140 70V214"/>
+            <rect class="mk-zone" x="155" y="73" width="42" height="15"/>
+            <use href="#mk-s-lockn" x="160" y="73" width="32" height="8.4" transform="translate(0 3.4)"/>
+            <path class="mk-ext" d="M160 88V104M192 88V104"/>
+            <path class="mk-dim" d="M161 100H191" marker-start="url(#mk-ar)" marker-end="url(#mk-ar)"/>
+            <text class="mk-t" x="176" y="120" text-anchor="middle">8–10 cm</text>
+            <path class="mk-ext" d="M168 22H210M197 76H210"/>
+            <path class="mk-dim" d="M206 23V75" marker-start="url(#mk-ar)" marker-end="url(#mk-ar)"/>
+            <text class="mk-t" x="212" y="54">ca. 15 cm</text>
+            <path class="mk-ext" d="M176 104V160"/>
+            <path class="mk-dim" d="M141 156H175" marker-start="url(#mk-ar)" marker-end="url(#mk-ar)"/>
+            <text class="mk-t" x="158" y="176" text-anchor="middle">ca. 10 cm</text>
+            <text class="mk-t2" x="134" y="204" text-anchor="end">Mittellinie</text>
+          </svg>
+        </div>
+        <h3>T-Shirt vorn: links auf der Brust, 8–10&nbsp;cm</h3>
+        <p>Dorthin schaut man beim Begrüßen. Die Zeile „Reinigungsservice“ entfällt, weil sie im Stick unter 4&nbsp;mm Schrifthöhe fällt; Stick für Polos und Jacken, Flex- oder Transferdruck für Shirts.</p>
+      </article>
+
+      <!-- T-Shirt Rücken -->
+      <article class="card mk-pc">
+        <div class="mk-dbox">
+          <svg class="mk-d" viewBox="0 0 280 214" role="img" aria-label="Skizze: T-Shirt Rücken, Logo 25 bis 28 Zentimeter breit, 8 bis 10 Zentimeter unter dem Kragen">
+            <path class="mk-o" d="M118 26Q140 34 162 26L196 34 236 70 218 96 208 88V200H72V88L62 96 44 70 84 34Z"/>
+            <path class="mk-c" d="M140 30V200"/>
+            <rect class="mk-zone" x="99" y="49" width="82" height="27"/>
+            <use href="#mk-s-lock" x="104" y="53" width="72" height="18.9"/>
+            <path class="mk-ext" d="M104 70V108M176 70V108"/>
+            <path class="mk-dim" d="M105 104H175" marker-start="url(#mk-ar)" marker-end="url(#mk-ar)"/>
+            <text class="mk-t" x="140" y="124" text-anchor="middle">25–28 cm</text>
+            <path class="mk-ext" d="M162 29H200M176 55H200"/>
+            <path class="mk-dim" d="M196 30V54" marker-start="url(#mk-ar)" marker-end="url(#mk-ar)"/>
+            <text class="mk-t" x="204" y="20">8–10 cm</text>
+            <text class="mk-t2" x="140" y="160" text-anchor="middle">optional: Website</text>
+            <rect class="mk-g" x="112" y="168" width="56" height="5" rx="1"/>
+          </svg>
+        </div>
+        <h3>T-Shirt hinten: groß und mit Zeile, 25–28&nbsp;cm</h3>
+        <p>Der Rücken ist bei der Arbeit die sichtbarste Fläche, etwa auf der Leiter am Fenster. Hier ist Platz für das volle Logo mit „Reinigungsservice“, im Sieb- oder Transferdruck; darunter optional die Website.</p>
+      </article>
+
+      <!-- Fahrzeug -->
+      <article class="card mk-pc">
+        <div class="mk-dbox">
+          <svg class="mk-d" viewBox="0 0 280 214" role="img" aria-label="Skizze: Transporter von der Seite, Logo 1,6 bis 1,8 Meter breit unter der Fensterlinie">
+            <path class="mk-o" d="M20 150V126Q20 110 36 106L62 100 92 52Q94 48 100 48H252Q260 48 260 56V150Z"/>
+            <path class="mk-o2" d="M70 96 96 58H134V96ZM150 58H200V88H150Z"/>
+            <path class="mk-o2" d="M140 52V150M206 52V150M30 100H258"/>
+            <rect class="mk-zone" x="113" y="105" width="92" height="31"/>
+            <use href="#mk-s-lock" x="118" y="110" width="82" height="21.5"/>
+            <circle class="mk-o" cx="62" cy="152" r="17"/><circle class="mk-o2" cx="62" cy="152" r="7"/>
+            <circle class="mk-o" cx="218" cy="152" r="17"/><circle class="mk-o2" cx="218" cy="152" r="7"/>
+            <path class="mk-ext" d="M118 128V184M200 128V184"/>
+            <path class="mk-dim" d="M119 180H199" marker-start="url(#mk-ar)" marker-end="url(#mk-ar)"/>
+            <text class="mk-t" x="159" y="200" text-anchor="middle">ca. 1,6–1,8 m</text>
+            <text class="mk-t" x="140" y="34" text-anchor="middle">Türfuge zwischen Marke und Schrift</text>
+            <path class="mk-ext" d="M140 40V108"/>
+          </svg>
+        </div>
+        <h3>Fahrzeug: unter der Fensterlinie, lesbar aus 30&nbsp;m</h3>
+        <p>Mit rund 1,7&nbsp;m Breite wird x etwa 10&nbsp;cm hoch, das reicht für gut 30&nbsp;m Leseabstand. Gegossene Plottfolie auf weißem Lack; die Bildmarke liegt ganz auf einer Tür, Fugen laufen nur durch den Abstand zur Schrift. Heck: Website und Telefon.</p>
+      </article>
+
+      <!-- Glasfläche -->
+      <article class="card mk-pc">
+        <div class="mk-dbox">
+          <svg class="mk-d" viewBox="0 0 280 214" role="img" aria-label="Skizze: Glaswand mit Milchglasband auf Augenhöhe, Logo auf dem Band">
+            <path class="mk-o2" d="M14 190H274"/>
+            <rect class="mk-o" x="44" y="18" width="192" height="172" style="fill:#EEF3F7"/>
+            <rect x="137" y="18" width="6" height="172" style="fill:#24313F;opacity:.85"/>
+            <rect class="mk-zone" x="44" y="86" width="93" height="20"/>
+            <rect class="mk-zone" x="143" y="86" width="93" height="20"/>
+            <use href="#mk-s-lock" x="164.5" y="89.5" width="50" height="13.1"/>
+            <rect class="mk-zone" x="44" y="136" width="93" height="8" style="opacity:.55"/>
+            <rect class="mk-zone" x="143" y="136" width="93" height="8" style="opacity:.55"/>
+            <path class="mk-dim" d="M58 87V105" marker-start="url(#mk-ar)" marker-end="url(#mk-ar)"/>
+            <text class="mk-t" x="96" y="78" text-anchor="middle">20–30 cm</text>
+            <path class="mk-ext" d="M236 96H256"/>
+            <path class="mk-dim" d="M252 97V189" marker-start="url(#mk-ar)" marker-end="url(#mk-ar)"/>
+            <text class="mk-t" x="266" y="148" text-anchor="middle" transform="rotate(-90 266 143)">Augenhöhe</text>
+            <text class="mk-t2" x="90" y="164" text-anchor="middle">ggf. 2. Band</text>
+            <text class="mk-t2" x="140" y="208" text-anchor="middle">Boden</text>
+          </svg>
+        </div>
+        <h3>Glas: Milchglasband auf Augenhöhe, Logo in Weiß</h3>
+        <p>Das satinierte Band über die ganze Breite markiert die Scheibe als Hindernis und trägt zugleich das Logo, ca. 60–70&nbsp;cm breit. Die verbindlichen Höhen für Sicherheitsmarkierungen legen die jeweils geltenden Vorschriften fest, vor der Montage prüfen.</p>
+      </article>
+
+      <!-- Visitenkarte -->
+      <article class="card mk-pc">
+        <div class="mk-dbox">
+          <svg class="mk-d" viewBox="0 0 280 214" role="img" aria-label="Skizze: Visitenkarte 85 mal 55 Millimeter, Logo 50 Millimeter breit mittig">
+            <rect class="mk-o" x="55" y="38" width="170" height="110" rx="3"/>
+            <rect class="mk-c" x="65" y="48" width="150" height="90"/>
+            <use href="#mk-s-lock" x="90" y="80" width="100" height="26.2"/>
+            <path class="mk-dim" d="M56 24H224" marker-start="url(#mk-ar)" marker-end="url(#mk-ar)"/>
+            <text class="mk-t" x="140" y="16" text-anchor="middle">85 mm</text>
+            <path class="mk-dim" d="M40 39V147" marker-start="url(#mk-ar)" marker-end="url(#mk-ar)"/>
+            <text class="mk-t" x="28" y="98" text-anchor="middle" transform="rotate(-90 28 93)">55 mm</text>
+            <path class="mk-ext" d="M90 104V172M190 104V172"/>
+            <path class="mk-dim" d="M91 168H189" marker-start="url(#mk-ar)" marker-end="url(#mk-ar)"/>
+            <text class="mk-t" x="140" y="190" text-anchor="middle">Logo 50 mm, mittig</text>
+            <path class="mk-dim" d="M226 58H264" style="display:none"/>
+            <text class="mk-t2" x="231" y="52">5 mm</text>
+            <text class="mk-t2" x="231" y="68">Rand</text>
+          </svg>
+        </div>
+        <h3>Visitenkarte: das Logo allein in der Mitte</h3>
+        <p>Auf der Vorderseite steht das Logo 50&nbsp;mm breit und mit Zeile, frei von jedem Text. Rückseite in Nachtblau: Bildmarke oben links, Name und Kontakt auf 5&nbsp;mm Rand, Schrift Inter ab 7&nbsp;pt.</p>
+      </article>
+
+      <!-- Briefbogen -->
+      <article class="card mk-pc">
+        <div class="mk-dbox">
+          <svg class="mk-d" viewBox="0 0 280 214" role="img" aria-label="Skizze: Briefbogen DIN A4, Logo oben rechts 55 Millimeter breit">
+            <rect class="mk-o" x="62" y="16" width="126" height="178.2"/>
+            <use href="#mk-s-lock" x="143" y="25" width="33" height="8.65"/>
+            <rect class="mk-c" x="74" y="43" width="51" height="27"/>
+            <rect class="mk-g" x="77" y="50" width="30" height="2.4" rx="1"/><rect class="mk-g" x="77" y="56" width="38" height="2.4" rx="1"/><rect class="mk-g" x="77" y="62" width="26" height="2.4" rx="1"/>
+            <rect class="mk-g" x="74" y="90" width="66" height="2.6" rx="1"/>
+            <rect class="mk-g" x="74" y="100" width="102" height="2.2" rx="1"/><rect class="mk-g" x="74" y="106" width="98" height="2.2" rx="1"/><rect class="mk-g" x="74" y="112" width="102" height="2.2" rx="1"/><rect class="mk-g" x="74" y="118" width="70" height="2.2" rx="1"/>
+            <rect class="mk-g" x="74" y="128" width="100" height="2.2" rx="1"/><rect class="mk-g" x="74" y="134" width="88" height="2.2" rx="1"/>
+            <rect class="mk-g" x="74" y="182" width="102" height="1.8" rx=".8"/>
+            <path class="mk-o2" d="M62 79H68M62 142H68M62 105H65" style="opacity:.8"/>
+            <path class="mk-ext" d="M176 33V40M188 30H196"/>
+            <path class="mk-dim" d="M192 17V24" marker-start="url(#mk-ar)" marker-end="url(#mk-ar)" style="display:none"/>
+            <path class="mk-ext" d="M176 25H200M188 16H200"/>
+            <text class="mk-t" x="204" y="26">15 mm</text>
+            <path class="mk-dim" d="M144 38H175" marker-start="url(#mk-ar)" marker-end="url(#mk-ar)"/>
+            <path class="mk-ext" d="M175 38H200"/>
+            <text class="mk-t" x="204" y="44">55 mm</text>
+            <path class="mk-ext" d="M176 30V58M188 30V58"/>
+            <path class="mk-dim" d="M177 54H187" style="display:none"/>
+            <text class="mk-t" x="204" y="62">20 mm</text>
+            <path class="mk-ext" d="M182 58H200"/>
+            <text class="mk-t2" x="56" y="83" text-anchor="end">Falz</text>
+            <text class="mk-t2" x="56" y="146" text-anchor="end">Falz</text>
+            <text class="mk-t2" x="99" y="80" text-anchor="middle" style="display:none">Anschrift</text>
+            <text class="mk-t2" x="196" y="88">Anschrift-</text>
+            <text class="mk-t2" x="196" y="104">feld</text>
+            <path class="mk-ext" d="M125 60H192" style="opacity:.6"/>
+          </svg>
+        </div>
+        <h3>Briefbogen: oben rechts, 55&nbsp;mm breit</h3>
+        <p>Das Logo steht 15&nbsp;mm unter der Oberkante und schließt mit dem rechten Rand von 20&nbsp;mm ab. So bleibt das Anschriftfeld nach DIN 5008 frei, und die Falz- und Lochmarken liegen am linken Rand.</p>
+      </article>
+
+      <!-- Website-Header -->
+      <article class="card mk-pc">
+        <div class="mk-dbox">
+          <svg class="mk-d" viewBox="0 0 280 214" role="img" aria-label="Skizze: Website-Header 80 Pixel hoch, Logo 36 bis 40 Pixel hoch links am Inhaltsraster">
+            <rect class="mk-o" x="10" y="24" width="260" height="164" rx="6"/>
+            <path class="mk-o2" d="M10 40H270"/>
+            <circle cx="20" cy="32" r="2.6" class="mk-g"/><circle cx="29" cy="32" r="2.6" class="mk-g"/><circle cx="38" cy="32" r="2.6" class="mk-g"/>
+            <path class="mk-o2" d="M10 80H270"/>
+            <path class="mk-c" d="M40 40V188M240 40V188"/>
+            <use href="#mk-s-lockn" x="40" y="50" width="76" height="20"/>
+            <rect class="mk-g" x="146" y="58" width="16" height="4" rx="1.5"/><rect class="mk-g" x="168" y="58" width="16" height="4" rx="1.5"/>
+            <rect x="192" y="51" width="48" height="18" rx="9" style="fill:#00A3E0"/>
+            <rect class="mk-g" x="40" y="100" width="130" height="11" rx="2" style="opacity:.28"/>
+            <rect class="mk-g" x="40" y="117" width="96" height="11" rx="2" style="opacity:.28"/>
+            <rect class="mk-g" x="40" y="138" width="150" height="3" rx="1"/><rect class="mk-g" x="40" y="146" width="132" height="3" rx="1"/>
+            <path class="mk-dim" d="M24 41V79" marker-start="url(#mk-ar)" marker-end="url(#mk-ar)"/>
+            <text class="mk-t" x="18" y="98" text-anchor="middle" style="display:none">80</text>
+            <path class="mk-ext" d="M112 51H126M112 69H126"/>
+            <path class="mk-dim" d="M122 52V68" marker-start="url(#mk-ar)" marker-end="url(#mk-ar)"/>
+            <text class="mk-t" x="140" y="104" style="display:none">x</text>
+            <text class="mk-t" x="140" y="206" text-anchor="middle">Header 72–80 · Logo 36–40 px</text>
+          </svg>
+        </div>
+        <h3>Website: links im Header, 36–40&nbsp;px hoch</h3>
+        <p>Oben links sucht jeder zuerst nach dem Absender, das Logo verlinkt zur Startseite. Bei dieser Größe ohne Zeile; die linke Logokante fluchtet mit dem Inhaltsraster, mobil 28–32&nbsp;px hoch.</p>
+      </article>
+
+      <!-- Social Media & App-Icon -->
+      <article class="card mk-pc">
+        <div class="mk-dbox">
+          <svg class="mk-d" viewBox="0 0 280 214" role="img" aria-label="Skizze: rundes Profilbild mit Bildmarke auf 60 Prozent, App-Icon mit Bildmarke auf 62 Prozent">
+            <circle cx="72" cy="96" r="56" style="fill:#0F1E2C"/>
+            <use href="#mk-s-mark" x="38.4" y="62.4" width="67.2" height="67.2" style="--mk-c:#fff"/>
+            <path class="mk-ext" d="M16 96V176M128 96V176"/>
+            <path class="mk-dim" d="M17 172H127" marker-start="url(#mk-ar)" marker-end="url(#mk-ar)"/>
+            <text class="mk-t" x="72" y="194" text-anchor="middle">Marke 60 % Ø</text>
+            <path class="mk-ext" d="M40 130V160M104 130V160"/>
+            <path class="mk-dim" d="M41 156H103" marker-start="url(#mk-ar)" marker-end="url(#mk-ar)"/>
+            <rect class="mk-o" x="156" y="40" width="112" height="112" rx="25"/>
+            <circle class="mk-zone" cx="212" cy="96" r="34.7" style="fill:none"/>
+            <path class="mk-c" d="M212 40V152M156 96H268"/>
+            <use href="#mk-s-mark" x="177.3" y="61.3" width="69.4" height="69.4"/>
+            <text class="mk-t" x="212" y="176" text-anchor="middle">Marke 62 %</text>
+            <text class="mk-t2" x="212" y="194" text-anchor="middle">Raster 1024 px</text>
+          </svg>
+        </div>
+        <h3>Profilbild und App-Icon: nur die Bildmarke</h3>
+        <p>Plattformen schneiden das Profilbild rund zu und zeigen es oft unter 40&nbsp;px. Die Bildmarke füllt 60&nbsp;% des Kreises, auf Nachtblau. Hochladen als Quadrat mit 1080&nbsp;px, das App-Icon auf dem 1024er-Raster.</p>
+      </article>
+
+    </div>
+    <p class="note mk-plnote">Faustregel für Fernwirkung: Pro 1&nbsp;cm Versalhöhe x rund 3&nbsp;m Leseabstand bei gutem Licht. Alle Maße sind Richtwerte für die Produktion und werden mit dem jeweiligen Hersteller abgestimmt.</p>
+  </div>
+</section>

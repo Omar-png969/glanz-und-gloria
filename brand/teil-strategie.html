@@ -1,0 +1,654 @@
+<style>
+/* ===== Teil Strategie & Marketing – alle Klassen mit .st- ===== */
+.st-core{font-family:var(--f-head);font-weight:500;font-size:clamp(26px,3.2vw,40px);line-height:1.2;letter-spacing:-.015em;color:var(--night);max-width:30ch;margin:0 0 clamp(32px,4vw,56px)}
+.st-core b{font-weight:600;color:var(--cyan-text)}
+.st-mv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:24px}
+.st-mv h3{margin-bottom:8px}
+.st-mv p{margin:0;font-size:17px}
+.st-label{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.band.dark .st-label{color:#9FB2C3}
+.st-pos{background:var(--night);color:#E6EEF5;border-radius:var(--r);padding:clamp(26px,4vw,48px);margin:0 0 clamp(48px,6vw,80px)}
+.st-pos p{font-family:var(--f-head);font-size:clamp(20px,2.2vw,27px);line-height:1.4;font-weight:400;max-width:none;margin:0}
+.st-pos .st-label{color:#9FB2C3}
+.st-pos em{font-style:normal;color:#fff;font-weight:500;border-bottom:2px solid var(--cyan)}
+.st-sub{margin:clamp(48px,6vw,80px) 0 24px;max-width:36ch}
+.st-sub + p{margin-top:-8px;margin-bottom:24px}
+.st-val h3{margin-bottom:4px}
+.st-val .st-mean{font-weight:600;color:var(--night);margin-bottom:10px}
+.st-val p{font-size:16px;margin:0}
+
+.st-list li.do,.st-list li.dont{padding-left:30px}
+.st-list li.do::before,.st-list li.dont::before{top:10px}
+/* Persönlichkeit – Regler */
+.st-sliders{display:grid;gap:22px}
+.st-sl{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr) minmax(0,9rem);gap:16px;align-items:center}
+.st-sl span{font-size:15px;color:var(--muted)}
+.st-sl span:last-child{text-align:right}
+.st-sl span.st-on{color:var(--night);font-weight:600}
+.st-track{position:relative;height:8px;border-radius:8px;background:var(--mist)}
+.band.mist .st-track{background:#fff}
+.st-track i{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--cyan);border:4px solid #fff;box-shadow:0 0 0 1px rgba(15,30,44,.18)}
+.st-track b{position:absolute;bottom:16px;transform:translateX(-50%);font-size:13px;font-weight:600;color:var(--cyan-text);white-space:nowrap}
+
+/* Positionierungs-Matrix */
+.st-matrixwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.st-matrix{position:relative;aspect-ratio:1/1;max-width:560px;width:100%;border-left:2px solid var(--slate);border-bottom:2px solid var(--slate);background:linear-gradient(var(--line),var(--line)) 50% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
+.st-q{position:absolute;width:50%;height:50%}
+.st-q.tr{right:0;top:0;background:var(--tint);opacity:.6}
+.st-ax{position:absolute;font-size:13.5px;font-weight:600;color:var(--slate)}
+.st-ax.xl{left:0;bottom:-28px}.st-ax.xr{right:0;bottom:-28px}
+.st-ax.yb{left:10px;bottom:8px;color:var(--muted)}
+.st-ax.yt{left:10px;top:8px;color:var(--muted)}
+.st-dot{position:absolute;transform:translate(-50%,50%);display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.st-dot i{width:16px;height:16px;border-radius:50%;background:#9AA8B5}
+.st-dot span{font-size:14px;font-weight:500;color:var(--slate);background:rgba(255,255,255,.85);padding:1px 6px;border-radius:6px;white-space:nowrap}
+.st-dot.st-us i{width:26px;height:26px;background:var(--cyan);box-shadow:0 0 0 6px rgba(0,163,224,.2)}
+.st-dot.st-us span{font-family:var(--f-head);font-size:17px;font-weight:600;color:var(--night)}
+.st-matrixtxt ul{margin-top:8px}
+.st-matrixtxt li b{color:var(--night)}
+
+/* Markenlogik */
+.st-logic{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.st-logic .st-markbox{background:var(--mist);border-radius:var(--r);padding:36px;display:grid;place-items:center}
+.st-rows{display:grid;gap:0}
+.st-row{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.st-row:first-child{border-top:1px solid var(--line)}
+.st-row h4{margin:0;display:flex;align-items:center;gap:10px}
+.st-row p{margin:0}
+.st-sw{flex:none;width:18px;height:18px;border-radius:5px;border:1px solid var(--line)}
+
+/* Personas */
+.st-persona{display:flex;flex-direction:column;gap:14px}
+.st-persona header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.st-persona h3{margin:0}
+.st-persona dl{margin:0;display:grid;gap:12px}
+.st-persona dt{font-size:14px;font-weight:600;color:var(--muted)}
+.st-persona dd{margin:2px 0 0}
+.st-msg{margin-top:auto;background:var(--mist);border-radius:12px;padding:14px 16px;font-family:var(--f-head);font-size:18px;line-height:1.35;color:var(--night)}
+.band.mist .st-msg{background:var(--tint)}
+
+/* Claims (dunkles Band) */
+.st-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-bottom:clamp(48px,6vw,80px)}
+.st-big{font-family:var(--f-head);font-weight:600;font-size:clamp(44px,7vw,96px);line-height:1;letter-spacing:-.03em;color:#fff;margin:0}
+.st-big span{color:var(--cyan)}
+.st-rules li{color:#D9E4EE}
+.st-pillar .st-one{font-family:var(--f-head);font-size:20px;line-height:1.3;color:#fff;margin-bottom:10px}
+.st-pillar p{margin:0}
+.st-claimgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.st-cg h3{margin-bottom:4px}
+.st-cg > p{margin-bottom:12px}
+.st-claim{padding:14px 0;border-top:1px solid var(--line-dark)}
+.st-claim q{display:block;quotes:none;font-family:var(--f-head);font-size:21px;line-height:1.3;color:#fff;font-weight:500}
+.st-claim small{display:block;margin-top:4px;font-size:14px;color:#9FB2C3}
+.st-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.st-cta{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:40px;font-weight:600;font-size:16px;background:var(--cyan);color:var(--night)}
+.st-cta.st-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.st-hook{font-family:var(--f-head);font-size:19px;line-height:1.35;color:#fff;margin:0 0 10px}
+
+/* Sprache */
+.st-prin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.st-prin h3{margin-bottom:6px}
+.st-prin ul{display:grid;gap:10px;margin-top:14px}
+.st-prin li{font-size:16px}
+.st-dusie{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.st-dusie .st-pron{font-family:var(--f-head);font-size:clamp(44px,5vw,64px);font-weight:600;line-height:1;color:var(--cyan-text);margin-bottom:12px}
+.st-pills{display:flex;flex-wrap:wrap;gap:10px}
+.st-pills .pill{font-size:16px;padding:8px 16px}
+.st-pills .pill.st-key{background:var(--cyan);color:#fff}
+.st-avoid{display:grid;gap:0}
+.st-av{display:grid;grid-template-columns:minmax(0,.8fr) 28px minmax(0,1fr) minmax(0,1.6fr);gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.st-av:first-child{border-top:1px solid var(--line)}
+.st-av s{color:#C2413A;text-decoration-thickness:1.5px}
+.st-av .st-arrow{color:var(--muted)}
+.st-av b{color:var(--night)}
+.st-av span:last-child{color:var(--muted);font-size:15px}
+.st-ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:20px}
+.st-ba > div{padding:22px 24px}
+.st-ba .st-bad{background:#FBF4F3}
+.st-ba .st-good{background:#fff}
+.st-ba p{margin:0}
+.st-ba .st-label{margin-bottom:8px}
+.st-ba .st-good .st-label{color:#1F7A55}
+.st-ba .st-bad .st-label{color:#A8362F}
+.st-ba .st-why{grid-column:1/-1;background:var(--mist);padding:12px 24px;font-size:15px;color:var(--slate)}
+
+/* Marketing */
+.st-goals .st-fig{font-family:var(--f-head);font-weight:600;font-size:clamp(44px,5vw,64px);line-height:1;color:var(--cyan-text);letter-spacing:-.02em;margin-bottom:10px}
+.st-goals h3{font-size:19px}
+.st-goals p{margin:0;font-size:16px}
+.st-funnel{display:grid;gap:14px}
+.st-step{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:24px;align-items:center}
+.st-stepbar{border-radius:14px;padding:16px 20px;color:#fff;font-family:var(--f-head);font-weight:600;font-size:19px;line-height:1.2}
+.st-stepbar small{display:block;font-family:var(--f-text);font-weight:400;font-size:14px;opacity:.85;margin-top:2px}
+.st-step:nth-child(1) .st-stepbar{background:#0F1E2C}
+.st-step:nth-child(2) .st-stepbar{background:#24313F}
+.st-step:nth-child(3) .st-stepbar{background:#0077B3}
+.st-step:nth-child(4) .st-stepbar{background:#00A3E0;color:#0F1E2C}
+.st-step ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.st-step li{background:#fff;border:1px solid var(--line);border-radius:40px;padding:6px 14px;font-size:15px}
+.st-budget{display:grid;gap:14px}
+.st-b{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) 4.5rem;gap:16px;align-items:center}
+.st-b .st-bt{height:14px;border-radius:14px;background:#fff;overflow:hidden}
+.st-b .st-bt i{display:block;height:100%;border-radius:14px;background:#8FA0AF}
+.st-b.st-top .st-bt i{background:var(--cyan)}
+.st-b.st-top > span:first-child{font-weight:600;color:var(--night)}
+.st-b b{text-align:right;font-family:var(--f-head);font-size:19px;color:var(--night)}
+.st-b small{display:block;font-size:14px;color:var(--muted)}
+.st-week{display:grid;gap:10px}
+.st-day{background:#fff;border-radius:14px;padding:14px 18px;display:grid;grid-template-columns:3rem minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:baseline}
+.st-day b{font-family:var(--f-head);font-size:24px;color:var(--cyan-text);line-height:1}
+.st-day h4{margin:0}
+.st-day p{margin:0;font-size:15px;color:var(--muted)}
+.st-90{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.st-90 h3{margin-bottom:2px}
+.st-90 .st-phase{color:var(--muted);margin-bottom:12px}
+.st-90 li{font-size:16px}
+.st-list.st-list li.st-box::before{content:"";top:13px;width:16px;height:16px;border:1.5px solid var(--cyan);border-radius:4px;font-weight:400}
+.st-kpi{background:#fff;border-radius:var(--r);overflow:hidden}
+.st-kr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1.4fr);gap:20px;padding:16px 24px;border-bottom:1px solid var(--line)}
+.st-kr:last-child{border-bottom:0}
+.st-kr.st-kh{background:var(--night);color:#fff;font-weight:600;font-size:15px}
+.st-kr > span:nth-child(2){font-family:var(--f-head);font-weight:600;font-size:19px;color:var(--cyan-text)}
+.st-kr.st-kh > span:nth-child(2){font-family:var(--f-text);font-size:15px;color:#fff}
+.st-kr > span:first-child{font-weight:600;color:var(--night)}
+.st-kr.st-kh > span:first-child{color:#fff}
+.st-kr > span:nth-child(3){color:var(--muted);font-size:15px}
+.st-kr.st-kh > span:nth-child(3){color:#fff}
+.st-kr [data-l]::before{content:none}
+.st-check{display:grid;gap:0;background:#fff;border-radius:var(--r);padding:8px 28px}
+.st-ck{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.st-ck:last-child{border-bottom:0}
+.st-ck h4{margin:0}
+.st-ck p{margin:0}
+.st-ok{font-size:14px;font-weight:600;color:#1F7A55;background:#E3F4EC;border-radius:40px;padding:4px 12px;white-space:nowrap}
+.st-ok.st-watch{color:#8A5A00;background:#FCF0D8}
+.st-sample{display:inline-block;margin:0 0 28px;padding:8px 14px;border-radius:10px;background:#FCF0D8;color:#6B4600;font-size:15px;font-weight:500}
+
+@media (max-width:900px){
+  .st-matrixwrap,.st-logic,.st-hero{grid-template-columns:1fr}
+  .st-logic .st-markbox{max-width:300px}
+  .st-90{grid-template-columns:1fr}
+  .st-step{grid-template-columns:1fr;gap:10px}
+  .st-ck{grid-template-columns:minmax(0,1fr) auto}
+  .st-ck p{grid-column:1/-1;grid-row:2}
+}
+@media (max-width:700px){
+  .st-mv,.st-prin,.st-dusie,.st-claimgrid,.st-ba{grid-template-columns:1fr}
+  .st-sl{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}
+  .st-sl .st-track{grid-column:1/-1;grid-row:2}
+  .st-row{grid-template-columns:1fr;gap:4px}
+  .st-av{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}
+  .st-av span:last-child{grid-column:1/-1}
+  .st-b{grid-template-columns:minmax(0,1fr) 3.5rem}
+  .st-b .st-bt{grid-column:1/-1;grid-row:2}
+  .st-kh{display:none!important}
+  .st-kr{grid-template-columns:1fr;gap:4px;padding:16px 20px}
+  .st-kr [data-l]::before{content:attr(data-l);display:block;font-family:var(--f-text);font-size:13px;font-weight:600;color:var(--muted)}
+  .st-check{padding:4px 20px}
+  .st-dot span{font-size:13px}
+  .st-dot.st-us span{font-size:15px}
+}
+@media (max-width:480px){
+  .st-day{grid-template-columns:2.6rem minmax(0,1fr)}
+  .st-day p{grid-column:2}
+}
+</style>
+
+<!-- =================== STRATEGIE =================== -->
+<section class="band" id="strategie">
+  <div class="wrap">
+    <div class="head">
+      <h2>Wir sind die Reinigungsfirma, auf die man sich verlässt</h2>
+      <p class="lead">Glanz &amp; Gloria verkauft nicht Putzstunden, sondern ein gutes Gefühl: Es ist sauber, es war pünktlich, und man musste sich um nichts kümmern. Alles in dieser Marke zahlt auf diesen einen Gedanken ein.</p>
+    </div>
+
+    <span class="st-label">Markenkern in einem Satz</span>
+    <p class="st-core">Wir machen Räume sichtbar sauber – <b>zuverlässig, gründlich und mit Herz</b> für die Menschen, die darin arbeiten und leben.</p>
+
+    <div class="st-mv">
+      <div class="card">
+        <span class="st-label">Mission – was wir jeden Tag tun</span>
+        <h3>Sauberkeit, um die sich niemand kümmern muss</h3>
+        <p>Wir reinigen Büros, Praxen, Treppenhäuser und Wohnungen so gründlich und verlässlich, dass unsere Kundinnen und Kunden den Kopf frei haben für ihre eigentliche Arbeit.</p>
+      </div>
+      <div class="card">
+        <span class="st-label">Vision – wohin wir wollen</span>
+        <h3>Die erste Wahl in der Region, wenn es um Vertrauen geht</h3>
+        <p>Wer in unserer Stadt eine Reinigungsfirma sucht, hört zuerst unseren Namen – weil Nachbarn, Hausverwaltungen und Praxen uns weiterempfehlen.</p>
+      </div>
+    </div>
+
+    <div class="st-pos">
+      <span class="st-label">Positionierungs-Statement</span>
+      <p>Für <em>Unternehmen, Praxen, Hausverwaltungen und Haushalte</em>, die keine Zeit für Nachkontrollen haben, ist Glanz &amp; Gloria die Reinigungsfirma, die <em>feste Ansprechpartner, sichtbare Ergebnisse und echte Verlässlichkeit</em> verbindet – weil wir mit festen Teams, dokumentierten Reinigungsplänen und einem persönlichen Draht arbeiten, den große Anbieter nicht bieten können.</p>
+    </div>
+
+    <h3 class="st-sub">Vier Werte, an denen man uns im Alltag erkennt</h3>
+    <div class="grid g4">
+      <div class="card st-val">
+        <h3>Verlässlich</h3>
+        <p class="st-mean">Was wir zusagen, passiert.</p>
+        <p>Feste Termine, feste Teams, Vertretung ist geregelt. Fällt etwas aus, rufen wir an, bevor der Kunde es merkt.</p>
+      </div>
+      <div class="card st-val">
+        <h3>Gründlich</h3>
+        <p class="st-mean">Sauber heißt auch in den Ecken.</p>
+        <p>Wir arbeiten nach Checkliste pro Objekt – Türklinken, Lichtschalter, Fußleisten inklusive. Ergebnis wird abgehakt, nicht geschätzt.</p>
+      </div>
+      <div class="card st-val">
+        <h3>Herzlich</h3>
+        <p class="st-mean">Freundlich, respektvoll, menschlich.</p>
+        <p>Wir grüßen, wir hören zu, wir behandeln fremde Räume wie unsere eigenen – und unser Team wird fair behandelt.</p>
+      </div>
+      <div class="card st-val">
+        <h3>Transparent</h3>
+        <p class="st-mean">Klare Preise, klare Absprachen.</p>
+        <p>Festpreis-Angebot nach Besichtigung, Leistungsverzeichnis schriftlich, keine versteckten Zuschläge.</p>
+      </div>
+    </div>
+
+    <h3 class="st-sub">So klingt und wirkt die Marke: nahbar, seriös, ruhig</h3>
+    <p class="note">Position der Marke zwischen zwei Polen. Der Punkt zeigt, wo jede Anzeige, jeder Post und jedes Gespräch landen soll.</p>
+    <div class="st-sliders" role="list">
+      <div class="st-sl" role="listitem"><span>förmlich</span><div class="st-track"><i style="left:70%"></i></div><span class="st-on">nahbar</span></div>
+      <div class="st-sl" role="listitem"><span>verspielt</span><div class="st-track"><i style="left:68%"></i></div><span class="st-on">seriös</span></div>
+      <div class="st-sl" role="listitem"><span>laut</span><div class="st-track"><i style="left:75%"></i></div><span class="st-on">ruhig</span></div>
+      <div class="st-sl" role="listitem"><span>traditionell</span><div class="st-track"><i style="left:65%"></i></div><span class="st-on">modern</span></div>
+      <div class="st-sl" role="listitem"><span class="st-on">bodenständig</span><div class="st-track"><i style="left:35%"></i></div><span>exklusiv</span></div>
+    </div>
+
+    <h3 class="st-sub">Unser Platz im Markt: persönlich und qualitätsorientiert</h3>
+    <div class="st-matrixwrap">
+      <div style="padding-bottom:36px">
+        <div class="st-matrix" role="img" aria-label="Positionierungs-Matrix: Glanz &amp; Gloria oben rechts – persönlich und qualitätsorientiert">
+          <div class="st-q tr"></div>
+          <span class="st-ax xl">← Preis-Fokus</span><span class="st-ax xr">Qualitäts-Fokus →</span>
+          <span class="st-ax yb">↓ anonym</span><span class="st-ax yt">↑ persönlich</span>
+          <div class="st-dot" style="left:22%;bottom:22%"><i></i><span>Billig-Anbieter</span></div>
+          <div class="st-dot" style="left:68%;bottom:20%"><i></i><span>Großkonzern</span></div>
+          <div class="st-dot" style="left:28%;bottom:70%"><i></i><span>Einzelkämpfer</span></div>
+          <div class="st-dot st-us" style="left:76%;bottom:76%"><i></i><span>Glanz &amp; Gloria</span></div>
+        </div>
+      </div>
+      <div class="st-matrixtxt">
+        <p>Die freie Ecke oben rechts ist unsere Chance: Großkonzerne liefern Standards, aber wechselnde Gesichter. Einzelkämpfer sind persönlich, aber bei Krankheit oder Urlaub fällt die Reinigung aus. Billig-Anbieter gewinnen über den Preis – und verlieren über die Qualität.</p>
+        <ul class="clean st-list">
+          <li><b>Gegen Billig-Anbieter:</b> Wir argumentieren mit Ergebnis und Nachweis, nie mit dem niedrigsten Preis.</li>
+          <li><b>Gegen Großkonzerne:</b> Feste Gesichter, kurze Wege, Chef erreichbar.</li>
+          <li><b>Gegen Einzelkämpfer:</b> Team mit Vertretung, Versicherung, dokumentierte Abläufe.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="st-sub">Logo, Farben und Claim erzählen dieselbe Geschichte</h3>
+    <div class="st-logic">
+      <div class="st-markbox"><span data-logo="mark" data-variant="color" style="width:180px"></span></div>
+      <div class="st-rows">
+        <div class="st-row"><h4>Mondsichel</h4><p>Rund um die Uhr verlässlich: Wir reinigen auch dann, wenn alle anderen Feierabend haben. Die Sichel umschließt und schützt.</p></div>
+        <div class="st-row"><h4>Wassertropfen</h4><p>Wasser, Reinheit, Hygiene – das Handwerk im Zentrum der Marke.</p></div>
+        <div class="st-row"><h4>Funkeln</h4><p>Das sichtbare Ergebnis. Der „Glanz“ im Namen wird zum Bild: Man sieht, dass jemand da war.</p></div>
+        <div class="st-row"><h4>Schwung</h4><p>Bewegung und Tatkraft – die Wischbewegung, die alles zusammenhält.</p></div>
+        <div class="st-row"><h4><span class="st-sw" style="background:#00A3E0"></span>Glanz-Cyan</h4><p>Frische, Klarheit, Wasser. Unsere Signalfarbe für das Wichtigste – sparsam eingesetzt, damit sie wirkt.</p></div>
+        <div class="st-row"><h4><span class="st-sw" style="background:#24313F"></span>Gloria-Schiefer</h4><p>Seriosität und Ruhe. Trägt Text und Struktur und macht die Marke B2B-tauglich.</p></div>
+        <div class="st-row"><h4>„Sauberkeit mit Herz.“</h4><p>Verbindet das Ergebnis (Sauberkeit) mit der Haltung (Herz). Genau die Ecke oben rechts in der Matrix.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== ZIELGRUPPEN =================== -->
+<section class="band mist" id="zielgruppen">
+  <div class="wrap">
+    <div class="head">
+      <h2>Vier Menschen, für die wir jeden Tag arbeiten</h2>
+      <p class="lead">Jede Zielgruppe hat ein anderes Problem – aber alle wollen dasselbe: sich nicht kümmern müssen. Wir sprechen sie über unterschiedliche Kanäle an, mit derselben Haltung.</p>
+    </div>
+    <div class="grid g2">
+      <article class="card st-persona">
+        <header><h3>Sandra, Office-Managerin</h3><span class="pill">B2B · Büro &amp; Unterhalt</span></header>
+        <dl>
+          <div><dt>Wer</dt><dd>Verantwortet ein Büro mit 20–80 Arbeitsplätzen, organisiert alles von Kaffee bis Facility.</dd></div>
+          <div><dt>Problem</dt><dd>Beschwerden der Kolleginnen über volle Mülleimer und Kalkränder. Ständig wechselndes Personal beim bisherigen Dienstleister.</dd></div>
+          <div><dt>Was überzeugt</dt><dd>Fester Ansprechpartner, Leistungsverzeichnis, kurze Reaktionszeit, Reinigung außerhalb der Bürozeiten.</dd></div>
+          <div><dt>Bester Kanal</dt><dd>Google-Suche, LinkedIn, Empfehlung aus dem Netzwerk</dd></div>
+        </dl>
+        <p class="st-msg">„Ein festes Team, ein Ansprechpartner – und keine Beschwerden mehr in der Teeküche.“</p>
+      </article>
+      <article class="card st-persona">
+        <header><h3>Dr. Yilmaz, Praxisinhaber</h3><span class="pill">B2B · Praxis &amp; Hygiene</span></header>
+        <dl>
+          <div><dt>Wer</dt><dd>Führt eine Zahnarzt- oder Allgemeinpraxis mit Team, Hygieneplan und Praxisbegehungen.</dd></div>
+          <div><dt>Problem</dt><dd>Hygieneanforderungen müssen nachweisbar erfüllt sein. Fehler fallen auf die Praxis zurück.</dd></div>
+          <div><dt>Was überzeugt</dt><dd>Arbeit nach Hygieneplan, Reinigungsprotokoll, geschultes Personal, Diskretion gegenüber Patienten.</dd></div>
+          <div><dt>Bester Kanal</dt><dd>Google-Suche „Praxisreinigung + Stadt“, persönlicher Besuch, Empfehlung unter Kollegen</dd></div>
+        </dl>
+        <p class="st-msg">„Hygiene nach Plan – dokumentiert, diskret und prüfbereit.“</p>
+      </article>
+      <article class="card st-persona">
+        <header><h3>Herr Brandt, Hausverwaltung</h3><span class="pill">B2B · Treppenhaus &amp; Objekt</span></header>
+        <dl>
+          <div><dt>Wer</dt><dd>Betreut 30+ Mehrfamilienhäuser und muss gegenüber Eigentümern Kosten und Qualität rechtfertigen.</dd></div>
+          <div><dt>Problem</dt><dd>Mieterbeschwerden landen bei ihm. Er hat keine Zeit, jede Reinigung selbst zu kontrollieren.</dd></div>
+          <div><dt>Was überzeugt</dt><dd>Nachweis per Reinigungsprotokoll oder Foto, feste Intervalle, eine Rechnung für mehrere Objekte, schnelle Reaktion auf Meldungen.</dd></div>
+          <div><dt>Bester Kanal</dt><dd>Direkte Ansprache, LinkedIn, Branchentreffen, Empfehlung anderer Verwalter</dd></div>
+        </dl>
+        <p class="st-msg">„Saubere Treppenhäuser, weniger Mieteranrufe – mit Nachweis für jede Reinigung.“</p>
+      </article>
+      <article class="card st-persona">
+        <header><h3>Familie Becker</h3><span class="pill">Privat · Wohnung &amp; Grundreinigung</span></header>
+        <dl>
+          <div><dt>Wer</dt><dd>Zwei Berufstätige, zwei Kinder – oder ein Umzug, bei dem die alte Wohnung übergabefertig sein muss.</dd></div>
+          <div><dt>Problem</dt><dd>Keine Zeit, und fremde Menschen in der eigenen Wohnung sind eine Vertrauensfrage.</dd></div>
+          <div><dt>Was überzeugt</dt><dd>Freundliche, feste Person, klare Festpreise, Bewertungen anderer Familien, Wohnungsübergabe ohne Stress.</dd></div>
+          <div><dt>Bester Kanal</dt><dd>Instagram, Google-Bewertungen, Nachbarschaft, Empfehlung</dd></div>
+        </dl>
+        <p class="st-msg">„Mehr Zeit für euch – wir kümmern uns um den Rest.“</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =================== CLAIMS =================== -->
+<section class="band dark" id="claims">
+  <div class="wrap">
+    <div class="st-hero">
+      <div>
+        <span class="st-label">Hauptclaim</span>
+        <p class="st-big">Sauberkeit mit Herz<span>.</span></p>
+      </div>
+      <div>
+        <p class="lead">Der Claim ist der Anker der Marke: Er nennt das Ergebnis und die Haltung in drei Wörtern. Alle anderen Sprüche leiten sich davon ab – keiner ersetzt ihn.</p>
+        <ul class="clean st-rules st-list">
+          <li class="do">Immer mit Punkt am Ende: „Sauberkeit mit Herz.“</li>
+          <li class="do">Steht unter oder neben dem Logo, nie darin.</li>
+          <li class="dont">Nie abwandeln („Putzen mit Herz“, „Sauberkeit mit viel Herz“).</li>
+          <li class="dont">Kein Herz-Symbol statt des Worts, keine Ausrufezeichen.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="st-sub" style="margin-top:0">Drei Versprechen, die jede Leistung trägt</h3>
+    <div class="grid g3">
+      <div class="card st-pillar">
+        <h3>Verlässlich</h3>
+        <p class="st-one">„Wir kommen. Immer.“</p>
+        <p>Feste Termine, feste Teams, geregelte Vertretung – auch bei Krankheit und Urlaub.</p>
+      </div>
+      <div class="card st-pillar">
+        <h3>Sichtbar gründlich</h3>
+        <p class="st-one">„Sauber bis in die Ecken.“</p>
+        <p>Checkliste pro Objekt, Protokoll auf Wunsch, Nachbesserung ohne Diskussion.</p>
+      </div>
+      <div class="card st-pillar">
+        <h3>Persönlich</h3>
+        <p class="st-one">„Ein Gesicht, ein Ansprechpartner.“</p>
+        <p>Dieselben Menschen in euren Räumen und eine Nummer, unter der jemand rangeht.</p>
+      </div>
+    </div>
+
+    <h3 class="st-sub">Zwölf Sprüche, die immer funktionieren</h3>
+    <p>Für Anzeigen, Fahrzeug, Flyer und Social Media. Jeder Spruch steht für sich, der Hauptclaim kommt dazu, wenn Platz ist.</p>
+    <div class="st-claimgrid">
+      <div class="card st-cg">
+        <h3>Vertrauen</h3>
+        <p class="note">Für Erstkontakt, Privatkunden, Schlüsselübergabe</p>
+        <div class="st-claim"><q>Ihr Schlüssel ist bei uns in guten Händen.</q><small>Flyer Privathaushalte, Website „Über uns“</small></div>
+        <div class="st-claim"><q>Wir kommen, wenn wir es sagen.</q><small>Google-Anzeige, Fahrzeug-Heck</small></div>
+        <div class="st-claim"><q>Dieselben Gesichter. Jede Woche.</q><small>Angebotsdeckblatt, LinkedIn</small></div>
+      </div>
+      <div class="card st-cg">
+        <h3>Ergebnis</h3>
+        <p class="note">Für Vorher/Nachher, Grund- und Bauendreinigung</p>
+        <div class="st-claim"><q>Man sieht, dass wir da waren.</q><small>Reels, Fahrzeugseite, Plakat</small></div>
+        <div class="st-claim"><q>Sauber bis in die Ecken.</q><small>Grundreinigung, Flyer</small></div>
+        <div class="st-claim"><q>Vom Baustaub zum Einzugsglanz.</q><small>Bauendreinigung, Bauträger-Mailing</small></div>
+      </div>
+      <div class="card st-cg">
+        <h3>Nähe</h3>
+        <p class="note">Für Social Media, Nachbarschaft, Recruiting</p>
+        <div class="st-claim"><q>Mehr Zeit für das, was zählt.</q><small>Instagram, Privatkunden-Anzeige</small></div>
+        <div class="st-claim"><q>Aus der Region. Für die Region.</q><small>Lokale Anzeigen, Sponsoring, Fahrzeug</small></div>
+        <div class="st-claim"><q>Wir putzen nicht nur – wir kümmern uns.</q><small>Stellenanzeigen, Team-Posts</small></div>
+      </div>
+      <div class="card st-cg">
+        <h3>B2B-Seriosität</h3>
+        <p class="note">Für Angebote, Hausverwaltungen, Praxen</p>
+        <div class="st-claim"><q>Sauberkeit, die Sie nicht kontrollieren müssen.</q><small>Angebot, Akquise-Mail Büro</small></div>
+        <div class="st-claim"><q>Hygiene nach Plan. Nachweis inklusive.</q><small>Praxis-Flyer, Landingpage Praxisreinigung</small></div>
+        <div class="st-claim"><q>Ein Ansprechpartner für alle Objekte.</q><small>Hausverwaltungen, LinkedIn</small></div>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:clamp(48px,6vw,80px)">
+      <div>
+        <h3>Sechs Handlungsaufrufe</h3>
+        <p>Immer ein Verb am Anfang, immer konkret, was als Nächstes passiert.</p>
+        <div class="st-ctas">
+          <span class="st-cta">Kostenloses Angebot anfordern</span>
+          <span class="st-cta st-ghost">Besichtigungstermin vereinbaren</span>
+          <span class="st-cta st-ghost">Jetzt Reinigungs-Check machen</span>
+          <span class="st-cta st-ghost">Festpreis in 24 Stunden erhalten</span>
+          <span class="st-cta st-ghost">Direkt anrufen</span>
+          <span class="st-cta st-ghost">Per WhatsApp schreiben</span>
+        </div>
+        <p class="note" style="margin-top:14px">Pro Fläche nur ein Cyan-Button – der wichtigste Schritt.</p>
+      </div>
+      <div>
+        <h3>Vier Hooks für Social Media</h3>
+        <p>Die ersten zwei Sekunden entscheiden. Diese Einstiege funktionieren als Text-Overlay im Reel oder als erste Zeile im Post.</p>
+        <ul class="clean st-list">
+          <li><p class="st-hook">„Diese Küche hat seit dem Einzug niemand richtig gereinigt. Bis heute.“</p><span class="note">Vorher/Nachher-Reel</span></li>
+          <li><p class="st-hook">„Was wir in einem Büro zuerst putzen – und warum.“</p><span class="note">Profi-Tipp, B2B-Reichweite</span></li>
+          <li><p class="st-hook">„Fünf Stellen, die bei der Wohnungsübergabe immer auffallen.“</p><span class="note">Karussell, Privatkunden</span></li>
+          <li><p class="st-hook">„6 Uhr morgens. Das Büro ist leer. Wir sind schon da.“</p><span class="note">Team- und Alltags-Story</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== SPRACHE =================== -->
+<section class="band" id="sprache">
+  <div class="wrap">
+    <div class="head">
+      <h2>Wir reden, wie wir arbeiten: klar, freundlich, ohne Übertreibung</h2>
+      <p class="lead">Unsere Sprache muss dasselbe leisten wie unser Team vor Ort: Vertrauen schaffen. Deshalb versprechen wir nur, was wir halten, und sagen es so, dass es jeder versteht.</p>
+    </div>
+
+    <div class="st-prin">
+      <div class="card">
+        <h3>Konkret statt blumig</h3>
+        <p>Zahlen, Leistungen, Zeiten – keine Superlative.</p>
+        <ul class="clean st-list">
+          <li class="do">„Wir reinigen euer Büro montags bis freitags ab 18 Uhr.“</li>
+          <li class="dont">„Wir bieten erstklassige Premium-Reinigung auf höchstem Niveau!“</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Warm, aber nicht kumpelhaft</h3>
+        <p>Freundlich und zugewandt, ohne Jugendsprache.</p>
+        <ul class="clean st-list">
+          <li class="do">„Schön, dass du da bist. Wie können wir helfen?“</li>
+          <li class="dont">„Hey Leute, wir machen eure Bude mega sauber!!“</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ruhig und sicher</h3>
+        <p>Kein Druck, keine Rabattschreierei, keine falsche Dringlichkeit.</p>
+        <ul class="clean st-list">
+          <li class="do">„Wir schauen uns eure Räume an und machen ein Festpreis-Angebot.“</li>
+          <li class="dont">„Nur heute 30 % Rabatt – jetzt zuschlagen!“</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ergebnis vor Tätigkeit</h3>
+        <p>Wir beschreiben, was der Kunde davon hat – nicht nur, was wir tun.</p>
+        <ul class="clean st-list">
+          <li class="do">„Ihr übergebt die Wohnung ohne Diskussion um die Kaution.“</li>
+          <li class="dont">„Wir führen Endreinigungen gemäß Leistungskatalog durch.“</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="st-sub">Du im Netz, Sie im Vertrag</h3>
+    <div class="st-dusie">
+      <div class="card">
+        <div class="st-pron">du</div>
+        <h4>Website, Social Media, Flyer, Privatkunden</h4>
+        <p>Das Du macht uns nahbar und passt zu „mit Herz“. Wir sagen „ihr“, wenn wir Firmen oder Familien als Gruppe ansprechen.</p>
+      </div>
+      <div class="card">
+        <div class="st-pron">Sie</div>
+        <h4>Angebote, Verträge, Rechnungen, Akquise bei Firmen</h4>
+        <p>Geschäftsführung, Praxen und Hausverwaltungen erwarten im Schriftverkehr das Sie – es signalisiert Seriosität und Verbindlichkeit. Bietet der Kunde das Du an, wechseln wir mit.</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px">Regel: Innerhalb eines Dokuments nie mischen. Im Zweifel bei Firmen mit Sie beginnen.</p>
+
+    <h3 class="st-sub">Sechzehn Wörter, die uns beschreiben</h3>
+    <p>Diese Wörter dürfen in jedem Text vorkommen. Die drei in Cyan sind der Kern – sie gehören in jede Selbstbeschreibung.</p>
+    <div class="st-pills">
+      <span class="pill st-key">zuverlässig</span><span class="pill st-key">gründlich</span><span class="pill st-key">herzlich</span>
+      <span class="pill">pünktlich</span><span class="pill">diskret</span><span class="pill">persönlich</span><span class="pill">nachweisbar</span>
+      <span class="pill">sorgfältig</span><span class="pill">fair kalkuliert</span><span class="pill">transparent</span><span class="pill">nachhaltig</span>
+      <span class="pill">regional</span><span class="pill">eingespielt</span><span class="pill">hygienisch</span><span class="pill">flexibel</span><span class="pill">frisch</span>
+    </div>
+
+    <h3 class="st-sub">Wörter, die wir vermeiden – und was wir stattdessen sagen</h3>
+    <div class="st-avoid">
+      <div class="st-av"><s>billig</s><span class="st-arrow">→</span><b>fair kalkuliert</b><span>„Billig“ heißt für Kunden: schlechte Qualität.</span></div>
+      <div class="st-av"><s>Putzfrau</s><span class="st-arrow">→</span><b>Reinigungsfachkraft</b><span>Respekt vor dem Beruf – und genderneutral im Plural: unser Reinigungsteam.</span></div>
+      <div class="st-av"><s>Putzkolonne</s><span class="st-arrow">→</span><b>festes Reinigungsteam</b><span>„Kolonne“ klingt anonym und austauschbar – das Gegenteil unserer Positionierung.</span></div>
+      <div class="st-av"><s>schnell mal</s><span class="st-arrow">→</span><b>zügig und gründlich</b><span>„Schnell mal“ klingt nach Oberfläche.</span></div>
+      <div class="st-av"><s>Gebäudereinigung</s><span class="st-arrow">→</span><b>Reinigungsfirma, Reinigungsservice</b><span>So nennen wir uns – nah am Kunden, nicht am Branchenbegriff.</span></div>
+      <div class="st-av"><s>Dreck, eklig</s><span class="st-arrow">→</span><b>Verschmutzung, Rückstände</b><span>Wir beschämen niemanden für seine Räume.</span></div>
+      <div class="st-av"><s>100 % keimfrei</s><span class="st-arrow">→</span><b>nach Hygieneplan gereinigt</b><span>Nichts versprechen, was sich nicht belegen lässt.</span></div>
+      <div class="st-av"><s>Premium, Luxus</s><span class="st-arrow">→</span><b>sorgfältig, gründlich</b><span>Wir sind bodenständig, nicht exklusiv.</span></div>
+    </div>
+
+    <h3 class="st-sub">Drei Texte, vorher und nachher</h3>
+    <div class="st-ba">
+      <div class="st-bad"><span class="st-label">Vorher · Instagram</span><p>„Wir sind die BESTEN!!! Mega günstige Putzfrauen für jede Bude, ruft schnell an!!!“</p></div>
+      <div class="st-good"><span class="st-label">Nachher</span><p>„Dein Zuhause, gründlich gereinigt – von einem festen Team, das du kennst. Festpreis nach kurzem Check. Sauberkeit mit Herz.“</p></div>
+      <div class="st-why">Kein Superlativ, kein „billig“, dafür Nutzen, Vertrauen und ein klarer nächster Schritt.</div>
+    </div>
+    <div class="st-ba">
+      <div class="st-bad"><span class="st-label">Vorher · Angebot an eine Praxis</span><p>„Hallo, wir putzen auch Arztpraxen. Kostet 25 € die Stunde. Meldet euch.“</p></div>
+      <div class="st-good"><span class="st-label">Nachher</span><p>„Sehr geehrter Herr Dr. Yilmaz, gern übernehmen wir die Reinigung Ihrer Praxis nach Ihrem Hygieneplan. Jede Reinigung wird protokolliert. Anbei unser Festpreis-Angebot auf Basis der Besichtigung vom 12. März.“</p></div>
+      <div class="st-why">Sie-Form im Vertragskontext, Bezug auf den Hygieneplan, Nachweis statt Stundensatz.</div>
+    </div>
+    <div class="st-ba">
+      <div class="st-bad"><span class="st-label">Vorher · Google-Anzeige</span><p>„Gebäudereinigung – Premium-Qualität zum Top-Preis – schnell mal sauber!“</p></div>
+      <div class="st-good"><span class="st-label">Nachher</span><p>„Reinigungsfirma in deiner Nähe · Feste Teams für Büro, Praxis &amp; Treppenhaus · Festpreis-Angebot in 24 Stunden“</p></div>
+      <div class="st-why">Richtiger Begriff, konkrete Leistungen, messbares Versprechen.</div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== MARKETING =================== -->
+<section class="band mist" id="marketing">
+  <div class="wrap">
+    <div class="head">
+      <h2>Wachsen über Vertrauen: lokal gefunden, oft empfohlen, lange Kunde</h2>
+      <p class="lead">Eine Reinigungsfirma wächst nicht über Reichweite, sondern über Nähe und Wiederholung. Deshalb investieren wir zuerst dort, wo Menschen in der Region aktiv suchen – und machen zufriedene Kunden zu unseren besten Verkäufern.</p>
+    </div>
+    <span class="st-sample">Alle Zahlen in diesem Kapitel sind Beispielwerte – an eure Zahlen anpassen.</span>
+
+    <h3 class="st-sub" style="margin-top:0">Drei Ziele für die nächsten zwölf Monate</h3>
+    <div class="grid g3 st-goals">
+      <div class="card"><div class="st-fig">10</div><h3>neue Firmen-Daueraufträge</h3><p>Büro-, Praxis- oder Treppenhausreinigung mit Rahmenvertrag, bis Ende des Jahres.</p></div>
+      <div class="card"><div class="st-fig">4,8 ★</div><h3>bei mindestens 60 Google-Bewertungen</h3><p>Aufbau über aktives Bewertungsmanagement nach jeder Grund- und Erstreinigung, in zwölf Monaten.</p></div>
+      <div class="card"><div class="st-fig">25 %</div><h3>der Neukunden über Empfehlung</h3><p>Gemessen über die Frage „Wie seid ihr auf uns gekommen?“ bei jeder Anfrage, ab Monat 6.</p></div>
+    </div>
+
+    <h3 class="st-sub">Vom ersten Blick zum Stammkunden in vier Schritten</h3>
+    <div class="st-funnel">
+      <div class="st-step"><div class="st-stepbar">Aufmerksamkeit<small>gesehen werden, wo gesucht wird</small></div><ul><li>Google-Unternehmensprofil &amp; lokales SEO</li><li>Fahrzeugbeschriftung</li><li>Google Ads lokal</li><li>Vorher/Nachher-Reels</li></ul></div>
+      <div class="st-step"><div class="st-stepbar">Vertrauen<small>zeigen, dass wir halten, was wir sagen</small></div><ul><li>Bewertungsmanagement</li><li>Team-Fotos statt Stockbilder</li><li>LinkedIn für B2B</li><li>Leistungsseiten mit Festpreis-Logik</li></ul></div>
+      <div class="st-step"><div class="st-stepbar">Anfrage<small>den nächsten Schritt leicht machen</small></div><ul><li>Website mit Reinigungs-Check</li><li>Rückruf in 2 Stunden</li><li>WhatsApp-Kontakt</li><li>Kooperation mit Hausverwaltungen</li></ul></div>
+      <div class="st-step"><div class="st-stepbar">Stammkunde<small>bleiben und weiterempfehlen</small></div><ul><li>Empfehlungsprogramm</li><li>Wiederkehr-Angebote (Fenster, Grundreinigung)</li><li>Qualitätsgespräch alle 3 Monate</li><li>Bewertungsbitte nach 4 Wochen</li></ul></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:clamp(48px,6vw,80px);align-items:start">
+      <div>
+        <h3>Monatsbudget: der Großteil geht in die lokale Suche</h3>
+        <p>Beispiel bei 800 € pro Monat. Erst wenn Google-Profil und Anzeigen laufen, lohnen sich die übrigen Kanäle.</p>
+        <div class="st-budget">
+          <div class="st-b st-top"><span>Google Ads lokal</span><div class="st-bt"><i style="width:35%"></i></div><b>35 %</b></div>
+          <div class="st-b"><span>Meta (Instagram/Facebook)</span><div class="st-bt"><i style="width:20%"></i></div><b>20 %</b></div>
+          <div class="st-b"><span>Print, Flyer, Fahrzeug</span><div class="st-bt"><i style="width:15%"></i></div><b>15 %</b></div>
+          <div class="st-b"><span>LinkedIn (B2B)</span><div class="st-bt"><i style="width:10%"></i></div><b>10 %</b></div>
+          <div class="st-b"><span>Empfehlungsprämien</span><div class="st-bt"><i style="width:10%"></i></div><b>10 %</b></div>
+          <div class="st-b"><span>Fotos, Video, Tools</span><div class="st-bt"><i style="width:10%"></i></div><b>10 %</b></div>
+        </div>
+        <p class="note" style="margin-top:14px">Google-Unternehmensprofil und Bewertungen kosten kein Geld, aber Zeit – sie sind der wichtigste kostenlose Kanal.</p>
+      </div>
+      <div>
+        <h3>Wochenrhythmus: fünf Themen, die sich wiederholen</h3>
+        <p>Ein fester Plan macht Posten leicht. Drei Posts pro Woche reichen, wenn sie regelmäßig kommen.</p>
+        <div class="st-week">
+          <div class="st-day"><b>Mo</b><h4>Vorher/Nachher</h4><p>Ergebnis zeigen</p></div>
+          <div class="st-day"><b>Di</b><h4>Profi-Tipp</h4><p>Wissen teilen</p></div>
+          <div class="st-day"><b>Mi</b><h4>Team</h4><p>Gesichter zeigen</p></div>
+          <div class="st-day"><b>Do</b><h4>Kundenstimme</h4><p>echte Bewertung</p></div>
+          <div class="st-day"><b>Fr</b><h4>Einblick</h4><p>Alltag &amp; Werte</p></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="st-sub">In 90 Tagen von unsichtbar zu empfohlen</h3>
+    <div class="st-90">
+      <div class="card">
+        <h3>Monat 1</h3><p class="st-phase">Fundament legen</p>
+        <ul class="clean st-list">
+          <li class="do st-box">Google-Unternehmensprofil vollständig, 20 Fotos</li>
+          <li class="do st-box">Website: Leistungsseiten &amp; Reinigungs-Check live</li>
+          <li class="do st-box">Fahrzeug beschriften, Visitenkarten, Flyer</li>
+          <li class="do st-box">Die ersten 10 Bestandskunden um Bewertung bitten</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Monat 2</h3><p class="st-phase">Sichtbar werden</p>
+        <ul class="clean st-list">
+          <li class="do st-box">Google Ads lokal starten, 3 Leistungen</li>
+          <li class="do st-box">Instagram-Wochenrhythmus beginnen</li>
+          <li class="do st-box">LinkedIn-Profil, 20 Hausverwaltungen kontaktieren</li>
+          <li class="do st-box">Praxen in der Nähe persönlich besuchen</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Monat 3</h3><p class="st-phase">Bindung aufbauen</p>
+        <ul class="clean st-list">
+          <li class="do st-box">Empfehlungsprogramm einführen</li>
+          <li class="do st-box">Wiederkehr-Angebot Fensterreinigung</li>
+          <li class="do st-box">Ads nach Kosten pro Anfrage optimieren</li>
+          <li class="do st-box">Erste Auswertung der KPIs, Plan anpassen</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="st-sub">Woran wir Erfolg messen</h3>
+    <div class="st-kpi" role="table" aria-label="Kennzahlen">
+      <div class="st-kr st-kh" role="row"><span role="columnheader">Kennzahl</span><span role="columnheader">Zielwert (Beispiel)</span><span role="columnheader">Wie messen</span></div>
+      <div class="st-kr" role="row"><span role="cell">Anfragen pro Monat</span><span role="cell" data-l="Zielwert">20</span><span role="cell" data-l="Wie messen">Formular, Anrufe, WhatsApp in einer Liste zählen</span></div>
+      <div class="st-kr" role="row"><span role="cell">Abschlussquote</span><span role="cell" data-l="Zielwert">30 %</span><span role="cell" data-l="Wie messen">Aufträge ÷ Angebote, monatlich</span></div>
+      <div class="st-kr" role="row"><span role="cell">Kosten pro Anfrage (Ads)</span><span role="cell" data-l="Zielwert">unter 25 €</span><span role="cell" data-l="Wie messen">Google-Ads-Konto, Conversions</span></div>
+      <div class="st-kr" role="row"><span role="cell">Google-Bewertung</span><span role="cell" data-l="Zielwert">≥ 4,8</span><span role="cell" data-l="Wie messen">Unternehmensprofil, monatlich</span></div>
+      <div class="st-kr" role="row"><span role="cell">Profil-Aufrufe</span><span role="cell" data-l="Zielwert">+20 % / Quartal</span><span role="cell" data-l="Wie messen">Leistungsbericht im Unternehmensprofil</span></div>
+      <div class="st-kr" role="row"><span role="cell">Kundenbindung</span><span role="cell" data-l="Zielwert">90 % nach 12 Monaten</span><span role="cell" data-l="Wie messen">aktive Daueraufträge ÷ Daueraufträge vor 12 Monaten</span></div>
+      <div class="st-kr" role="row"><span role="cell">Empfehlungsanteil</span><span role="cell" data-l="Zielwert">25 %</span><span role="cell" data-l="Wie messen">Frage „Wie seid ihr auf uns gekommen?“</span></div>
+    </div>
+
+    <h3 class="st-sub">Konsistenz-Check: Die Marke ist von vorn bis hinten stimmig</h3>
+    <div class="st-check">
+      <div class="st-ck"><h4>Name ↔ Logo</h4><p>„Glanz“ wird zum Funkeln, „Gloria“ zur ruhigen Sichel – der Name ist im Bild lesbar.</p><span class="st-ok">stimmig</span></div>
+      <div class="st-ck"><h4>Logo ↔ Leistung</h4><p>Tropfen und Funkeln zeigen Wasser und Ergebnis; die Sichel steht für Reinigung außerhalb der Geschäftszeiten.</p><span class="st-ok">stimmig</span></div>
+      <div class="st-ck"><h4>Claim ↔ Positionierung</h4><p>„Sauberkeit mit Herz.“ verbindet Qualität und persönliche Nähe – genau die Ecke oben rechts.</p><span class="st-ok">stimmig</span></div>
+      <div class="st-ck"><h4>Farben ↔ Werte</h4><p>Cyan für Frische und Ergebnis, Schiefer für Seriosität – passt zu B2B und Privat.</p><span class="st-ok">stimmig</span></div>
+      <div class="st-ck"><h4>Tonalität ↔ Zielgruppen</h4><p>Du für Web und Privat, Sie im Vertrag – nahbar ohne an Seriosität zu verlieren.</p><span class="st-ok">stimmig</span></div>
+      <div class="st-ck"><h4>Bezeichnung ↔ Auftritt</h4><p>Überall „Reinigungsfirma“ oder „Reinigungsservice“, nie „Gebäudereinigung“ – auf Fahrzeug, Website und Profil prüfen.</p><span class="st-ok st-watch">laufend prüfen</span></div>
+      <div class="st-ck"><h4>Versprechen ↔ Alltag</h4><p>„Feste Teams“ und „Nachweis“ müssen im Betrieb gelebt werden – sonst kippt die Marke. Vertretungsplan und Protokolle einführen.</p><span class="st-ok st-watch">im Betrieb sichern</span></div>
+      <div class="st-ck"><h4>Bilder ↔ Botschaft</h4><p>Echte Team- und Ergebnisfotos statt Stockbilder, damit „persönlich“ sichtbar wird.</p><span class="st-ok st-watch">aufbauen</span></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Glanz &amp; Gloria – Markenhandbuch</title>
+<!-- Outfit/Inter nur für Logo und Schriftmuster; das Dokument ist in Times New Roman / Calibri gesetzt -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500&display=block" rel="stylesheet">
+<style>
+@page{size:297mm 210mm;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff}
+body{font-family:Calibri,Carlito,'Segoe UI',sans-serif;font-size:9.5pt;line-height:1.36;color:#111;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{position:relative;width:297mm;height:210mm;overflow:hidden;page-break-after:always;break-after:page;background:#fff}
+.page:last-child{page-break-after:auto;break-after:auto}
+.rh,.rf{position:absolute;left:20mm;right:20mm;display:flex;justify-content:space-between;font-size:7.5pt;color:#222;line-height:1}
+.rh{top:10mm;padding-bottom:1.8mm;border-bottom:.25pt solid #000}
+.rf{bottom:9mm;padding-top:1.8mm;border-top:.25pt solid #000}
+.body{position:absolute;left:20mm;right:20mm;top:22mm;bottom:17mm}
+h1,h2,h3,.serif{font-family:'Times New Roman',Times,serif;font-weight:400;margin:0}
+h2{font-size:21pt;line-height:1.08;margin:0 0 4mm}
+h2 .no{display:block;font-size:10.5pt;margin-bottom:2mm}
+h3{font-size:12.5pt;line-height:1.15;margin:0 0 1.8mm}
+h3 .no{margin-right:2.5mm}
+p{margin:0 0 2mm}
+b{font-weight:700}
+.split{display:grid;grid-template-columns:62mm 1fr;column-gap:12mm;height:100%}
+.split>div,.cols>div{min-width:0}
+.top{display:grid;grid-template-columns:62mm 1fr;column-gap:12mm;align-items:end;margin-bottom:5mm}
+.top h2{margin:0}
+.top p{margin:0;max-width:160mm}
+.small{font-size:8pt;line-height:1.33;color:#333}
+.note{font-size:8pt;color:#333;font-style:italic}
+.hr{border-top:.25pt solid #000}
+.cols{display:grid;column-gap:7mm}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}.c5{grid-template-columns:repeat(5,1fr)}
+.lab{font-weight:700;font-size:8pt;margin:0 0 .8mm}
+table{border-collapse:collapse;width:100%}
+td,th{border-top:.25pt solid #000;padding:1.1mm 2.5mm 1.3mm 0;vertical-align:top;text-align:left;font-weight:400}
+th{font-weight:700;font-size:8pt}
+tr:last-child td{border-bottom:.25pt solid #000}
+.t8 td{font-size:8.2pt;line-height:1.28}
+.t75 td,.t75 th{font-size:7.8pt;line-height:1.25;padding:.8mm 2mm 1mm 0}
+ul.l{list-style:none;margin:0;padding:0}
+ul.l li{padding:.9mm 0 1mm;border-top:.25pt solid #000}
+ul.l li:last-child{border-bottom:.25pt solid #000}
+ol.n{margin:0;padding:0;list-style:none;counter-reset:n}
+ol.n li{counter-increment:n;position:relative;padding:0 0 1.5mm 6mm}
+ol.n li::before{content:counter(n);position:absolute;left:0;top:0;font-family:'Times New Roman',serif}
+.q{font-family:'Times New Roman',Times,serif;font-size:11pt;line-height:1.22}
+.lg svg{display:block;width:100%;height:auto}
+.dw{display:block;overflow:visible}
+.dw>text{font-family:Calibri,sans-serif;font-size:2.5px;fill:#000}
+.dw>text.b{font-weight:700}
+.dw>text.s{font-size:2.2px}
+.dw>text.big{font-family:'Times New Roman',serif;font-size:4px}
+.dw .hl{stroke:#000;stroke-width:.12;fill:none}
+.dw .ex{stroke:#000;stroke-width:.08}
+.dw .tk{stroke:#000;stroke-width:.28}
+.dw .gr{stroke:#c9d1d8;stroke-width:.08}
+.dw .gd{stroke:#00A3E0;stroke-width:.12;stroke-dasharray:.9 .6;fill:none}
+.dw .ol{stroke:#000;stroke-width:.2;fill:none}
+.cap{font-size:8pt;line-height:1.32;color:#222;margin-top:1.4mm}
+.img{display:block;width:100%;height:auto}
+.cover-img{display:block;width:100%;object-fit:cover}
+.crop{background-repeat:no-repeat;width:100%}
+.frame{border:.25pt solid #000}
+.dark{background:#0F1E2C;color:#fff}
+.cover .lg{position:absolute;left:20mm;top:22mm;width:118mm}
+.cover h1{position:absolute;left:20mm;bottom:52mm;font-size:52pt;line-height:1;color:#fff}
+.cover .sub{position:absolute;left:20mm;bottom:41mm;font-size:11pt;color:#C9D6E3}
+.cover .ft{position:absolute;left:20mm;right:20mm;bottom:14mm;border-top:.25pt solid #8FA3B5;padding-top:2mm;font-size:8pt;color:#C9D6E3;display:flex;justify-content:space-between}
+.sw{height:17mm;margin-bottom:2mm}
+.sw.line{outline:.25pt solid #000;outline-offset:-.25pt}
+.vals td{font-size:7.6pt;padding:.5mm 1mm .6mm 0;line-height:1.2}
+.vals td:first-child{width:11mm;color:#444}
+.ct{display:inline-flex;align-items:center;justify-content:center;width:12mm;height:6mm;font-family:'Times New Roman',serif;font-size:11pt}
+.field{display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.field.line{border:.25pt solid #000}
+.outfit{font-family:Outfit,sans-serif}
+.inter{font-family:Inter,sans-serif}
+/* Farbe: dunkel wie das Deckblatt */
+.page:not(.dark):not(.bare)::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8mm;background:#0F1E2C}
+.page:not(.dark):not(.bare) .body{left:22mm}
+h2,h3{color:#0F1E2C}
+.no{color:#0F1E2C!important}
+.top{padding-bottom:4mm;border-bottom:.4mm solid #0F1E2C}
+.cols > div{border-top:1.2mm solid #0F1E2C;padding-top:3mm}
+.cols > div .lab,.cols > div b,.cols > div h3{color:#0F1E2C}
+</style>
+</head>
+<body>
+
+<!-- 1 COVER -->
+<section class="page dark cover bare">
+  <div class="lg" data-v="negativ"></div>
+  <h1>Markenhandbuch</h1>
+  <div class="sub">Corporate Design Manual · Version 1.0 · Dezember 2026</div>
+  <div class="ft"><span>Glanz &amp; Gloria · Reinigungsservice</span><span>Johannisstraße 6 · 36041 Fulda</span></div>
+</section>
+
+<!-- 2 MARKENKERN -->
+<section class="page" data-ch="1 Marke">
+  <div class="body split">
+    <div>
+      <h2 data-no="1.1">Markenkern</h2>
+      <p>Glanz &amp; Gloria verkauft nicht Putzstunden, sondern ein gutes Gefühl: Es ist sauber, es war pünktlich, und man musste sich um nichts kümmern.</p>
+      <p>Alles in dieser Marke zahlt auf diesen einen Gedanken ein: Wir sind die Reinigungsfirma, auf die man sich verlässt.</p>
+    </div>
+    <div>
+      <p class="small" style="margin-bottom:2mm">Markenkern in einem Satz</p>
+      <p class="serif" style="font-size:25pt;line-height:1.18;margin:0 0 12mm;max-width:170mm">Wir machen Räume sichtbar sauber – zuverlässig, gründlich und mit Herz für die Menschen, die darin arbeiten und leben.</p>
+      <div class="cols c3 hr" style="padding-top:3mm">
+        <div>
+          <p class="lab">Mission – was wir jeden Tag tun</p>
+          <h3>Sauberkeit, um die sich niemand kümmern muss</h3>
+          <p>Wir reinigen Büros, Praxen, Fitnessstudios, Treppenhäuser und Wohnungen so gründlich und verlässlich, dass unsere Kundinnen und Kunden den Kopf frei haben für ihre eigentliche Arbeit.</p>
+        </div>
+        <div>
+          <p class="lab">Vision – wohin wir wollen</p>
+          <h3>Die erste Wahl in der Region, wenn es um Vertrauen geht</h3>
+          <p>Wer in Fulda und Umgebung eine Reinigungsfirma sucht, hört zuerst unseren Namen – weil Nachbarn, Hausverwaltungen und Praxen uns weiterempfehlen.</p>
+        </div>
+        <div>
+          <p class="lab">Positionierung</p>
+          <p>Für Unternehmen, Praxen, Studios, Hausverwaltungen und Haushalte, die keine Zeit für Nachkontrollen haben, ist Glanz &amp; Gloria die Reinigungsfirma, die feste Ansprechpartner, sichtbare Ergebnisse und echte Verlässlichkeit verbindet – weil wir mit festen Teams, dokumentierten Reinigungsplänen und einem persönlichen Draht arbeiten, den große Anbieter nicht bieten können.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 WERTE, PERSÖNLICHKEIT, WETTBEWERB -->
+<section class="page" data-ch="1 Marke">
+  <div class="body">
+    <div class="top">
+      <h2 data-no="1.2">Werte und Persönlichkeit</h2>
+      <p>Vier Werte, an denen man uns im Alltag erkennt – beim Team vor Ort genauso wie in jedem Text und jedem Bild.</p>
+    </div>
+    <div class="cols c4">
+      <div class="hr" style="padding-top:2mm"><h3>Verlässlich</h3><p><b>Was wir zusagen, passiert.</b><br>Feste Termine, feste Teams, Vertretung ist geregelt. Fällt etwas aus, rufen wir an, bevor der Kunde es merkt.</p></div>
+      <div class="hr" style="padding-top:2mm"><h3>Gründlich</h3><p><b>Sauber heißt auch in den Ecken.</b><br>Checkliste pro Objekt – Türklinken, Lichtschalter, Fußleisten inklusive. Abgehakt, nicht geschätzt.</p></div>
+      <div class="hr" style="padding-top:2mm"><h3>Herzlich</h3><p><b>Freundlich, respektvoll, menschlich.</b><br>Wir grüßen, hören zu und behandeln fremde Räume wie unsere eigenen – und unser Team wird fair behandelt.</p></div>
+      <div class="hr" style="padding-top:2mm"><h3>Transparent</h3><p><b>Klare Preise, klare Absprachen.</b><br>Festpreis-Angebot nach Besichtigung, Leistungsverzeichnis schriftlich, keine versteckten Zuschläge.</p></div>
+    </div>
+    <div style="display:grid;grid-template-columns:112mm 86mm 1fr;column-gap:8mm;margin-top:8mm">
+      <div>
+        <h3 data-no="1.3">Persönlichkeit</h3>
+        <p class="small">Nahbar, seriös, ruhig: Dort soll jede Anzeige, jeder Post und jedes Gespräch landen.</p>
+        <div data-draw="sliders" style="margin-top:3mm"></div>
+      </div>
+      <div>
+        <h3 data-no="1.4">Wettbewerb</h3>
+        <div data-draw="matrix" style="margin-top:2mm"></div>
+      </div>
+      <div style="padding-top:8mm">
+        <p class="small" style="margin-bottom:2mm">Die freie Ecke oben rechts ist unsere Chance: persönlich und qualitätsorientiert.</p>
+        <ul class="l small">
+          <li><b>Gegen Billig-Anbieter:</b> Ergebnis und Nachweis, nie der niedrigste Preis.</li>
+          <li><b>Gegen Großkonzerne:</b> feste Gesichter, kurze Wege, der Chef ist erreichbar.</li>
+          <li><b>Gegen Einzelkämpfer:</b> Team mit Vertretung, Versicherung, dokumentierte Abläufe.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 ZIELGRUPPEN -->
+<section class="page" data-ch="2 Zielgruppen">
+  <div class="body">
+    <div class="top">
+      <h2 data-no="2">Zielgruppen</h2>
+      <p>Jede Zielgruppe hat ein anderes Problem – aber alle wollen dasselbe: sich nicht kümmern müssen. Wir sprechen sie über unterschiedliche Kanäle an, mit derselben Haltung. Die Personen sind typische Vertreter, keine echten Kunden.</p>
+    </div>
+    <table class="t8">
+      <colgroup><col style="width:36mm"><col style="width:39mm"><col style="width:46mm"><col style="width:48mm"><col style="width:38mm"><col></colgroup>
+      <tr><th>Persona</th><th>Wer</th><th>Problem</th><th>Was überzeugt</th><th>Bester Kanal</th><th>Kernsatz</th></tr>
+      <tr><td><b>Sandra</b><br>Office-Managerin<br><span class="small">B2B · Büro &amp; Unterhalt</span></td><td>Verantwortet ein Büro mit 20–80 Arbeitsplätzen und organisiert alles von Kaffee bis Facility.</td><td>Beschwerden über volle Mülleimer und Kalkränder. Ständig wechselndes Personal beim bisherigen Dienstleister.</td><td>Fester Ansprechpartner, Leistungsverzeichnis, kurze Reaktionszeit, Reinigung außerhalb der Bürozeiten.</td><td>Google-Suche, LinkedIn, Empfehlung aus dem Netzwerk</td><td class="q">„Ein festes Team, ein Ansprechpartner – und keine Beschwerden mehr in der Teeküche.“</td></tr>
+      <tr><td><b>Dr. Yilmaz</b><br>Praxisinhaber<br><span class="small">B2B · Praxis &amp; Hygiene</span></td><td>Führt eine Zahnarzt- oder Allgemeinpraxis mit Team, Hygieneplan und Praxisbegehungen.</td><td>Hygieneanforderungen müssen nachweisbar erfüllt sein. Fehler fallen auf die Praxis zurück.</td><td>Arbeit nach Hygieneplan, Reinigungsprotokoll, geschultes Personal, Diskretion gegenüber Patienten.</td><td>Google-Suche „Praxisreinigung Fulda“, persönlicher Besuch, Empfehlung unter Kollegen</td><td class="q">„Hygiene nach Plan – dokumentiert, diskret und prüfbereit.“</td></tr>
+      <tr><td><b>Herr Krämer</b><br>Studioleiter<br><span class="small">B2B · Fitnessstudios &amp; Gyms in Fulda und Umgebung</span></td><td>Leitet ein Fitnessstudio – vom kleinen Studio bis zur Kette, oft mit langen oder 24/7-Öffnungszeiten.</td><td>Mitglieder sehen jeden Fleck auf Geräten, Spiegeln und in Duschen. Gereinigt werden kann nur, wenn wenig los ist.</td><td>Feste Nachtfenster, Griffe und Polster täglich desinfiziert, Gummiböden maschinell, Protokoll je Reinigung.</td><td>Google-Suche, persönlicher Besuch, Instagram, Empfehlung unter Studiobetreibern</td><td class="q">„Sauber trainieren. Rund um die Uhr.“</td></tr>
+      <tr><td><b>Herr Brandt</b><br>Hausverwaltung<br><span class="small">B2B · Treppenhaus &amp; Objekt</span></td><td>Betreut 30 und mehr Mehrfamilienhäuser und muss Kosten und Qualität gegenüber Eigentümern rechtfertigen.</td><td>Mieterbeschwerden landen bei ihm. Er hat keine Zeit, jede Reinigung selbst zu kontrollieren.</td><td>Nachweis per Protokoll oder Foto, feste Intervalle, eine Rechnung für mehrere Objekte, schnelle Reaktion.</td><td>Direkte Ansprache, LinkedIn, Branchentreffen, Empfehlung anderer Verwalter</td><td class="q">„Saubere Treppenhäuser, weniger Mieteranrufe – mit Nachweis für jede Reinigung.“</td></tr>
+      <tr><td><b>Familie Becker</b><br>Privathaushalt<br><span class="small">Privat · Wohnung &amp; Grundreinigung</span></td><td>Zwei Berufstätige, zwei Kinder – oder ein Umzug, bei dem die alte Wohnung übergabefertig sein muss.</td><td>Keine Zeit, und fremde Menschen in der eigenen Wohnung sind eine Vertrauensfrage.</td><td>Freundliche, feste Person, klare Festpreise, Bewertungen anderer Familien, Übergabe ohne Stress.</td><td>Instagram, Google-Bewertungen, Nachbarschaft, Empfehlung</td><td class="q">„Mehr Zeit für euch – wir kümmern uns um den Rest.“</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 5 CLAIM, VERSPRECHEN, LEITSPRÜCHE -->
+<section class="page" data-ch="3 Sprache">
+  <div class="body">
+    <div class="split" style="height:auto">
+      <div>
+        <h2 data-no="3.1">Claim und Leitsprüche</h2>
+        <p>Der Claim nennt Ergebnis und Haltung in drei Wörtern. Alle anderen Sprüche leiten sich davon ab – keiner ersetzt ihn.</p>
+      </div>
+      <div>
+        <p class="serif" style="font-size:40pt;line-height:1;margin:0 0 4mm">Sauberkeit mit Herz.</p>
+        <div class="cols c4 small" style="column-gap:5mm">
+          <div class="hr" style="padding-top:1mm">Immer mit Punkt am Ende.</div>
+          <div class="hr" style="padding-top:1mm">Steht unter oder neben dem Logo, nie darin.</div>
+          <div class="hr" style="padding-top:1mm">Nie abwandeln – nicht „Putzen mit Herz“.</div>
+          <div class="hr" style="padding-top:1mm">Kein Herz-Symbol statt des Worts, keine Ausrufezeichen.</div>
+        </div>
+      </div>
+    </div>
+    <p class="lab" style="margin-top:6mm">Drei Versprechen, die jede Leistung trägt</p>
+    <div class="cols c3">
+      <div class="hr" style="padding-top:1.5mm"><p class="q" style="margin-bottom:1mm">„Wir kommen. Immer.“</p><p class="small"><b>Verlässlich.</b> Feste Termine, feste Teams, geregelte Vertretung – auch bei Krankheit und Urlaub.</p></div>
+      <div class="hr" style="padding-top:1.5mm"><p class="q" style="margin-bottom:1mm">„Sauber bis in die Ecken.“</p><p class="small"><b>Sichtbar gründlich.</b> Checkliste pro Objekt, Protokoll auf Wunsch, Nachbesserung ohne Diskussion.</p></div>
+      <div class="hr" style="padding-top:1.5mm"><p class="q" style="margin-bottom:1mm">„Ein Gesicht, ein Ansprechpartner.“</p><p class="small"><b>Persönlich.</b> Dieselben Menschen in euren Räumen und eine Nummer, unter der jemand rangeht.</p></div>
+    </div>
+    <p class="lab" style="margin-top:5mm">Zwölf Leitsprüche und wo sie eingesetzt werden</p>
+    <div class="cols c4">
+      <div><h3 style="font-size:11.5pt">Vertrauen</h3>
+        <ul class="l"><li><span class="q" style="font-size:10pt">Ihr Schlüssel ist bei uns in guten Händen.</span><br><span class="small">Flyer Privathaushalte, Website</span></li><li><span class="q" style="font-size:10pt">Wir kommen, wenn wir es sagen.</span><br><span class="small">Google-Anzeige, Fahrzeug-Heck</span></li><li><span class="q" style="font-size:10pt">Dieselben Gesichter. Jede Woche.</span><br><span class="small">Angebotsdeckblatt, LinkedIn</span></li></ul></div>
+      <div><h3 style="font-size:11.5pt">Ergebnis</h3>
+        <ul class="l"><li><span class="q" style="font-size:10pt">Man sieht, dass wir da waren.</span><br><span class="small">Reels, Fahrzeugseite, Plakat</span></li><li><span class="q" style="font-size:10pt">Sauber bis in die Ecken.</span><br><span class="small">Grundreinigung, Flyer</span></li><li><span class="q" style="font-size:10pt">Vom Baustaub zum Einzugsglanz.</span><br><span class="small">Bauendreinigung, Bauträger-Mailing</span></li></ul></div>
+      <div><h3 style="font-size:11.5pt">Nähe</h3>
+        <ul class="l"><li><span class="q" style="font-size:10pt">Mehr Zeit für das, was zählt.</span><br><span class="small">Instagram, Privatkunden-Anzeige</span></li><li><span class="q" style="font-size:10pt">Aus der Region. Für die Region.</span><br><span class="small">Lokale Anzeigen, Sponsoring</span></li><li><span class="q" style="font-size:10pt">Wir putzen nicht nur – wir kümmern uns.</span><br><span class="small">Stellenanzeigen, Team-Posts</span></li></ul></div>
+      <div><h3 style="font-size:11.5pt">B2B-Seriosität</h3>
+        <ul class="l"><li><span class="q" style="font-size:10pt">Sauberkeit, die Sie nicht kontrollieren müssen.</span><br><span class="small">Angebot, Akquise-Mail</span></li><li><span class="q" style="font-size:10pt">Hygiene nach Plan. Nachweis inklusive.</span><br><span class="small">Praxis-Flyer, Landingpage</span></li><li><span class="q" style="font-size:10pt">Ein Ansprechpartner für alle Objekte.</span><br><span class="small">Hausverwaltungen, LinkedIn</span></li></ul></div>
+    </div>
+    <p class="small" style="margin-top:4mm"><b>Handlungsaufrufe</b> – immer ein Verb am Anfang, pro Fläche nur ein Cyan-Button: Kostenloses Angebot anfordern · Besichtigungstermin vereinbaren · Jetzt Reinigungs-Check machen · Festpreis in 24 Stunden erhalten · Direkt anrufen · Per WhatsApp schreiben</p>
+  </div>
+</section>
+
+<!-- 6 TONALITÄT & WORTSCHATZ -->
+<section class="page" data-ch="3 Sprache">
+  <div class="body">
+    <div class="top">
+      <h2 data-no="3.2">Tonalität und Wortschatz</h2>
+      <p>Wir reden, wie wir arbeiten: klar, freundlich, ohne Übertreibung. Wir versprechen nur, was wir halten, und sagen es so, dass es jeder versteht.</p>
+    </div>
+    <div class="cols c2" style="column-gap:12mm">
+      <div>
+        <table class="t75">
+          <colgroup><col style="width:36mm"><col><col></colgroup>
+          <tr><th>Grundsatz</th><th>So schreiben wir</th><th>So nicht</th></tr>
+          <tr><td><b>Konkret statt blumig</b><br>Zahlen, Leistungen, Zeiten.</td><td>„Wir reinigen euer Büro montags bis freitags ab 18 Uhr.“</td><td style="color:#666"><s>„Erstklassige Premium-Reinigung auf höchstem Niveau!“</s></td></tr>
+          <tr><td><b>Warm, nicht kumpelhaft</b><br>Zugewandt, ohne Jugendsprache.</td><td>„Schön, dass du da bist. Wie können wir helfen?“</td><td style="color:#666"><s>„Hey Leute, wir machen eure Bude mega sauber!!“</s></td></tr>
+          <tr><td><b>Ruhig und sicher</b><br>Kein Druck, keine Rabattschreierei.</td><td>„Wir schauen uns eure Räume an und machen ein Festpreis-Angebot.“</td><td style="color:#666"><s>„Nur heute 30 % Rabatt – jetzt zuschlagen!“</s></td></tr>
+          <tr><td><b>Ergebnis vor Tätigkeit</b><br>Was der Kunde davon hat.</td><td>„Ihr übergebt die Wohnung ohne Diskussion um die Kaution.“</td><td style="color:#666"><s>„Wir führen Endreinigungen gemäß Leistungskatalog durch.“</s></td></tr>
+        </table>
+        <h3 style="margin-top:6mm">Du im Netz, Sie im Vertrag</h3>
+        <div class="cols c2" style="column-gap:6mm">
+          <div class="hr small" style="padding-top:1.5mm"><b>du</b> – Website, Social Media, Flyer, Privatkunden. Nahbar und passend zu „mit Herz“; „ihr“ für Firmen oder Familien als Gruppe.</div>
+          <div class="hr small" style="padding-top:1.5mm"><b>Sie</b> – Angebote, Verträge, Rechnungen, Akquise bei Firmen. Bietet der Kunde das Du an, wechseln wir mit.</div>
+        </div>
+        <p class="small" style="margin-top:2mm"><b>Regel:</b> Innerhalb eines Dokuments nie mischen. Im Zweifel bei Firmen mit Sie beginnen.</p>
+      </div>
+      <div>
+        <p class="lab">Sechzehn Markenwörter – die ersten drei gehören in jede Selbstbeschreibung</p>
+        <p class="serif" style="font-size:11.5pt;line-height:1.42;margin-bottom:4mm"><b>zuverlässig · gründlich · herzlich</b> · pünktlich · diskret · persönlich · nachweisbar · sorgfältig · fair kalkuliert · transparent · nachhaltig · regional · eingespielt · hygienisch · flexibel · frisch</p>
+        <p class="lab">Wörter, die wir vermeiden</p>
+        <table class="t75">
+          <colgroup><col style="width:27mm"><col style="width:42mm"><col></colgroup>
+          <tr><th>Statt</th><th>sagen wir</th><th>weil</th></tr>
+          <tr><td>billig</td><td>fair kalkuliert</td><td>„Billig“ heißt für Kunden: schlechte Qualität.</td></tr>
+          <tr><td>Putzfrau</td><td>Reinigungsfachkraft, Reinigungsteam</td><td>Respekt vor dem Beruf, genderneutral.</td></tr>
+          <tr><td>Putzkolonne</td><td>festes Reinigungsteam</td><td>„Kolonne“ klingt anonym und austauschbar.</td></tr>
+          <tr><td>schnell mal</td><td>zügig und gründlich</td><td>„Schnell mal“ klingt nach Oberfläche.</td></tr>
+          <tr><td>Gebäudereinigung</td><td>Reinigungsfirma, Reinigungsservice</td><td>So nennen wir uns – nah am Kunden.</td></tr>
+          <tr><td>Dreck, eklig</td><td>Verschmutzung, Rückstände</td><td>Wir beschämen niemanden für seine Räume.</td></tr>
+          <tr><td>100 % keimfrei</td><td>nach Hygieneplan gereinigt</td><td>Nichts versprechen, was sich nicht belegen lässt.</td></tr>
+          <tr><td>Premium, Luxus</td><td>sorgfältig, gründlich</td><td>Wir sind bodenständig, nicht exklusiv.</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 LOGO: BEDEUTUNG + FASSUNGEN -->
+<section class="page" data-ch="4 Logo">
+  <div class="body" style="display:grid;grid-template-columns:62mm 80mm 1fr;column-gap:9mm">
+    <div>
+      <h2 data-no="4.1">Logo und Fassungen</h2>
+      <p class="small">Die Bildmarke verbindet vier Elemente zu einem Kreis. Die Wortmarke GLANZ &amp; GLORIA steht in Outfit 600 in Glanz-Cyan, das &amp; in Gloria-Schiefer, darunter die Unterzeile REINIGUNGSSERVICE.</p>
+      <ol class="n small" style="margin-top:3mm">
+        <li><b>Mondsichel</b> – rund um die Uhr verlässlich: Wir arbeiten, wenn andere schlafen.</li>
+        <li><b>Wassertropfen</b> – Wasser und Reinheit. Immer Glanz-Cyan.</li>
+        <li><b>Funkeln</b> – aus dem Tropfen ausgestanzt: das sichtbare Ergebnis.</li>
+        <li><b>Schwung</b> – die Wischbewegung, die den Kreis schließt.</li>
+      </ol>
+    </div>
+    <div style="padding-top:6mm"><div data-draw="callouts"></div></div>
+    <div class="cols c2" style="row-gap:4mm;column-gap:5mm;align-content:start">
+      <div><div class="field line" style="height:36mm"><div class="lg" data-v="color" style="width:46mm"></div></div>
+        <p class="cap"><b>Color</b> · Standard auf Weiß und hellen Flächen.</p></div>
+      <div><div class="field" style="height:36mm;background:#0F1E2C"><div class="lg" data-v="negativ" style="width:46mm"></div></div>
+        <p class="cap"><b>Negativ</b> · auf Nachtblau oder dunklen Fotos. Mond und &amp; weiß, Cyan bleibt.</p></div>
+      <div><div class="field" style="height:36mm;background:#00A3E0"><div class="lg" data-v="white" style="width:46mm"></div></div>
+        <p class="cap"><b>White</b> · auf Cyan, Fahrzeugfolie, Stick auf dunklen Textilien, Milchglas.</p></div>
+      <div><div class="field line" style="height:36mm"><div class="lg" data-v="black" style="width:46mm"></div></div>
+        <p class="cap"><b>Black</b> · Fax, Stempel, Schwarz-Weiß-Druck, Lasergravur.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 KONSTRUKTION + SCHUTZZONE + MINDESTGRÖSSEN -->
+<section class="page" data-ch="4 Logo">
+  <div class="body">
+    <div class="top">
+      <h2 data-no="4.2">Konstruktion und Schutzzone</h2>
+      <p>Alle Maße leiten sich von einer Einheit ab: <b>x</b> = Versalhöhe der Wortmarke = 26,6 Einheiten im Logo-Raster (458 × 120). Das Logo wird nie neu gesetzt, sondern immer aus den Originaldateien platziert.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:166mm 1fr;column-gap:11mm">
+      <div>
+        <div data-draw="construction"></div>
+        <p class="cap">Blau gestrichelt: Begrenzung der Bildmarke, Versallinie und Grundlinien. Graues Raster: x-Quadrate bis zur Schutzzone.</p>
+        <div class="hr" style="margin-top:4mm;padding-top:2mm">
+          <p class="lab">Mindestgrößen im Originalmaßstab 1 : 1</p>
+          <div data-draw="minsizes" style="margin-top:1mm"></div>
+        </div>
+      </div>
+      <div>
+        <p class="lab">Schutzzone 1x auf allen Seiten</p>
+        <div data-draw="clearspace"></div>
+        <p class="small" style="margin-top:2mm">Im Bereich der Schutzzone stehen keine Schrift, keine Bildkante und kein anderes Zeichen.</p>
+        <table class="t75" style="margin-top:3mm">
+          <tr><th>Fassung</th><th>Druck</th><th>Bildschirm</th></tr>
+          <tr><td>Logo mit Unterzeile</td><td>ab 45 mm</td><td>ab 200 px</td></tr>
+          <tr><td>Logo, Mindestbreite</td><td>30 mm</td><td>120 px</td></tr>
+          <tr><td>Ohne Unterzeile, kleinste Flächen</td><td>22 mm</td><td>90 px</td></tr>
+          <tr><td>Bildmarke allein</td><td>8 mm</td><td>24 px</td></tr>
+        </table>
+        <p class="small" style="margin-top:2mm">Unter 45 mm bzw. 200 px Breite entfällt die Unterzeile.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 FARBEN + FEHLANWENDUNGEN -->
+<section class="page" data-ch="5 Farben · 4 Logo">
+  <div class="body" style="display:grid;grid-template-columns:163mm 1fr;column-gap:12mm">
+    <div>
+      <h2 data-no="5">Farben</h2>
+      <div class="cols c5" style="column-gap:4mm">
+        <div><div class="sw" style="background:#00A3E0"></div><h3 style="font-size:11pt">Glanz-Cyan</h3>
+          <table class="vals"><tr><td>HEX</td><td>#00A3E0</td></tr><tr><td>RGB</td><td>0 163 224</td></tr><tr><td>CMYK</td><td>86 8 0 0</td></tr><tr><td>Pantone</td><td>299 C</td></tr></table></div>
+        <div><div class="sw" style="background:#24313F"></div><h3 style="font-size:11pt">Gloria-Schiefer</h3>
+          <table class="vals"><tr><td>HEX</td><td>#24313F</td></tr><tr><td>RGB</td><td>36 49 63</td></tr><tr><td>CMYK</td><td>80 62 42 48</td></tr><tr><td>Pantone</td><td>≈ 7546 C</td></tr></table></div>
+        <div><div class="sw" style="background:#0F1E2C"></div><h3 style="font-size:11pt">Nachtblau</h3>
+          <table class="vals"><tr><td>HEX</td><td>#0F1E2C</td></tr><tr><td>RGB</td><td>15 30 44</td></tr><tr><td>CMYK</td><td>88 68 48 72</td></tr><tr><td>Pantone</td><td>≈ 5395 C</td></tr></table></div>
+        <div><div class="sw line" style="background:#EEF3F7"></div><h3 style="font-size:11pt">Nebel</h3>
+          <table class="vals"><tr><td>HEX</td><td>#EEF3F7</td></tr><tr><td>RGB</td><td>238 243 247</td></tr><tr><td>CMYK</td><td>5 1 0 2</td></tr><tr><td>Pantone</td><td>–</td></tr></table></div>
+        <div><div class="sw" style="background:#0077B3"></div><h3 style="font-size:11pt">Cyan-Text</h3>
+          <table class="vals"><tr><td>HEX</td><td>#0077B3</td></tr><tr><td>RGB</td><td>0 119 179</td></tr><tr><td colspan="2">nur Bildschirm: Text und Links in Cyan auf Weiß</td></tr></table></div>
+      </div>
+      <p class="lab" style="margin-top:5mm">Verteilung der Flächen</p>
+      <div data-draw="proportion"></div>
+      <p class="lab" style="margin-top:3mm">Kontrast nach WCAG 2.1</p>
+      <table class="t75">
+        <tr><td style="width:14mm;padding:.6mm 0"><span class="ct" style="background:#fff;color:#24313F;outline:.25pt solid #000;outline-offset:-.25pt">Aa</span></td><td>Schiefer auf Weiß</td><td>13,2 : 1 · AAA</td>
+            <td style="width:14mm;padding:.6mm 0"><span class="ct" style="background:#0F1E2C;color:#00A3E0">Aa</span></td><td>Cyan auf Nachtblau</td><td>5,9 : 1 · AA</td></tr>
+        <tr><td style="padding:.6mm 0"><span class="ct" style="background:#0F1E2C;color:#fff">Aa</span></td><td>Weiß auf Nachtblau</td><td>16,9 : 1 · AAA</td>
+            <td style="padding:.6mm 0"><span class="ct" style="background:#fff;color:#0077B3;outline:.25pt solid #000;outline-offset:-.25pt">Aa</span></td><td>#0077B3 auf Weiß</td><td>4,9 : 1 · AA</td></tr>
+        <tr><td style="padding:.6mm 0"><span class="ct" style="background:#00A3E0;color:#0F1E2C">Aa</span></td><td>Nachtblau auf Cyan</td><td>5,9 : 1 · AA</td>
+            <td style="padding:.6mm 0"><span class="ct" style="background:#fff;color:#00A3E0;outline:.25pt solid #000;outline-offset:-.25pt">Aa</span></td><td>Cyan auf Weiß</td><td>2,9 : 1 · nur Logo und Grafik</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2 data-no="4.3">Fehlanwendungen</h2>
+      <div class="cols c2" style="row-gap:2.5mm;column-gap:4mm">
+        <div><div class="field line" style="height:22mm"><div class="lg" data-v="color" data-o='{"distort":1}' style="width:39mm"></div></div><p class="cap">Nicht verzerren.</p></div>
+        <div><div class="field line" style="height:22mm"><div class="lg" data-v="wrong" style="width:35mm"></div></div><p class="cap">Nicht umfärben.</p></div>
+        <div><div class="field line" style="height:22mm"><div class="lg" data-v="color" style="width:35mm;filter:drop-shadow(.6mm .6mm .5mm rgba(0,0,0,.55))"></div></div><p class="cap">Keine Schatten oder Effekte.</p></div>
+        <div><div class="field line" style="height:22mm"><div class="lg" data-v="color" style="width:32mm;transform:rotate(-14deg)"></div></div><p class="cap">Nicht drehen.</p></div>
+        <div><div class="field" style="height:22mm;background:url(img/mock2.png) 6% 4%/420% auto no-repeat"><div class="lg" data-v="color" style="width:35mm"></div></div><p class="cap">Keine unruhigen Hintergründe.</p></div>
+        <div><div class="field" style="height:22mm;background:#5BC4EC"><div class="lg" data-v="color" style="width:35mm"></div></div><p class="cap">Kein geringer Kontrast.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 TYPOGRAFIE + GRÖSSEN -->
+<section class="page" data-ch="6 Typografie">
+  <div class="body" style="display:grid;grid-template-columns:1fr 1fr;column-gap:12mm">
+    <div>
+      <h2 data-no="6.1">Schriften und Skala</h2>
+      <div class="cols c2" style="column-gap:6mm">
+        <div class="hr" style="padding-top:2mm">
+          <p class="outfit" style="font-size:40pt;line-height:1;font-weight:600;margin-bottom:2mm">Aa</p>
+          <h3>Outfit</h3><p class="small">600 und 500 · Überschriften, Wortmarke</p>
+          <p class="outfit" style="font-size:8.5pt;font-weight:500;line-height:1.4">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 ÄÖÜ äöüß &amp; €</p>
+        </div>
+        <div class="hr" style="padding-top:2mm">
+          <p class="inter" style="font-size:40pt;line-height:1;margin-bottom:2mm">Aa</p>
+          <h3>Inter</h3><p class="small">400 und 500 · Fließtext, Tabellen, Buttons</p>
+          <p class="inter" style="font-size:8pt;line-height:1.45">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 ÄÖÜ äöüß &amp; €</p>
+        </div>
+      </div>
+      <p class="small" style="margin-top:2mm">Office-Ersatz, wo Outfit und Inter fehlen: Arial. Skala 1 : 1,25 ab 16 px.</p>
+      <table class="t75" style="margin-top:2mm">
+        <tr><th>Stufe</th><th>Web</th><th>Druck</th><th>Schrift</th><th>Verwendung</th></tr>
+        <tr><td>Display</td><td>76 px</td><td>–</td><td>Outfit 600</td><td>Bühne der Startseite</td></tr>
+        <tr><td>H1</td><td>52 px</td><td>26 pt</td><td>Outfit 600</td><td>Seitentitel</td></tr>
+        <tr><td>H2</td><td>39 px</td><td>20 pt</td><td>Outfit 600</td><td>Abschnitte</td></tr>
+        <tr><td>H3</td><td>25 px</td><td>12,5 pt</td><td>Outfit 500</td><td>Zwischentitel</td></tr>
+        <tr><td>Lead</td><td>20 px</td><td>–</td><td>Inter 400</td><td>Einleitungen</td></tr>
+        <tr><td>Body</td><td>16 px</td><td>10 pt</td><td>Inter 400</td><td>Fließtext</td></tr>
+        <tr><td>Small</td><td>13,5 px</td><td>–</td><td>Inter 400/500</td><td>Hinweise</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2 data-no="6.2">Größen im Verhältnis zum Logo</h2>
+      <p class="small">Damit das Logo nicht mit dem Text konkurriert, gilt im Druck: Die Versalhöhe einer Überschrift ist mindestens 1,5x, die des Fließtexts höchstens 0,8x.</p>
+      <div data-draw="relation" style="margin-top:4mm"></div>
+      <table class="t75" style="margin-top:5mm">
+        <tr><th>Logobreite</th><th>x</th><th>Überschrift ab</th><th>Fließtext bis</th></tr>
+        <tr><td>45 mm (Flyer DIN lang)</td><td>2,6 mm</td><td>Outfit 16 pt</td><td>Inter 8,5 pt</td></tr>
+        <tr><td>55 mm (Briefbogen A4)</td><td>3,2 mm</td><td>Outfit 20 pt</td><td>Inter 10 pt</td></tr>
+        <tr><td>80 mm (Flyer A4, Plakat)</td><td>4,7 mm</td><td>Outfit 28 pt</td><td>Inter 14,5 pt</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 11 BILDSPRACHE + ANWENDUNGEN I -->
+<section class="page" data-ch="7 Bildsprache · 8 Anwendungen">
+  <div class="body" style="display:grid;grid-template-columns:1fr 121mm;column-gap:12mm">
+    <div>
+      <h2 data-no="7">Bildsprache</h2>
+      <p>Bilder zeigen echte Räume und echte Ergebnisse: hell, aufgeräumt und ruhig – so, wie sich ein Raum anfühlt, nachdem wir da waren.</p>
+      <div class="cols c2" style="column-gap:6mm;margin:3mm 0 5mm">
+        <div><p class="lab">Wir zeigen</p><ul class="l small"><li>Echte Team- und Ergebnisfotos</li><li>Natürliches Licht, klare Linien</li><li>Hände bei der Arbeit, Details</li><li>Büro, Praxis, Studio, Wohnung</li></ul></div>
+        <div><p class="lab">Wir vermeiden</p><ul class="l small"><li>Stockfotos mit gestelltem Lächeln</li><li>Ekelbilder von Schmutz</li><li>Filter und Farbstiche</li><li>Text auf unruhigen Bildstellen</li></ul></div>
+      </div>
+      <div class="cols c4" style="column-gap:3mm">
+        <div class="crop" data-src="img/web-leistungen.png" data-c="1440,900,443,198,219,306"></div>
+        <div class="crop" data-src="img/web-leistungen.png" data-c="1440,900,683,198,219,306"></div>
+        <div class="crop" data-src="img/web-leistungen.png" data-c="1440,900,923,198,219,306"></div>
+        <div class="crop" data-src="img/web-leistungen.png" data-c="1440,900,1163,198,219,306"></div>
+      </div>
+      <p class="cap">Bildbeispiele von der Website: Büro, Fassade, Detail, Wohnung.</p>
+    </div>
+    <div>
+      <h2 data-no="8.1" style="font-size:16pt;margin-bottom:3mm">Anwendungen</h2>
+      <img src="img/mock0.png" alt="" class="img">
+      <p class="cap"><b>Leuchtkasten an der Fassade.</b> Logo Color auf weißer Front, rund 80 % der Schildbreite.</p>
+      <img src="img/mock7.png" alt="" class="img" style="margin-top:3mm">
+      <p class="cap"><b>Logo im Raum.</b> Fassung Negativ als Einzelbuchstaben auf dunkler Wand, für Empfang und Büro.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 ANWENDUNGEN II -->
+<section class="page" data-ch="8 Anwendungen">
+  <div class="body">
+    <h2 data-no="8.2" style="font-size:16pt;margin-bottom:3mm">Anwendungen im Alltag</h2>
+    <div style="display:grid;grid-template-columns:104mm 1fr 1fr;column-gap:5mm">
+      <div><img src="img/mock3.png" alt="" class="cover-img" style="height:58.5mm"><p class="cap"><b>Fahrzeug.</b> Logo groß auf der Seite, Bildmarke auf der Tür.</p></div>
+      <div><img src="img/mock4.png" alt="" class="cover-img" style="height:58.5mm"><p class="cap"><b>Arbeitskleidung.</b> Logo auf Brust und Rücken.</p></div>
+      <div><img src="img/mock5.png" alt="" class="cover-img" style="height:58.5mm"><p class="cap"><b>Glasfläche.</b> Fassung White als Milchglasfolie.</p></div>
+    </div>
+    <div style="display:grid;grid-template-columns:58mm 58mm 1fr;column-gap:5mm;margin-top:4mm">
+      <div><img src="img/mock2.png" alt="" class="cover-img" style="height:72mm;object-position:50% 40%"><p class="cap"><b>Visitenkarte.</b> Vorderseite Color, Rückseite Nachtblau.</p></div>
+      <div><img src="img/mock1.png" alt="" class="cover-img" style="height:72mm"><p class="cap"><b>Website mobil.</b></p></div>
+      <div style="padding-top:12mm"><img src="img/mock6.png" alt="" class="img"><p class="cap"><b>App-Icon und Favicon.</b> Bildmarke allein, Negativ auf Nachtblau oder Color auf Weiß; nicht unter 24 px.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 WEBSITE -->
+<section class="page" data-ch="9 Website">
+  <div class="body split" style="grid-template-columns:56mm 1fr">
+    <div>
+      <h2 data-no="9">Website</h2>
+      <p>www.mein-glanzgloria.de ist die zentrale Anlaufstelle: Jede Anzeige, jeder Post und jede Visitenkarte führt hierher.</p>
+      <p>Die Startseite öffnet mit einer dunklen Bühne und dem Claim „Sauberkeit mit Herz.“. Es folgen Leistungen, Geschäftskunden, Fitnessstudios, Ratgeber und das Angebotsformular.</p>
+      <p>Header 72–80 px hoch, Logo 36–40 px. Pro Bildschirm genau ein Cyan-Button.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:120mm 1fr;column-gap:7mm">
+      <div>
+        <img src="img/web-desktop.png" alt="" class="img frame">
+        <p class="cap"><b>Desktop, 1440 × 900 px.</b> Startseite mit Bühne.</p>
+        <div class="cols c2" style="column-gap:5mm;margin-top:3mm">
+          <div><img src="img/web-leistungen.png" alt="" class="img frame"><p class="cap">Leistungen</p></div>
+          <div><img src="img/web-fitness.png" alt="" class="img frame"><p class="cap">Fitnessstudios &amp; Gyms</p></div>
+        </div>
+      </div>
+      <div>
+        <div style="border:.5pt solid #000;border-radius:7mm;padding:7mm 2.6mm;width:57mm">
+          <img src="../fotos/startseite-mobil.png" alt="" class="img" style="border:.25pt solid #000">
+        </div>
+        <p class="cap"><b>Mobil, 390 × 844 pt.</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 AUFTRITT -->
+<section class="page" data-ch="10 Auftritt">
+  <div class="body">
+    <div class="top">
+      <h2 data-no="10">Unser Auftritt</h2>
+      <p>Überall, wo man uns begegnet, erkennt man dieselbe Reinigungsfirma: ruhig, gründlich, persönlich. Gleiches Logo, gleiche Farben, gleicher Ton, vom ersten Klick bis zum Einsatz vor Ort.</p>
+    </div>
+    <div class="cols c3" style="column-gap:9mm">
+      <div>
+        <p class="lab">Online</p>
+        <table class="t75">
+          <tr><td><b>Website</b><br>Klar, hell, mit echten Fotos. Ein Ziel auf jeder Seite: die Anfrage. Ein einziger hervorgehobener Button.</td></tr>
+          <tr><td><b>Google-Unternehmensprofil</b><br>Vollständig, mit Teamfotos und Vorher/Nachher-Bildern. Jede Bewertung bekommt eine persönliche Antwort.</td></tr>
+          <tr><td><b>Instagram und TikTok</b><br>Ergebnisse, Profi-Tipps und das Team bei der Arbeit. Keine Stockfotos, keine Rabatt-Aktionen.</td></tr>
+        </table>
+      </div>
+      <div>
+        <p class="lab">Vor Ort</p>
+        <table class="t75">
+          <tr><td><b>Team</b><br>Einheitliche Arbeitskleidung mit Logo, freundlich, pünktlich, immer dieselben Gesichter beim Kunden.</td></tr>
+          <tr><td><b>Fahrzeug</b><br>Weiß mit Logo und Webadresse: sauber gehalten, denn das Auto ist unsere fahrende Visitenkarte.</td></tr>
+          <tr><td><b>Objekt</b><br>Wir hinterlassen jeden Raum ordentlicher, als wir ihn vorgefunden haben, auf Wunsch mit Reinigungsprotokoll.</td></tr>
+        </table>
+      </div>
+      <div>
+        <p class="lab">Im Gespräch und auf Papier</p>
+        <table class="t75">
+          <tr><td><b>Erstkontakt</b><br>Rückruf am selben Tag, Besichtigung vor Ort, ehrliche Beratung statt Verkaufsdruck.</td></tr>
+          <tr><td><b>Angebote und Briefe</b><br>Im Briefbogen mit Logo oben rechts, in Sie-Form, klar gegliedert und ohne Kleingedrucktes.</td></tr>
+          <tr><td><b>Visitenkarte</b><br>Vorderseite weiß mit farbigem Logo, Rückseite Nachtblau mit den Kontaktdaten.</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 RÜCKSEITE -->
+<section class="page dark bare">
+  <div class="lg" data-v="negativ" data-o='{"mark":1}' style="position:absolute;left:20mm;top:22mm;width:26mm"></div>
+  <p class="serif" style="position:absolute;left:20mm;top:96mm;font-size:30pt;line-height:1;color:#fff;margin:0">Sauberkeit mit Herz.</p>
+  <div style="position:absolute;left:20mm;right:20mm;bottom:14mm;border-top:.25pt solid #8FA3B5;padding-top:3mm;display:grid;grid-template-columns:repeat(3,1fr);column-gap:12mm;font-size:9pt;line-height:1.5;color:#E6EEF5">
+    <div><b style="color:#fff">Glanz &amp; Gloria</b><br>Reinigungsservice<br>Inhaber Natnael Ashmelash</div>
+    <div>Johannisstraße 6<br>36041 Fulda</div>
+    <div>Telefon 0163 4069415<br>natnael.ashmelash@mein-glanzgloria.de<br>www.mein-glanzgloria.de</div>
+  </div>
+</section>
+
+<script>
+const P={moon:"M108.78 83.16A54 54 0 1 1 54.92 6.24A49.5 49.5 0 1 0 108.78 83.16Z",
+swoosh:"M74.02 21.47A41 41 0 0 1 67.11 100.38A43.95 43.95 0 0 0 74.02 21.47Z",
+drop:"M61.00 33.00C67.93 48.20 77.50 62.77 77.50 73.00A16.5 16.5 0 0 1 44.50 73.00C44.50 62.77 54.07 48.20 61.00 33.00ZM66.50 66.50Q67.54 71.96 73.00 73.00Q67.54 74.04 66.50 79.50Q65.46 74.04 60.00 73.00Q65.46 71.96 66.50 66.50Z",
+stars:"M35.00 48.00Q36.12 53.88 42.00 55.00Q36.12 56.12 35.00 62.00Q33.88 56.12 28.00 55.00Q33.88 53.88 35.00 48.00ZM42.00 35.70Q42.61 38.89 45.80 39.50Q42.61 40.11 42.00 43.30Q41.39 40.11 38.20 39.50Q41.39 38.89 42.00 35.70Z"};
+const COL={color:['#24313F','#00A3E0','#00A3E0','#24313F','#00A3E0','#24313F','#4A5866'],
+ negativ:['#FFFFFF','#00A3E0','#00A3E0','#FFFFFF','#00A3E0','#FFFFFF','#C9D6E3'],
+ white:Array(7).fill('#FFFFFF'),black:Array(7).fill('#000000'),
+ wrong:['#7B3FA0','#E8A317','#D9480F','#7B3FA0','#2F9E44','#D9480F','#7B3FA0']};
+function logoG(v,o={}){const c=COL[v]||COL.color;
+ let s=`<path fill="${c[0]}" d="${P.moon}"/><path fill="${c[1]}" d="${P.swoosh}"/><path fill="${c[2]}" fill-rule="evenodd" d="${P.drop}"/><path fill="${c[3]}" d="${P.stars}"/>`;
+ if(!o.mark){s+=`<text x="131" y="62" font-family="Outfit" font-weight="600" font-size="38" letter-spacing="1" fill="${c[4]}">GLANZ <tspan fill="${c[5]}" font-weight="500">&amp;</tspan> GLORIA</text>`;
+  if(o.tag!==false)s+=`<text x="132.5" y="86" font-family="Outfit" font-weight="500" font-size="11.5" letter-spacing="6.2" fill="${c[6]}">REINIGUNGSSERVICE</text>`;}
+ return s;}
+function logoSVG(v,o={}){const vb=o.mark?'-2.5 0 120 120':'0 0 458 120';
+ const pa=o.distort?' preserveAspectRatio="none" style="height:6mm"':'';
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}"${pa}>${logoG(v,o)}</svg>`;}
+document.querySelectorAll('.lg').forEach(e=>{const o=e.dataset.o?JSON.parse(e.dataset.o):{};e.innerHTML=logoSVG(e.dataset.v||'color',o);});
+
+const pages=[...document.querySelectorAll('.page')];
+pages.forEach((p,i)=>{if(p.classList.contains('bare'))return;
+ const h=document.createElement('div');h.className='rh';h.innerHTML=`<span>Glanz &amp; Gloria · Markenhandbuch</span><span>${p.dataset.ch||''}</span>`;p.appendChild(h);
+ const f=document.createElement('div');f.className='rf';f.innerHTML=`<span>Corporate Design Manual · Version 1.0 · Dezember 2026</span><span>${i+1}</span>`;p.appendChild(f);});
+document.querySelectorAll('[data-no]').forEach(h=>{const s=document.createElement('span');s.className='no';s.textContent=h.dataset.no;h.prepend(s);});
+document.querySelectorAll('.crop').forEach(e=>{const [W,H,x,y,w,h]=e.dataset.c.split(',').map(Number);
+ e.style.backgroundImage=`url(${e.dataset.src})`;e.style.aspectRatio=`${w}/${h}`;
+ e.style.backgroundSize=`${W/w*100}% auto`;e.style.backgroundPosition=`${x/(W-w)*100}% ${y/(H-h)*100}%`;});
+
+/* Zeichnen: 1 Einheit = 1 mm auf Papier */
+const F=n=>(+n).toFixed(2);
+const ln=(x1,y1,x2,y2,c='hl')=>`<line class="${c}" x1="${F(x1)}" y1="${F(y1)}" x2="${F(x2)}" y2="${F(y2)}"/>`;
+const tk=(x,y)=>ln(x-.7,y+.7,x+.7,y-.7,'tk');
+const t=(x,y,s,a='middle',c='')=>`<text class="${c}" x="${F(x)}" y="${F(y)}" text-anchor="${a}">${s}</text>`;
+const tr=(x,y,s,c='')=>`<text class="${c}" transform="translate(${F(x)},${F(y)}) rotate(-90)" text-anchor="middle">${s}</text>`;
+const rect=(x,y,w,h,c='ol',st='')=>`<rect class="${c}" x="${F(x)}" y="${F(y)}" width="${F(w)}" height="${F(h)}" ${st}/>`;
+function dimH(x1,x2,y,lab,o={}){let s=ln(x1,y,x2,y)+tk(x1,y)+tk(x2,y);
+ [[x1,o.e1],[x2,o.e2]].forEach(([x,e])=>{if(e!=null){const d=y>e?1:-1;s+=ln(x,e+d*.8,x,y+d*1.2,'ex');}});
+ s+=t(o.tx??(x1+x2)/2,o.below?y+3.1:y-1.0,lab,o.a||'middle');return s;}
+function dimV(y1,y2,x,lab,o={}){let s=ln(x,y1,x,y2)+tk(x,y1)+tk(x,y2);
+ [[y1,o.e1],[y2,o.e2]].forEach(([y,e])=>{if(e!=null){const d=x>e?1:-1;s+=ln(e+d*.8,y,x+d*1.2,y,'ex');}});
+ const my=o.ty??(y1+y2)/2;
+ if(o.h)s+=t(o.h>0?x+1.4:x-1.4,my+.9,lab,o.h>0?'start':'end');else s+=tr(o.r?x+2.7:x-1.0,my,lab);return s;}
+const svg=(el,w,h,c)=>{el.innerHTML=`<svg class="dw" xmlns="http://www.w3.org/2000/svg" width="${w}mm" height="${h}mm" viewBox="0 0 ${w} ${h}">${c}</svg>`;};
+const logoAt=(v,x,y,s,o={})=>`<g transform="translate(${F(x)},${F(y)}) scale(${s})">${logoG(v,o)}</g>`;
+const de=n=>String(n).replace('.',',');
+let WT=454;
+function measure(){const d=document.createElement('div');d.style.cssText='position:absolute;left:-9999px;top:0;width:458px';
+ d.innerHTML=logoSVG('color');document.body.appendChild(d);const tx=d.querySelector('text');
+ try{const b=tx.getBBox();if(b.width>100)WT=b.x+b.width-1;}catch(e){} d.remove();}
+
+const D={};
+D.sliders=el=>{const rows=[['förmlich','nahbar',70],['verspielt','seriös',68],['laut','ruhig',75],['traditionell','modern',65],['bodenständig','exklusiv',35]];
+ let g='';const x0=20,x1=92;rows.forEach((r,i)=>{const y=4+i*8.5;
+  g+=t(x0-3,y+.9,r[0],'end',r[2]<50?'b':'')+t(x1+3,y+.9,r[1],'start',r[2]>50?'b':'');
+  g+=ln(x0,y,x1,y);[0,25,50,75,100].forEach(p=>g+=ln(x0+(x1-x0)*p/100,y-.8,x0+(x1-x0)*p/100,y+.8,p==50?'hl':'ex'));
+  g+=`<circle cx="${F(x0+(x1-x0)*r[2]/100)}" cy="${y}" r="1.3" fill="#00A3E0"/>`;});
+ svg(el,112,44,g);};
+
+D.matrix=el=>{const X0=7,Y0=3,W=58,H=52,X=p=>X0+W*p/100,Y=p=>Y0+H-H*p/100;let g='';
+ g+=rect(X(50),Y(100),W/2,H/2,'','fill="#EEF3F7"');
+ g+=rect(X0,Y0,W,H);g+=ln(X(50),Y0,X(50),Y0+H,'ex')+ln(X0,Y(50),X0+W,Y(50),'ex');
+ g+=t(X0,Y0+H+4,'← Preis-Fokus','start','s')+t(X0+W,Y0+H+4,'Qualitäts-Fokus →','end','s');
+ g+=tr(X0-1.5,Y(22),'← anonym','s')+tr(X0-1.5,Y(78),'persönlich →','s');
+ [['Billig-Anbieter',22,22],['Großkonzern',68,20],['Einzelkämpfer',28,70]].forEach(([n,a,b])=>{g+=`<circle class="hl" cx="${F(X(a))}" cy="${F(Y(b))}" r="1.3" fill="#fff"/>`+t(X(a),Y(b)+4.4,n,'middle','s');});
+ g+=`<circle cx="${F(X(76))}" cy="${F(Y(76))}" r="1.8" fill="#00A3E0"/>`+t(X(75),Y(76)+5,'Glanz &amp; Gloria','middle','b');
+ svg(el,86,62,g);};
+
+D.callouts=el=>{const s=.58,ox=6,oy=9,X=a=>ox+(a-1)*s,Y=b=>oy+(b-4)*s;let g=logoAt('color',ox-1*s,oy-4*s,s,{mark:1});
+ const pts=[[1,6,62],[2,61,40],[3,66.5,73],[4,106,44]];
+ const tgt={1:[X(0),Y(116)],2:[X(61),Y(-4)],3:[X(66.5),Y(124)],4:[X(114),Y(6)]};
+ pts.forEach(([n,a,b])=>{const [tx,ty]=tgt[n];g+=`<circle cx="${F(X(a))}" cy="${F(Y(b))}" r=".6" fill="#000"/>`+ln(X(a),Y(b),tx,ty);
+  g+=`<circle class="hl" cx="${F(tx)}" cy="${F(ty)}" r="3" fill="#fff"/>`+`<text class="big" x="${F(tx)}" y="${F(ty+1.4)}" text-anchor="middle">${n}</text>`;});
+ svg(el,80,87,g);};
+
+D.construction=el=>{const x=26.6,s=.255,ox=20,oy=19,X=a=>ox+a*s,Y=b=>oy+b*s;const W=WT;
+ const L=2-x,R=W+x,T=6-x,B=108+x;let g='';
+ for(let a=L;a<R-1;a+=x)g+=ln(X(a),Y(T),X(a),Y(B),'gr');g+=ln(X(R),Y(T),X(R),Y(B),'gr');
+ for(let b=T;b<B-1;b+=x)g+=ln(X(L),Y(b),X(R),Y(b),'gr');g+=ln(X(L),Y(B),X(R),Y(B),'gr');
+ g+=logoAt('color',ox,oy,s);
+ [2,109,131,W].forEach(a=>g+=ln(X(a),Y(T),X(a),Y(B),'gd'));
+ [6,108].forEach(b=>g+=ln(X(L),Y(b),X(R),Y(b),'gd'));
+ [35.4,62,86].forEach(b=>g+=ln(X(120),Y(b),X(R),Y(b),'gd'));
+ g+=dimH(X(2),X(W),Y(T)-5,'Logobreite ≈ 17x',{e1:Y(T),e2:Y(T)});
+ const yb=Y(B)+5;g+=dimH(X(2),X(109),yb,'4x',{below:1,e1:Y(B),e2:Y(B)})+dimH(X(109),X(131),yb,'0,8x',{below:1,e2:Y(B)})+dimH(X(131),X(W),yb,de(((W-131)/x).toFixed(1))+'x',{below:1,e2:Y(B)});
+ const yc=Y(B)+11;g+=dimH(X(L),X(2),yc,'1x',{below:1,e1:Y(B),e2:yb})+dimH(X(W),X(R),yc,'1x',{below:1,e1:yb,e2:Y(B)});
+ g+=dimV(Y(6),Y(108),X(L)-5,'3,8x',{e1:X(L),e2:X(L)})+dimV(Y(T),Y(6),X(L)-5,'1x',{e1:X(L)});
+ const xr=X(R)+4;g+=dimV(Y(35.4),Y(62),xr,'x = 26,6',{h:1,e1:X(R),e2:X(R)})+dimV(Y(62),Y(86),xr,'0,9x',{h:1,e2:X(R)});
+ svg(el,166,Y(B)+16,g);};
+
+D.clearspace=el=>{const x=26.6,s=.118,ox=9,oy=8,X=a=>ox+a*s,Y=b=>oy+b*s;const W=WT,L=2-x,R=W+x,T=6-x,B=108+x;let g='';
+ g+=rect(X(L),Y(T),(R-L)*s,(B-T)*s,'gd');
+ [[L,T],[W,T],[L,108],[W,108]].forEach(([a,b])=>{g+=rect(X(a),Y(b),x*s,x*s,'','fill="#EEF3F7" stroke="#000" stroke-width=".08"')+t(X(a+x/2),Y(b+x/2)+.8,'x','middle','s');});
+ g+=logoAt('color',ox,oy,s);
+ g+=dimH(X(L),X(2),Y(T)-4,'1x',{e1:Y(T),e2:Y(6)})+dimV(Y(T),Y(6),X(L)-4,'1x',{h:-1,e1:X(L),e2:X(2)});
+ g+=dimH(X(W),X(R),Y(B)+4,'1x',{below:1,e1:Y(108),e2:Y(B)});
+ svg(el,80,Y(B)+9,g);};
+
+D.minsizes=el=>{let g='';const items=[[45,{},'45 mm · 200 px','mit Unterzeile'],[30,{tag:false},'30 mm · 120 px','Mindestbreite'],[22,{tag:false},'22 mm · 90 px','kleinste Flächen'],[8,{mark:1},'8 mm · 24 px','Bildmarke']];
+ let x=2;items.forEach(([w,o,l1,l2])=>{const s=o.mark?w/110:w/458,h=o.mark?106*s:120*s;const y0=9-h/2;
+  g+=o.mark?logoAt('color',x-1*s,y0-4*s,s,o):logoAt('color',x,y0,s,o);
+  g+=dimH(x,x+w,19,l1,{below:1,e1:15,e2:15})+t(x+w/2,25.5,l2,'middle','s');x+=w+(w<10?0:18);});
+ svg(el,166,27,g);};
+
+D.relation=el=>{const x=26.6,s=.13,ox=6,oy=3,X=a=>ox+a*s,Y=b=>oy+b*s;let g='';
+ const hb=225,hs=1.5*x/0.7,bb=305,bs=0.8*x/0.727,xe=690;
+ [[35.4,62],[hb-1.5*x,hb],[bb-0.8*x,bb]].forEach(([a,b])=>{g+=ln(X(-5),Y(a),X(xe),Y(a),'gd')+ln(X(-5),Y(b),X(xe),Y(b),'gd');});
+ g+=logoAt('color',ox,oy,s);
+ g+=`<text x="${F(X(0))}" y="${F(Y(hb))}" style="font-family:Outfit;font-weight:600;font-size:${F(hs*s)}px;fill:#0F1E2C">Sauberkeit mit Herz.</text>`;
+ g+=`<text x="${F(X(2))}" y="${F(Y(bb))}" style="font-family:Inter;font-weight:400;font-size:${F(bs*s)}px;fill:#24313F">Feste Teams, feste Termine, klare Preise.</text>`;
+ const xd=X(xe)+3;
+ g+=dimV(Y(35.4),Y(62),xd,'x',{h:1,e1:X(xe),e2:X(xe)});
+ g+=dimV(Y(hb-1.5*x),Y(hb),xd,'≥ 1,5x',{h:1,e1:X(xe),e2:X(xe)});
+ g+=dimV(Y(bb-.8*x),Y(bb),xd,'≤ 0,8x',{h:1,e1:X(xe),e2:X(xe)});
+ svg(el,122,Y(bb)+4,g);};
+
+D.proportion=el=>{const W=163,segs=[['Weiß',60,'#FFFFFF'],['Nachtblau',20,'#0F1E2C'],['Glanz-Cyan',12,'#00A3E0'],['Schiefer',5,'#24313F'],['Nebel',3,'#EEF3F7']];
+ let g='',x=0;segs.forEach(([n,p,c])=>{const w=W*p/100;g+=rect(x,1,w,7,'',`fill="${c}"`);
+  g+=t(x+.6,11.5,n,'start','s b')+t(x+.6,14.3,p+' %','start','s');x+=w;});
+ g+=rect(0,1,W,7,'hl');for(let i=1,xx=0;i<5;i++){xx+=W*segs[i-1][1]/100;g+=ln(xx,1,xx,15,'ex');}
+ svg(el,W,15.5,g);};
+
+D.budget=el=>{const rows=[['Google Ads lokal',35],['Meta (Instagram, Facebook)',20],['Print, Flyer, Fahrzeug',15],['LinkedIn (B2B)',10],['Empfehlungsprämien',10],['Fotos, Video, Tools',10]];
+ let g='';const bw=24,x0=36;rows.forEach(([n,p],i)=>{const y=2+i*6;g+=t(0,y+2.2,n,'start','s');
+  g+=rect(x0,y,bw,2.6,'','fill="#EEF3F7"')+rect(x0,y,bw*p/35,2.6,'','fill="#24313F"');
+  g+=t(x0+bw+2,y+2.2,p+' %','start','s')+t(78,y+2.2,(800*p/100)+' €','end','s b');
+  g+=ln(0,y+4.3,78,y+4.3,'ex');});
+ svg(el,78,2+6*6,g);};
+
+const PG=+(location.hash.match(/p(\d+)/)||[])[1];if(PG)pages.forEach((p,i)=>{if(i+1!==PG)p.style.display="none";});
+function drawAll(){measure();document.querySelectorAll('[data-draw]').forEach(e=>{try{D[e.dataset.draw](e);}catch(err){e.textContent='Fehler: '+err;}});document.title='ready';}
+Promise.all([document.fonts.load('600 38px Outfit'),document.fonts.load('500 11px Outfit'),document.fonts.load('400 12px Inter')]).then(()=>document.fonts.ready).then(drawAll,drawAll);
+</script>
+</body>
+</html>
