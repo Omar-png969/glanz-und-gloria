@@ -6,7 +6,8 @@ gsap.registerPlugin(ScrollTrigger);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Smooth Scroll (Lenis) ---------- */
-const lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: !reduce });
+ScrollTrigger.config({ ignoreMobileResize: true });
+const lenis = new Lenis({ syncTouch: false, duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: !reduce });
 lenis.on('scroll', ScrollTrigger.update);
 const siteHeader = document.querySelector(".site-header");
 const setHeaderState = () => siteHeader && siteHeader.classList.toggle("is-scrolled", window.scrollY > 40);

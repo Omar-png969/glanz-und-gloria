@@ -874,3 +874,13 @@ section h2.h2,section h2.display-light{margin-bottom:var(--gap-h2)}
 .finale .footer-glass{background:#0F1E2C;backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid rgba(255,255,255,.08);border-bottom:0;border-radius:16px 16px 0 0;box-shadow:none}
 .finale .footer-legal{background:#0F1E2C;border:1px solid rgba(255,255,255,.08);border-top-color:rgba(255,255,255,.06);border-radius:0 0 16px 16px;padding-left:clamp(24px,3vw,44px);padding-right:clamp(24px,3vw,44px)}
 @media (max-width:560px){.finale .cta-inner{position:relative;height:auto;padding:120px var(--pad) 60px}}
+
+/* Handy: flüssiger, ohne teure Effekte */
+@media (max-width:760px){
+  html{scroll-behavior:auto}
+  .site-header::before,.menu-btn,.footer-glass,.hero-bento *,.h-tag{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .site-header.is-scrolled::before{background:rgba(15,30,44,.94)}
+  .h-tag{background:rgba(15,30,44,.82)}
+  img{content-visibility:auto}
+  .hero, .hero-media{height:100svh}
+}

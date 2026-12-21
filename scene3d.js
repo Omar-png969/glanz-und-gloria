@@ -120,7 +120,7 @@ function setupRenderer(renderer) {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = !window.matchMedia("(max-width: 760px), (pointer: coarse)").matches;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 }
 
@@ -588,10 +588,10 @@ export function initCleanScene(sectionEl) {
 
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: !window.matchMedia("(max-width: 760px)").matches, powerPreference: 'high-performance' });
   } catch (e) { console.warn('WebGL nicht verfügbar', e); return null; }
   setupRenderer(renderer);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+  renderer.setPixelRatio(window.matchMedia("(max-width: 760px)").matches ? 1 : Math.min(window.devicePixelRatio || 1, 1.25));
 
   const scene = new THREE.Scene();
   const bgA = new THREE.Color(COL.bg), bgB = new THREE.Color(0xe1e8ef);
