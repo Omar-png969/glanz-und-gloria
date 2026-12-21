@@ -332,3 +332,28 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => Scro
   const set = () => document.documentElement.style.setProperty('--fh', (f.offsetHeight + 24) + 'px');
   set(); new ResizeObserver(set).observe(f); window.addEventListener('resize', set);
 })();
+
+/* Sanfte Übergänge: weiche Farbkante zwischen Abschnitten + Inhalte gleiten ruhig herein */
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const skip = s => s.matches('.hero, .clean3d, .cta');
+  const solid = el => { const c = getComputedStyle(el).backgroundColor; return c && c !== 'transparent' && !/rgba\(.*, 0\)$/.test(c) ? c : null; };
+  const secs = [...document.querySelectorAll('main section')];
+  secs.forEach((s, i) => {
+    const prev = secs[i - 1];
+    if (!prev || skip(s)) return;
+    const a = solid(prev), b = solid(s);
+    if (a && b && a !== b && getComputedStyle(s).position !== 'static') {
+      const seam = document.createElement('div');
+      seam.className = 'seam';
+      seam.style.background = `linear-gradient(${a}, ${b})`;
+      s.prepend(seam);
+    }
+    if (reduce) return;
+    const kids = [...s.children].filter(k => !k.classList.contains('seam'));
+    gsap.fromTo(kids, { autoAlpha: 0, y: 36 }, {
+      autoAlpha: 1, y: 0, duration: 1.1, ease: 'power3.out', stagger: .08,
+      scrollTrigger: { trigger: s, start: 'top 82%', once: true }
+    });
+  });
+})();

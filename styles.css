@@ -900,3 +900,6 @@ section h2.h2,section h2.display-light{margin-bottom:var(--gap-h2)}
   .hero-tabs{display:none!important}
   .hero-content{padding-bottom:max(48px,env(safe-area-inset-bottom))}
 }
+
+/* weiche Kante zwischen Abschnitten */
+.seam{position:absolute;left:0;right:0;top:0;height:clamp(60px,9vh,110px);pointer-events:none;z-index:0}
