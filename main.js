@@ -89,7 +89,7 @@ restart();
 
 // Hero-Parallax beim Rausscrollen
 gsap.to('.hero-media', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-gsap.to('.hero-content, .hero-bento', { yPercent: -25, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: '30% top', end: 'bottom top', scrub: true } });
+gsap.to('.hero-content', { yPercent: -25, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: '30% top', end: 'bottom top', scrub: true } });
 
 /* ---------- Horizontale Galerie (gepinnt) ----------
    Wird vor den übrigen Triggern angelegt, damit deren Startpunkte
