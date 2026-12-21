@@ -911,3 +911,13 @@ section h2.h2,section h2.display-light{margin-bottom:var(--gap-h2)}
   main section:not(.hero):not(.clean3d) [class*="kicker"],
   main section:not(.hero):not(.clean3d) [class*="eyebrow"]{text-align:center;margin-left:auto;margin-right:auto}
 }
+
+/* Handy-Startseite: linksbündig unten, ruhiger Verlauf für Lesbarkeit */
+@media (max-width:760px){
+  .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(15,30,44,.55) 0%,rgba(15,30,44,0) 28%,rgba(15,30,44,.25) 50%,rgba(15,30,44,.92) 100%)}
+  .hero-content{top:auto!important;bottom:max(56px,env(safe-area-inset-bottom))!important;transform:none!important;text-align:left!important;align-items:flex-start!important;left:var(--pad)!important;right:var(--pad)!important}
+  .hero h1{justify-items:start!important;margin-bottom:24px;font-size:clamp(44px,12.5vw,56px);line-height:1.02;letter-spacing:-.01em}
+  .hero-content .btn{width:100%}
+  .hero-content .btn .btn-bg{width:calc(100% - 54px)!important}
+  .hero-content .btn .btn-text{flex:1;text-align:left}
+}
